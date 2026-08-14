@@ -6,7 +6,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-cyan-500/20 bg-[#0B1120]">
+    <footer className="border-t border-[#6366F1]/20 bg-[#050816]">
       <div className="mx-auto max-w-7xl px-6 py-14">
 
         <div className="grid gap-10 md:grid-cols-3">
@@ -14,7 +14,7 @@ export default function Footer() {
           {/* Brand */}
 
           <div>
-            <h2 className="bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 bg-clip-text text-3xl font-bold text-transparent">
+            <h2 className="bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] bg-clip-text text-3xl font-bold text-transparent">
               Ashutosh Raj
             </h2>
 
@@ -34,19 +34,19 @@ export default function Footer() {
 
             <div className="space-y-3">
 
-              <a href="#home" className="block text-gray-400 hover:text-cyan-400">
+              <a href="#home" className="block text-gray-400 hover:text-[#00E5FF]">
                 Home
               </a>
 
-              <a href="#about" className="block text-gray-400 hover:text-cyan-400">
+              <a href="#about" className="block text-gray-400 hover:text-[#00E5FF]">
                 About
               </a>
 
-              <a href="#projects" className="block text-gray-400 hover:text-cyan-400">
+              <a href="#projects" className="block text-gray-400 hover:text-[#00E5FF]">
                 Projects
               </a>
 
-              <a href="#contact" className="block text-gray-400 hover:text-cyan-400">
+              <a href="#contact" className="block text-gray-400 hover:text-[#00E5FF]">
                 Contact
               </a>
 
@@ -66,7 +66,7 @@ export default function Footer() {
                 href="https://github.com/1234ashutosh1234"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-cyan-500 p-4 transition hover:bg-cyan-500/20"
+                className="rounded-full border border-[#6366F1] p-4 transition hover:bg-[#6366F1]/20"
               >
                 <FaGithub />
               </a>
@@ -75,14 +75,14 @@ export default function Footer() {
                 href="https://www.linkedin.com/in/ashutosh-raj-90740731a/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-cyan-500 p-4 transition hover:bg-cyan-500/20"
+                className="rounded-full border border-[#6366F1] p-4 transition hover:bg-[#6366F1]/20"
               >
                 <FaLinkedin />
               </a>
 
               <a
                 href="mailto:ashu953442@gmail.com"
-                className="rounded-full border border-cyan-500 p-4 transition hover:bg-cyan-500/20"
+                className="rounded-full border border-[#6366F1] p-4 transition hover:bg-[#6366F1]/20"
               >
                 <Mail />
               </a>
@@ -92,11 +92,11 @@ export default function Footer() {
 
         </div>
 
-        <div className="mt-12 border-t border-cyan-500/20 pt-8 text-center text-gray-400">
+        <div className="mt-12 border-t border-[#6366F1]/20 pt-8 text-center text-gray-400">
 
           <p className="flex items-center justify-center gap-2">
             Made with
-            <Heart className="text-red-500" size={18} />
+            <Heart className="text-[#EC4899]" size={18} />
             by Ashutosh Raj
           </p>
 

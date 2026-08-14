@@ -8,7 +8,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="bg-[#0F172A] py-24"
+      className="bg-transparent py-24"
     >
       <div className="container mx-auto px-6">
 

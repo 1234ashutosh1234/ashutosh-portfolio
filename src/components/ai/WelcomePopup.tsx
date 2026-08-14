@@ -29,11 +29,11 @@ export default function WelcomePopup({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 40, scale: 0.95 }}
       transition={{ duration: 0.35 }}
-      className="fixed bottom-24 right-6 lg:right-24 z-[100000] w-[330px] rounded-2xl border border-cyan-500/20 bg-[#111827]/95 shadow-[0_10px_60px_rgba(0,0,0,.45)] backdrop-blur-xl"
+      className="fixed bottom-24 right-6 lg:right-24 z-[100000] w-[330px] rounded-2xl border border-[#6366F1]/20 bg-[#050816]/95 shadow-[0_10px_60px_rgba(0,0,0,.45)] backdrop-blur-xl"
     >
       {/* Arrow */}
 
-      <div className="absolute -bottom-3 right-8 h-6 w-6 rotate-45 border-r border-b border-cyan-500/20 bg-[#111827]" />
+      <div className="absolute -bottom-3 right-8 h-6 w-6 rotate-45 border-r border-b border-[#6366F1]/20 bg-[#050816]" />
 
       {/* Header */}
 
@@ -41,9 +41,9 @@ export default function WelcomePopup({
         <div className="flex items-center gap-3">
           <div className="relative">
 
-            <div className="absolute inset-0 animate-ping rounded-full bg-cyan-500/30"></div>
+            <div className="absolute inset-0 animate-ping rounded-full bg-[#00E5FF]/30"></div>
 
-            <div className="relative flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600">
+            <div className="relative flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899]">
 
               <Bot size={22} className="text-white" />
 
@@ -105,10 +105,10 @@ setTimeout(() => {
   });
 }, 300);
             }}
-            className="rounded-xl border border-cyan-500/20 bg-white/5 p-3 text-left transition hover:bg-cyan-500/10"
+            className="rounded-xl border border-[#6366F1]/20 bg-white/5 p-3 text-left transition hover:bg-[#6366F1]/10"
           >
             <FileText
-              className="mb-2 text-cyan-400"
+              className="mb-2 text-[#00E5FF]"
               size={18}
             />
 
@@ -129,10 +129,10 @@ setTimeout(() => {
 
               onChat();
             }}
-            className="rounded-xl border border-cyan-500/20 bg-white/5 p-3 text-left transition hover:bg-cyan-500/10"
+            className="rounded-xl border border-[#6366F1]/20 bg-white/5 p-3 text-left transition hover:bg-[#6366F1]/10"
           >
             <FolderOpen
-              className="mb-2 text-cyan-400"
+              className="mb-2 text-[#00E5FF]"
               size={18}
             />
 
@@ -152,10 +152,10 @@ setTimeout(() => {
 
               onChat();
             }}
-            className="rounded-xl border border-cyan-500/20 bg-white/5 p-3 text-left transition hover:bg-cyan-500/10"
+            className="rounded-xl border border-[#6366F1]/20 bg-white/5 p-3 text-left transition hover:bg-[#6366F1]/10"
           >
             <FaGithub
-              className="mb-2 text-cyan-400"
+              className="mb-2 text-[#00E5FF]"
               size={18}
             />
 
@@ -175,10 +175,10 @@ setTimeout(() => {
 
               onChat();
             }}
-            className="rounded-xl border border-cyan-500/20 bg-white/5 p-3 text-left transition hover:bg-cyan-500/10"
+            className="rounded-xl border border-[#6366F1]/20 bg-white/5 p-3 text-left transition hover:bg-[#6366F1]/10"
           >
             <Mail
-              className="mb-2 text-cyan-400"
+              className="mb-2 text-[#00E5FF]"
               size={18}
             />
 
@@ -192,7 +192,7 @@ setTimeout(() => {
 
         <button
           onClick={onChat}
-          className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 py-3 font-semibold text-white transition hover:scale-[1.02]"
+          className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] py-3 font-semibold text-white transition hover:scale-[1.02]"
         >
           <Sparkles
             size={18}

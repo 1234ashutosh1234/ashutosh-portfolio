@@ -15,10 +15,10 @@ export default function ProfileImage() {
       className="relative"
     >
       {/* Glow */}
-      <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 blur-3xl opacity-30"></div>
+      <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] blur-3xl opacity-30"></div>
 
       {/* Profile Image */}
-      <div className="relative h-[340px] w-[340px] overflow-hidden rounded-full border-[5px] border-cyan-400 shadow-[0_0_90px_rgba(59,130,246,0.65)] md:h-[420px] md:w-[420px]">
+      <div className="relative h-[340px] w-[340px] overflow-hidden rounded-full border-[5px] border-[#6366F1] shadow-[0_0_90px_rgba(99,102,241,0.65)] md:h-[420px] md:w-[420px]">
         <Image
           src="/images/profile.png"
           alt="Ashutosh Raj"

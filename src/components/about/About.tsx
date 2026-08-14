@@ -36,7 +36,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="bg-[#0F172A] py-24"
+      className="bg-transparent py-24"
     >
       <div className="mx-auto max-w-7xl px-6">
 
@@ -73,14 +73,14 @@ export default function About() {
             <h3 className="text-4xl font-bold">
               Hi, I&apos;m
               <span className="text-cyan-400">
-                {" "}Ashutosh&apos;s
+                {" "}Ashutosh Raj
               </span>
             </h3>
 
             <p className="mt-8 text-lg leading-9 text-gray-300">
               I am a passionate Computer Science Engineering student with
               a strong interest in Artificial Intelligence, Machine
-              Learning, Data Analytics and Full Stack Web Development.
+              Learning, Data Analytics, and Full Stack Web Development.
 
               <br />
               <br />

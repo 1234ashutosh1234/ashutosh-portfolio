@@ -8,7 +8,7 @@ interface Props {
 
 export default function ChatHeader({ onClose }: Props) {
   return (
-   <div className="sticky top-0 z-50 flex h-16 items-center justify-between bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 px-5">
+   <div className="sticky top-0 z-50 flex h-16 items-center justify-between bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] px-5">
 
       <h2 className="text-lg font-bold text-white">
         AI Assistant

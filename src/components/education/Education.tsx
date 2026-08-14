@@ -8,7 +8,7 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="py-24 bg-gradient-to-b from-[#0F172A] to-[#111827]"
+      className="py-24 bg-gradient-to-b from-[#050816] to-[#080d24]"
     >
       <div className="max-w-5xl mx-auto px-6">
 
@@ -21,7 +21,7 @@ export default function Education() {
 
           {/* Vertical Line */}
 
-          <div className="absolute left-6 top-0 h-full w-1 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full" />
+          <div className="absolute left-6 top-0 h-full w-1 bg-gradient-to-b from-[#00E5FF] to-[#EC4899] rounded-full" />
 
           <motion.div
             initial={{ opacity: 0, x: -80 }}
@@ -30,7 +30,7 @@ export default function Education() {
             className="relative ml-20 mb-16"
           >
 
-            <div className="absolute -left-[62px] w-12 h-12 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center shadow-lg">
+            <div className="absolute -left-[62px] w-12 h-12 rounded-full bg-gradient-to-r from-[#00E5FF] to-[#6366F1] flex items-center justify-center shadow-lg">
 
               <GraduationCap size={24} />
 
@@ -42,7 +42,7 @@ export default function Education() {
                 Bachelor of Technology (B.Tech)
               </h3>
 
-              <p className="text-cyan-400 mt-2">
+              <p className="text-[#00E5FF] mt-2">
                 Computer Science & Engineering
               </p>
 
@@ -94,7 +94,7 @@ function Skill({
   return (
     <div className="rounded-xl bg-slate-800 p-5 flex items-center gap-4">
 
-      <div className="text-cyan-400">
+      <div className="text-[#6366F1]">
 
         {icon}
 

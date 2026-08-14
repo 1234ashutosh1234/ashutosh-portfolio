@@ -1,0 +1,225 @@
+/* ═══════════════════════════════════════════════
+   Soft Aurora Background System
+   Cyan #00E5FF → Violet #6366F1 → Pink #EC4899
+   Base: #050816
+═══════════════════════════════════════════════ */
+
+:root {
+  --bg-dark-1: #050816;      /* Deep Space Black */
+  --bg-dark-2: #080d24;      /* Dark Indigo Base */
+  --bg-dark-3: #0d1133;      /* Glass Indigo-Charcoal (Cards) */
+
+  /* Text Colors */
+  --text-main: #F0F4FF;      /* Soft Cosmic White */
+  --text-secondary: #A5B4FC; /* Soft Indigo */
+
+  /* Theme Accents */
+  --color-primary: #00E5FF;   /* Neon Cyan */
+  --color-secondary: #6366F1; /* Indigo */
+  --color-accent: #8B5CF6;    /* Violet */
+  --color-pink: #EC4899;      /* Pink */
+
+  /* Aurora Glow Colors */
+  --glow-cyan:   rgba(0, 229, 255, 0.22);
+  --glow-violet: rgba(99, 102, 241, 0.18);
+  --glow-pink:   rgba(236, 72, 153, 0.16);
+}
+
+/* ─── Base Body ──────────────────────────────── */
+body {
+  background-color: var(--bg-dark-1);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* ─── Aurora Keyframes ───────────────────────── */
+@keyframes aurora-drift-1 {
+  0%   { transform: translate(0px,   0px)   scale(1)    rotate(0deg);  }
+  25%  { transform: translate(120px, -60px) scale(1.12) rotate(8deg);  }
+  50%  { transform: translate(60px,  100px) scale(0.92) rotate(-5deg); }
+  75%  { transform: translate(-80px, 40px)  scale(1.08) rotate(4deg);  }
+  100% { transform: translate(0px,   0px)   scale(1)    rotate(0deg);  }
+}
+
+@keyframes aurora-drift-2 {
+  0%   { transform: translate(0px,   0px)   scale(1)    rotate(0deg);  }
+  30%  { transform: translate(-100px, 70px) scale(1.1)  rotate(-6deg); }
+  60%  { transform: translate(80px,  -50px) scale(0.95) rotate(10deg); }
+  100% { transform: translate(0px,   0px)   scale(1)    rotate(0deg);  }
+}
+
+@keyframes aurora-drift-3 {
+  0%   { transform: translate(0px,   0px)   scale(1);    }
+  40%  { transform: translate(90px,  -90px) scale(1.15); }
+  70%  { transform: translate(-50px, 60px)  scale(0.9);  }
+  100% { transform: translate(0px,   0px)   scale(1);    }
+}
+
+/* Horizontal aurora sweep across top of screen */
+@keyframes aurora-sweep {
+  0%   { opacity: 0.25; transform: scaleX(0.85) translateX(-5%); }
+  50%  { opacity: 0.50; transform: scaleX(1.10) translateX(5%);  }
+  100% { opacity: 0.25; transform: scaleX(0.85) translateX(-5%); }
+}
+
+/* ─── Glow Orbs Container ────────────────────── */
+.glow-orbs-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -10;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Base Aurora Orbs ───────────────────────── */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(160px);
+  opacity: 0.75;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+/* Cyan aurora — top-left */
+.glow-orb-blue {
+  width: 750px;
+  height: 750px;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 229, 255, 0.55) 0%,
+    rgba(99, 102, 241, 0.25) 50%,
+    transparent 75%
+  );
+  top: -250px;
+  left: -200px;
+  animation: aurora-drift-1 32s infinite ease-in-out;
+}
+
+/* Violet aurora — bottom-right */
+.glow-orb-cyan {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(ellipse at center,
+    rgba(139, 92, 246, 0.55) 0%,
+    rgba(236, 72, 153, 0.25) 50%,
+    transparent 75%
+  );
+  bottom: -200px;
+  right: -180px;
+  animation: aurora-drift-2 38s infinite ease-in-out;
+}
+
+/* Pink aurora — center */
+.glow-orb-violet {
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(ellipse at center,
+    rgba(236, 72, 153, 0.40) 0%,
+    rgba(99, 102, 241, 0.30) 50%,
+    transparent 75%
+  );
+  top: 30%;
+  left: 25%;
+  animation: aurora-drift-3 28s infinite ease-in-out;
+}
+
+/* ─── Aurora Sweep Band (top of screen) ─────── */
+.glow-orbs-container::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: -10%;
+  width: 120%;
+  height: 320px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 229, 255, 0.08)  0%,
+    rgba(99, 102, 241, 0.12) 35%,
+    rgba(139, 92, 246, 0.10) 60%,
+    rgba(236, 72, 153, 0.06) 80%,
+    transparent              100%
+  );
+  filter: blur(40px);
+  animation: aurora-sweep 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ─── Digital Grid ───────────────────────────── */
+.digital-grid {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.020) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+  z-index: -9;
+  mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 95%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 95%);
+}
+
+/* ─── Glassmorphism Panel ────────────────────── */
+.glass-panel {
+  background: rgba(8, 13, 36, 0.50);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(0, 229, 255, 0.25);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.50),
+    0 0 30px rgba(0, 229, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Section Divider Glow ───────────────────── */
+.section-glow-glow {
+  position: relative;
+}
+
+.section-glow-glow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 229, 255, 0.45),
+    rgba(99, 102, 241, 0.40),
+    rgba(236, 72, 153, 0.35),
+    transparent
+  );
+}
+
+/* ─── Card / Border Overrides ────────────────── */
+.bg-white\/5 {
+  background: rgba(8, 13, 36, 0.60) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.border-cyan-500\/20,
+.border-white\/10 {
+  border-color: rgba(99, 102, 241, 0.20) !important;
+}
+
+/* ─── Hover Effects ──────────────────────────── */
+.hover\:border-cyan-400:hover {
+  border-color: #00E5FF !important;
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.20),
+              0 0 50px rgba(99, 102, 241, 0.10);
+}

@@ -126,7 +126,7 @@ export default function AIChatbot() {
           animate={{ scale: 1 }}
           whileHover={{ scale: 1.1 }}
           onClick={() => setOpen(true)}
-          className="fixed bottom-8 right-8 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 shadow-2xl"
+          className="fixed bottom-8 right-8 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] shadow-2xl"
         >
           <MessageCircle size={28} />
         </motion.button>
@@ -141,7 +141,7 @@ export default function AIChatbot() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 80 }}
             transition={{ duration: 0.3 }}
-         className="fixed top-24 right-6 z-[99999] flex h-[calc(100vh-120px)] max-h-[700px] w-[430px] flex-col rounded-3xl border border-cyan-500/20 bg-[#111827] shadow-2xl"
+         className="fixed top-24 right-6 z-[99999] flex h-[calc(100vh-120px)] max-h-[700px] w-[430px] flex-col rounded-3xl border border-[#6366F1]/20 bg-[#050816] shadow-2xl"
           >
 
             <ChatHeader
@@ -228,7 +228,7 @@ export default function AIChatbot() {
     <button
       type="button"
       onClick={() => sendMessage()}
-      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600"
+      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899]"
     >
       <Send size={20} />
     </button>

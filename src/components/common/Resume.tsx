@@ -14,7 +14,7 @@ export default function Resume() {
   };
 
   return (
-    <section id="resume" className="bg-[#0F172A] pt-36 pb-24">
+    <section id="resume" className="bg-transparent pt-36 pb-24">
       <div className="mx-auto max-w-5xl px-6">
         <motion.div
           initial={{ opacity: 0, y: 40 }}

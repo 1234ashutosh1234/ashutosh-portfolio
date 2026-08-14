@@ -1,12 +1,11 @@
 @import "tailwindcss";
+@import "../styles/background.css";
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: #0f172a;
-  color: white;
   overflow-x: hidden;
   font-family: Inter, sans-serif;
 }
@@ -36,9 +35,9 @@ section {
 .gradient-text {
   background: linear-gradient(
     90deg,
-    #3b82f6,
-    #06b6d4,
-    #8b5cf6
+    #00E5FF,
+    #6366F1,
+    #EC4899
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -49,12 +48,12 @@ section {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3b82f6;
+  background: linear-gradient(180deg, #00E5FF, #6366F1);
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: var(--bg-dark-1, #050816);
 }
 
 html {
@@ -66,6 +65,6 @@ body {
 }
 
 ::selection {
-  background: #06b6d4;
-  color: white;
+  background: #6366F1;
+  color: #F0F4FF;
 }

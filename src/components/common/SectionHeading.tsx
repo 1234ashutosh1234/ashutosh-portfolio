@@ -9,11 +9,11 @@ export default function SectionHeading({
 }: Props) {
   return (
     <div className="text-center mb-16">
-      <p className="uppercase tracking-[5px] text-cyan-400 text-sm">
+      <p className="uppercase tracking-[5px] text-[#00E5FF] text-sm">
         {subtitle}
       </p>
 
-      <h2 className="text-5xl font-bold mt-3 bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+      <h2 className="text-5xl font-bold mt-3 bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] bg-clip-text text-transparent">
         {title}
       </h2>
     </div>

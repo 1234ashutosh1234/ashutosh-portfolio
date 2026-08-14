@@ -1,6 +1,6 @@
 export default function GitHubStats() {
   return (
-    <section className="py-24 bg-[#0F172A]">
+    <section className="py-24 bg-transparent">
       <div className="max-w-7xl mx-auto">
 
         <h2 className="text-center text-5xl font-bold mb-12">

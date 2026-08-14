@@ -47,7 +47,7 @@ export default function Navbar() {
 
         <a
           href="#home"
-          className="bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 bg-clip-text text-3xl font-bold text-transparent"
+          className="bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] bg-clip-text text-3xl font-bold text-transparent"
         >
           Ashutosh Raj
         </a>
@@ -57,9 +57,9 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className={`transition duration-300 hover:text-cyan-400 ${
+              className={`transition duration-300 hover:text-[#00E5FF] ${
                 active === link.href.substring(1)
-                  ? "text-cyan-400"
+                  ? "text-[#00E5FF]"
                   : "text-white"
               }`}
             >
@@ -71,7 +71,7 @@ export default function Navbar() {
         <a
           href="/resume/Ashutosh_Raj_Resume.pdf"
           target="_blank"
-          className="hidden rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 text-sm font-semibold text-white transition hover:scale-105 lg:block"
+          className="hidden rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] px-6 py-3 text-sm font-semibold text-white transition hover:scale-105 lg:block"
         >
           Resume
         </a>
@@ -95,7 +95,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className={`py-4 transition ${
                   active === link.href.substring(1)
-                    ? "text-cyan-400"
+                    ? "text-[#00E5FF]"
                     : "text-white"
                 }`}
               >
@@ -105,7 +105,7 @@ export default function Navbar() {
 
             <a
               href="/resume/Ashutosh_Raj_Resume.pdf"
-              className="mt-4 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 py-3 text-center font-semibold text-white"
+              className="mt-4 rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] py-3 text-center font-semibold text-white"
             >
               Resume
             </a>

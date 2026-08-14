@@ -53,7 +53,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="bg-[#0F172A] py-24"
+      className="bg-transparent py-24"
     >
       <div className="mx-auto max-w-7xl px-6">
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ChatProvider } from "@/context/ChatContext";
+import BackgroundEffects from "@/components/layout/BackgroundEffects";
 
 export const metadata: Metadata = {
   title: "Ashutosh Raj | AI & Data Analytics Portfolio",
@@ -39,6 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <BackgroundEffects />
         <ChatProvider>
           {children}
         </ChatProvider>

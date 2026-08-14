@@ -36,7 +36,7 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="bg-[#0F172A] py-24">
+    <section id="experience" className="bg-transparent py-24">
       <div className="mx-auto max-w-6xl px-6">
 
         <motion.div

@@ -6,7 +6,7 @@ export default function GithubStats() {
   return (
     <section
       id="github"
-      className="bg-[#0F172A] py-24"
+      className="bg-transparent py-24"
     >
       <div className="container mx-auto px-6">
 

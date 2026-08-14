@@ -8,7 +8,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="py-24 bg-[#0F172A]"
+      className="py-24 bg-transparent"
     >
       <div className="container mx-auto px-6">
 
@@ -19,11 +19,11 @@ export default function Skills() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="uppercase tracking-[6px] text-cyan-400">
+          <p className="uppercase tracking-[6px] text-[#00E5FF]">
             Technical Expertise
           </p>
 
-          <h2 className="text-5xl font-bold mt-3 bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 bg-clip-text text-transparent">
+          <h2 className="text-5xl font-bold mt-3 bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] bg-clip-text text-transparent">
             Skills
           </h2>
         </motion.div>
@@ -38,7 +38,7 @@ export default function Skills() {
               viewport={{ once: true }}
               className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 shadow-xl"
             >
-              <h3 className="text-2xl font-bold text-cyan-400 mb-8">
+              <h3 className="text-2xl font-bold text-[#00E5FF] mb-8">
                 {category.title}
               </h3>
 

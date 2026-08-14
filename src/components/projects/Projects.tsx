@@ -8,7 +8,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="bg-[#0F172A] py-24"
+      className="bg-transparent py-24"
     >
       <div className="mx-auto max-w-7xl px-6">
 

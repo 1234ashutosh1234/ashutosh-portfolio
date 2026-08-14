@@ -44,13 +44,13 @@ const menu = [
 
 export default function Sidebar() {
   return (
-    <aside className="flex w-72 flex-col border-r border-white/10 bg-[#111827]">
+    <aside className="flex w-72 flex-col border-r border-white/10 bg-[#050816]">
 
       {/* Profile */}
 
       <div className="border-b border-white/10 p-8">
 
-        <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 text-4xl font-bold text-white shadow-xl">
+        <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] text-4xl font-bold text-white shadow-xl">
 
           AR
 
@@ -60,7 +60,7 @@ export default function Sidebar() {
           Ashutosh Raj
         </h2>
 
-        <p className="mt-2 text-center text-sm text-cyan-400">
+        <p className="mt-2 text-center text-sm text-[#00E5FF]">
           AI • ML • Full Stack Developer
         </p>
 
@@ -74,7 +74,7 @@ export default function Sidebar() {
 
           <button
             key={item.title}
-            className="flex w-full items-center gap-4 rounded-xl px-5 py-4 text-left text-gray-300 transition hover:bg-cyan-500/10 hover:text-cyan-400"
+            className="flex w-full items-center gap-4 rounded-xl px-5 py-4 text-left text-gray-300 transition hover:bg-[#6366F1]/10 hover:text-[#00E5FF]"
           >
             {item.icon}
 
@@ -90,7 +90,7 @@ export default function Sidebar() {
 
       <div className="border-t border-white/10 p-6">
 
-        <div className="rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 p-4 text-center">
+        <div className="rounded-xl bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] p-4 text-center">
 
           <p className="text-sm text-white">
             🚀 Ask me anything about my career,

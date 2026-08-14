@@ -20,11 +20,11 @@ export default function SectionTitle({
       viewport={{ once: true }}
       className="mb-20 text-center"
     >
-      <p className="uppercase tracking-[8px] text-cyan-400">
+      <p className="uppercase tracking-[8px] text-[#00E5FF]">
         {subtitle}
       </p>
 
-      <h2 className="mt-3 bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 bg-clip-text text-5xl font-bold text-transparent">
+      <h2 className="mt-3 bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] bg-clip-text text-5xl font-bold text-transparent">
         {title}
       </h2>
     </motion.div>
