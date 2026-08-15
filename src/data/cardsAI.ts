@@ -3,8 +3,8 @@ export const cardsAI = {
     title: "📄 Resume",
     description:
       "Download or preview Ashutosh Raj's latest resume.",
-    demo: "/resume/Ashutosh_Raj_Resume.pdf",
-    github: "/resume/Ashutosh_Raj_Resume.pdf",
+    demo: "/resume/Ashutosh_Rajj_Resume.pdf",
+    github: "/resume/Ashutosh_Rajj_Resume.pdf",
     image: "/images/resume/profile.png",
   },
 

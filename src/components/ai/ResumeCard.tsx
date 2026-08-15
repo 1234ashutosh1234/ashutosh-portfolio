@@ -15,8 +15,9 @@ export default function ResumeCard() {
       </p>
 
       <a
-        href="/resume.pdf"
-        download
+        href="/resume/Ashutosh_Rajj_Resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
         className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-3 font-semibold text-white"
       >
         <FileDown size={18}/>

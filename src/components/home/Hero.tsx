@@ -61,7 +61,7 @@ export default function Hero() {
           <div className="mt-10 flex flex-wrap gap-5">
 
   <a
-  href="/resume/Ashutosh_Raj_Resume.pdf"
+  href="/resume/Ashutosh_Rajj_Resume.pdf"
   download
   target="_blank"
   rel="noopener noreferrer"

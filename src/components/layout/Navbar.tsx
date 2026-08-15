@@ -72,7 +72,7 @@ export default function Navbar() {
         </nav>
 
         <a
-          href="/resume/Ashutosh_Raj_Resume.pdf"
+          href="/resume/Ashutosh_Rajj_Resume.pdf"
           target="_blank"
           className="hidden rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] px-6 py-3 text-sm font-semibold text-white transition hover:scale-105 lg:block"
         >
@@ -107,7 +107,7 @@ export default function Navbar() {
             ))}
 
             <a
-              href="/resume/Ashutosh_Raj_Resume.pdf"
+              href="/resume/Ashutosh_Rajj_Resume.pdf"
               className="mt-4 rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] py-3 text-center font-semibold text-white"
             >
               Resume
