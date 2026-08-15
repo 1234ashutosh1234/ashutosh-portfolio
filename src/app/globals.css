@@ -17,6 +17,21 @@ body {
 section {
   padding-top: 6rem;
   padding-bottom: 6rem;
+  /*
+   * content-visibility: auto — browser skips rendering off-screen sections
+   * entirely until they approach the viewport. This is one of the biggest
+   * single-property wins for long single-page portfolios.
+   * contain-intrinsic-size prevents layout shift while sections are skipped.
+   * The hero section (#home) overrides this below since it is always visible.
+   */
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px;
+}
+
+/* Hero is always in-viewport — no need to skip it */
+#home {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
 }
 
 .container-custom {
@@ -54,14 +69,6 @@ section {
 
 ::-webkit-scrollbar-track {
   background: var(--bg-dark-1, #050816);
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  overflow-x: hidden;
 }
 
 ::selection {

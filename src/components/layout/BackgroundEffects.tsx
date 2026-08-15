@@ -1,252 +1,353 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 
+/* ─── Constants ──────────────────────────────────────────────── */
+const PARTICLE_PALETTE: readonly [number, number, number][] = [
+  [34,  211, 238], // Cyan
+  [59,  130, 246], // Blue
+  [139,  92, 246], // Violet
+];
+
+/* ─── Particle Class ─────────────────────────────────────────── */
+class Particle {
+  x: number;
+  y: number;
+  ox: number; // original x for mouse repel restore
+  oy: number; // original y
+  vx: number;
+  vy: number;
+  radius: number;
+  alpha: number;
+  alphaDir: number;
+  maxAlpha: number;
+  color: readonly [number, number, number];
+
+  constructor(width: number, height: number) {
+    this.x   = Math.random() * width;
+    this.y   = Math.random() * height;
+    this.ox  = this.x;
+    this.oy  = this.y;
+    this.vx  = (Math.random() - 0.5) * 0.18;
+    this.vy  = (Math.random() - 0.5) * 0.18;
+    this.radius   = Math.random() * 1.4 + 0.4;
+    this.maxAlpha = Math.random() * 0.30 + 0.10;
+    this.alpha    = Math.random() * this.maxAlpha;
+    this.alphaDir = 0.0012 + Math.random() * 0.0018;
+    this.color    = PARTICLE_PALETTE[Math.floor(Math.random() * PARTICLE_PALETTE.length)];
+  }
+
+  update(
+    width: number,
+    height: number,
+    mouseX: number | null,
+    mouseY: number | null,
+    isMobile: boolean
+  ) {
+    // Natural drift
+    this.ox += this.vx;
+    this.oy += this.vy;
+
+    // Soft mouse attraction (gentle pull toward cursor, not repulsion)
+    if (!isMobile && mouseX !== null && mouseY !== null) {
+      const dx = mouseX - this.ox;
+      const dy = mouseY - this.oy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const influence = 140; // radius of attraction
+      if (dist < influence && dist > 0) {
+        const strength = (1 - dist / influence) * 0.016;
+        this.x = this.ox + dx * strength * 6;
+        this.y = this.oy + dy * strength * 6;
+      } else {
+        this.x = this.ox;
+        this.y = this.oy;
+      }
+    } else {
+      this.x = this.ox;
+      this.y = this.oy;
+    }
+
+    // Boundary wrap (seamless)
+    const margin = 30;
+    if (this.ox < -margin)        { this.ox = width  + margin; this.x = this.ox; }
+    if (this.ox > width  + margin) { this.ox = -margin;         this.x = this.ox; }
+    if (this.oy < -margin)        { this.oy = height + margin;  this.y = this.oy; }
+    if (this.oy > height + margin) { this.oy = -margin;          this.y = this.oy; }
+
+    // Breathing alpha
+    this.alpha += this.alphaDir;
+    if (this.alpha > this.maxAlpha || this.alpha < 0.05) {
+      this.alphaDir = -this.alphaDir;
+    }
+  }
+
+  draw(ctx: CanvasRenderingContext2D) {
+    const [r, g, b] = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${r},${g},${b},${this.alpha})`;
+    // shadowBlur removed — too expensive per-particle per-frame (GPU cost).
+    // The CSS aurora orbs already provide the glow atmosphere.
+    ctx.fill();
+  }
+}
+
+/* ─── Component ──────────────────────────────────────────────── */
 export default function BackgroundEffects() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef   = useRef<HTMLCanvasElement>(null);
+  const cursorRef   = useRef<HTMLDivElement>(null);
+  const mouseRef    = useRef<{ x: number | null; y: number | null }>({ x: null, y: null });
   const [mounted, setMounted] = useState(false);
+  const [aiOpen,  setAiOpen]  = useState(false); // drives extra glow when AI panel opens
 
+  useEffect(() => { setMounted(true); }, []);
+
+  // Listen for custom event from FullScreenAI so we can amplify glow
   useEffect(() => {
-    setMounted(true);
+    const handleOpen  = () => setAiOpen(true);
+    const handleClose = () => setAiOpen(false);
+    window.addEventListener("ai-panel-open",  handleOpen);
+    window.addEventListener("ai-panel-close", handleClose);
+    return () => {
+      window.removeEventListener("ai-panel-open",  handleOpen);
+      window.removeEventListener("ai-panel-close", handleClose);
+    };
   }, []);
 
+  // Cursor glow tracker
+  const handleGlobalMouseMove = useCallback((e: MouseEvent) => {
+    mouseRef.current = { x: e.clientX, y: e.clientY };
+    if (cursorRef.current) {
+      cursorRef.current.style.left = `${e.clientX}px`;
+      cursorRef.current.style.top  = `${e.clientY}px`;
+    }
+  }, []);
+
+  const handleGlobalMouseLeave = useCallback(() => {
+    mouseRef.current = { x: null, y: null };
+    if (cursorRef.current) {
+      cursorRef.current.style.opacity = "0";
+    }
+  }, []);
+
+  const handleGlobalMouseEnter = useCallback(() => {
+    if (cursorRef.current) {
+      cursorRef.current.style.opacity = "1";
+    }
+  }, []);
+
+  // Canvas particle system
   useEffect(() => {
     if (!mounted) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let animId: number;
     let particles: Particle[] = [];
-    const mouse = { x: null as number | null, y: null as number | null };
 
-    class Particle {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      radius: number;
-      alpha: number;
-      alphaSpeed: number;
-      maxAlpha: number;
-
-      constructor(width: number, height: number) {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.15; // Slow, modern floating speed
-        this.vy = (Math.random() - 0.5) * 0.15;
-        this.radius = Math.random() * 1.2 + 0.5; // Tiny, elegant particles
-        this.maxAlpha = Math.random() * 0.35 + 0.15;
-        this.alpha = Math.random() * this.maxAlpha;
-        this.alphaSpeed = 0.001 + Math.random() * 0.002;
-      }
-
-      update(width: number, height: number) {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        // Subtle boundary bouncing with margin
-        const margin = 20;
-        if (this.x < -margin || this.x > width + margin) this.vx = -this.vx;
-        if (this.y < -margin || this.y > height + margin) this.vy = -this.vy;
-
-        // Keep inside bounds just in case
-        if (this.x < -margin * 2) this.x = width + margin;
-        if (this.x > width + margin * 2) this.x = -margin;
-        if (this.y < -margin * 2) this.y = height + margin;
-        if (this.y > height + margin * 2) this.y = -margin;
-
-        // Subtle opacity pulsing (breathing effect)
-        this.alpha += this.alphaSpeed;
-        if (this.alpha > this.maxAlpha || this.alpha < 0.08) {
-          this.alphaSpeed = -this.alphaSpeed;
-        }
-      }
-
-      draw(context: CanvasRenderingContext2D) {
-        context.beginPath();
-        context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        // Aurora color: cycle between cyan, violet, pink per particle
-        const hues = [
-          `rgba(0, 229, 255, ${this.alpha})`,
-          `rgba(99, 102, 241, ${this.alpha})`,
-          `rgba(236, 72, 153, ${this.alpha})`,
-        ];
-        context.fillStyle = hues[Math.floor((this.x * 3) / window.innerWidth) % 3];
-        context.shadowBlur = this.radius * 4;
-        context.shadowColor = "rgba(99, 102, 241, 0.40)"; // Violet glow
-        context.fill();
-        context.shadowBlur = 0; // Reset shadow for performance
-      }
-    }
-
-    // High DPI resizing logic
-    const resizeCanvas = () => {
-      const dpr = window.devicePixelRatio || 1;
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+    // ── Resize ──
+    const resize = () => {
+      const dpr    = window.devicePixelRatio || 1;
+      const w      = window.innerWidth;
+      const h      = window.innerHeight;
+      canvas.width  = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width  = `${w}px`;
+      canvas.style.height = `${h}px`;
       ctx.scale(dpr, dpr);
-
-      initParticles(width, height);
+      init(w, h);
     };
 
-    const initParticles = (width: number, height: number) => {
-      const isMobile = width < 768;
-      const isTablet = width >= 768 && width < 1024;
-      // Adjust particle count for optimal performance
-      const count = isMobile ? 30 : isTablet ? 55 : 85;
-
-      particles = [];
-      for (let i = 0; i < count; i++) {
-        particles.push(new Particle(width, height));
-      }
+    // ── Init ──
+    const init = (w: number, h: number) => {
+      const isMobile  = w < 768;
+      const isTablet  = w >= 768 && w < 1024;
+      const count     = isMobile ? 20 : isTablet ? 40 : 60;
+      particles = Array.from({ length: count }, () => new Particle(w, h));
     };
 
-    const drawLines = () => {
-      const maxDistance = 95;
-      const mouseMaxDistance = 140;
+    // ── Draw connections ──
+    const drawConnections = (w: number, isMobile: boolean) => {
+      const mx = mouseRef.current.x;
+      const my = mouseRef.current.y;
+      const maxDist      = isMobile ? 80 : 100;
+      const mouseDist    = 160;
 
       for (let i = 0; i < particles.length; i++) {
         const p1 = particles[i];
 
-        // Draw line to mouse
-        if (mouse.x !== null && mouse.y !== null) {
-          const dx = p1.x - mouse.x;
-          const dy = p1.y - mouse.y;
+        // Mouse connection
+        if (!isMobile && mx !== null && my !== null) {
+          const dx   = p1.x - mx;
+          const dy   = p1.y - my;
           const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < mouseMaxDistance) {
-            const alpha = (1 - dist / mouseMaxDistance) * 0.12;
+          if (dist < mouseDist) {
+            const nearCursor = dist < 80;
+            const alpha = (1 - dist / mouseDist) * (nearCursor ? 0.18 : 0.10);
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            
-            const grad = ctx.createLinearGradient(p1.x, p1.y, mouse.x, mouse.y);
-            grad.addColorStop(0, `rgba(0, 229, 255, ${alpha})`);          // Cyan
-            grad.addColorStop(1, `rgba(99, 102, 241, ${alpha * 0.5})`);   // Violet
-            
+            ctx.lineTo(mx, my);
+            const grad = ctx.createLinearGradient(p1.x, p1.y, mx, my);
+            grad.addColorStop(0, `rgba(34,211,238,${alpha})`);
+            grad.addColorStop(1, `rgba(59,130,246,${alpha * 0.4})`);
             ctx.strokeStyle = grad;
-            ctx.lineWidth = 0.45;
+            ctx.lineWidth   = nearCursor ? 0.6 : 0.4;
             ctx.stroke();
           }
         }
 
-        // Draw connections between neighboring particles
+        // Particle-to-particle connections
         for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p1.x - p2.x;
-          const dy = p1.y - p2.y;
+          const p2   = particles[j];
+          const dx   = p1.x - p2.x;
+          const dy   = p1.y - p2.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < maxDistance) {
-            const alpha = (1 - dist / maxDistance) * 0.08;
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.07;
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`; // Violet
-            ctx.lineWidth = 0.35;
+            ctx.strokeStyle = `rgba(139,92,246,${alpha})`;
+            ctx.lineWidth   = 0.35;
             ctx.stroke();
           }
         }
       }
     };
 
+    // ── Animate ──
     const animate = () => {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
+      const w       = window.innerWidth;
+      const h       = window.innerHeight;
+      const isMobile = w < 768;
+      ctx.clearRect(0, 0, w, h);
 
-      ctx.clearRect(0, 0, width, height);
-
-      particles.forEach((p) => {
-        p.update(width, height);
+      particles.forEach(p => {
+        p.update(w, h, mouseRef.current.x, mouseRef.current.y, isMobile);
         p.draw(ctx);
       });
+      drawConnections(w, isMobile);
 
-      drawLines();
-
-      animationFrameId = requestAnimationFrame(animate);
+      animId = requestAnimationFrame(animate);
     };
 
-    // Tracking mouse movements for interactive network connections
-    const handleMouseMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-
-    const handleMouseLeave = () => {
-      mouse.x = null;
-      mouse.y = null;
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
+    // ── Events ──
+    const onMouseMove  = (e: MouseEvent) => { mouseRef.current = { x: e.clientX, y: e.clientY }; };
+    const onMouseLeave = ()              => { mouseRef.current = { x: null, y: null }; };
+    const onTouchMove  = (e: TouchEvent) => {
       if (e.touches.length > 0) {
-        mouse.x = e.touches[0].clientX;
-        mouse.y = e.touches[0].clientY;
+        mouseRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       }
     };
+    const onTouchEnd = () => { mouseRef.current = { x: null, y: null }; };
 
-    const handleTouchEnd = () => {
-      mouse.x = null;
-      mouse.y = null;
-    };
+    resize();
+    window.addEventListener("resize", resize);
 
-    // Accessibility check: disable animations if user prefers reduced motion
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
-
-    if (!prefersReducedMotion) {
-      window.addEventListener("mousemove", handleMouseMove);
-      window.addEventListener("mouseleave", handleMouseLeave);
-      window.addEventListener("touchmove", handleTouchMove);
-      window.addEventListener("touchend", handleTouchEnd);
-      animate();
+    if (!prefersReduced) {
+      window.addEventListener("mousemove",  onMouseMove);
+      window.addEventListener("mouseleave", onMouseLeave);
+      window.addEventListener("touchmove",  onTouchMove,  { passive: true });
+      window.addEventListener("touchend",   onTouchEnd);
+      // Defer animation start by one frame so it doesn't compete with LCP paint
+      requestAnimationFrame(animate);
     } else {
-      // Draw static nodes and links if reduced motion is requested
-      particles.forEach((p) => p.draw(ctx));
-      drawLines();
+      // Static render only for reduced-motion users
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const isMobile = w < 768;
+      particles.forEach(p => p.draw(ctx));
+      drawConnections(w, isMobile);
     }
 
     return () => {
-      window.removeEventListener("resize", resizeCanvas);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseleave", handleMouseLeave);
-      window.removeEventListener("touchmove", handleTouchMove);
-      window.removeEventListener("touchend", handleTouchEnd);
-      cancelAnimationFrame(animationFrameId);
+      cancelAnimationFrame(animId);
+      window.removeEventListener("resize",     resize);
+      window.removeEventListener("mousemove",  onMouseMove);
+      window.removeEventListener("mouseleave", onMouseLeave);
+      window.removeEventListener("touchmove",  onTouchMove);
+      window.removeEventListener("touchend",   onTouchEnd);
     };
   }, [mounted]);
+
+  // Cursor glow mouse tracking (document-level)
+  useEffect(() => {
+    if (!mounted) return;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    document.addEventListener("mousemove",  handleGlobalMouseMove);
+    document.addEventListener("mouseleave", handleGlobalMouseLeave);
+    document.addEventListener("mouseenter", handleGlobalMouseEnter);
+    return () => {
+      document.removeEventListener("mousemove",  handleGlobalMouseMove);
+      document.removeEventListener("mouseleave", handleGlobalMouseLeave);
+      document.removeEventListener("mouseenter", handleGlobalMouseEnter);
+    };
+  }, [mounted, handleGlobalMouseMove, handleGlobalMouseLeave, handleGlobalMouseEnter]);
 
   if (!mounted) return null;
 
   return (
     <>
-      {/* Background Deep Midnight Gradient Base */}
-      <div className="fixed inset-0 -z-20" style={{ backgroundColor: "var(--bg-dark-1)" }} />
+      {/* ── Layer 1: Deep Dark Base ── */}
+      <div
+        className="fixed inset-0 pointer-events-none"
+        style={{ backgroundColor: "#050816", zIndex: -20 }}
+      />
 
-      {/* Floating Ambient Glow Orbs */}
+      {/* ── Layer 2: Aurora Gradient Orbs ── */}
       <div className="glow-orbs-container">
-        <div className="glow-orb glow-orb-blue" />
-        <div className="glow-orb glow-orb-cyan" />
-        <div className="glow-orb glow-orb-violet" />
+        <div className="glow-orb glow-orb-1" />
+        <div className="glow-orb glow-orb-2" />
+        <div className="glow-orb glow-orb-3" />
+        <div className="glow-orb glow-orb-4" />
+        <div className="glow-orb glow-orb-5" />
       </div>
 
-      {/* Faint Digital Grid */}
+      {/* ── Layer 3: Futuristic Data Grid ── */}
       <div className="digital-grid" />
 
-      {/* Neural Network Interactive Canvas */}
+      {/* ── Layer 4: Neural Particle Canvas ── */}
       <canvas
         ref={canvasRef}
-        className="fixed inset-0 -z-8 pointer-events-none block"
+        className="fixed inset-0 pointer-events-none block"
+        style={{ zIndex: -8 }}
+        aria-hidden="true"
       />
+
+      {/* ── Layer 4.5: Cursor Glow ── */}
+      <div
+        ref={cursorRef}
+        className="cursor-glow"
+        aria-hidden="true"
+        style={{
+          opacity: 1,
+          // Extra glow when AI panel is open
+          filter: aiOpen
+            ? "blur(8px) brightness(1.6)"
+            : "blur(8px)",
+        }}
+      />
+
+      {/* ── Layer 5: Readability Overlay ── */}
+      <div className="readability-overlay" aria-hidden="true" />
+
+      {/* ── AI panel open: subtle extra ambient light ── */}
+      {aiOpen && (
+        <div
+          className="fixed inset-0 pointer-events-none"
+          style={{
+            zIndex: -6,
+            background:
+              "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(34,211,238,0.04) 0%, transparent 100%)",
+          }}
+          aria-hidden="true"
+        />
+      )}
     </>
   );
 }

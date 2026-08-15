@@ -3,10 +3,14 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, X } from "lucide-react";
+import dynamic from "next/dynamic";
 
-import Sidebar from "./Sidebar";
-import ChatArea from "./ChatArea";
-import WelcomePopup from "./WelcomePopup";
+// Heavy sub-components — excluded from the initial JS bundle.
+// They only start loading when the panel opens or after 1.5 s (WelcomePopup).
+// ssr: false is valid here because this is a Client Component.
+const Sidebar     = dynamic(() => import("./Sidebar"),      { ssr: false });
+const ChatArea    = dynamic(() => import("./ChatArea"),     { ssr: false });
+const WelcomePopup = dynamic(() => import("./WelcomePopup"), { ssr: false });
 
 export default function FullScreenAI() {
   const [open, setOpen] = useState(false);

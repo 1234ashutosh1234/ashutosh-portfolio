@@ -1,0 +1,412 @@
+/* ═══════════════════════════════════════════════════════════════
+   Premium AI/Futuristic Background System
+   Base: #050816 | Cyan #22D3EE | Blue #3B82F6 | Violet #8B5CF6 | Pink #EC4899
+═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-base:      #050816;
+  --bg-dark-1:    #050816;
+  --bg-dark-2:    #070c1f;
+  --bg-dark-3:    #0a1028;
+
+  /* Text */
+  --text-main:      #F0F4FF;
+  --text-secondary: #A5B4FC;
+
+  /* Brand accents */
+  --color-primary:   #22D3EE;   /* Electric Cyan  */
+  --color-secondary: #3B82F6;   /* Blue           */
+  --color-accent:    #8B5CF6;   /* Violet         */
+  --color-pink:      #EC4899;   /* Magenta / Pink */
+
+  /* Glow helpers */
+  --glow-cyan:   rgba(34,  211, 238, 0.18);
+  --glow-blue:   rgba(59,  130, 246, 0.16);
+  --glow-violet: rgba(139,  92, 246, 0.16);
+  --glow-pink:   rgba(236,  72, 153, 0.14);
+
+  /* Particle canvas z-index (above grid, below content) */
+  --z-base: -20;
+  --z-orbs: -10;
+  --z-grid:  -9;
+  --z-canvas: -8;
+  --z-overlay: -7;
+}
+
+/* ─── Base Body ───────────────────────────────────────────────── */
+body {
+  background-color: var(--bg-base);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   AURORA ORB KEYFRAMES
+═══════════════════════════════════════════════════════════════ */
+@keyframes orb-drift-1 {
+  0%   { transform: translate(0px,    0px)   scale(1)    rotate(0deg);  }
+  25%  { transform: translate(110px, -55px)  scale(1.10) rotate(6deg);  }
+  50%  { transform: translate(55px,   95px)  scale(0.93) rotate(-4deg); }
+  75%  { transform: translate(-75px,  38px)  scale(1.07) rotate(3deg);  }
+  100% { transform: translate(0px,    0px)   scale(1)    rotate(0deg);  }
+}
+
+@keyframes orb-drift-2 {
+  0%   { transform: translate(0px,    0px)   scale(1)    rotate(0deg);  }
+  30%  { transform: translate(-95px,  65px)  scale(1.09) rotate(-5deg); }
+  60%  { transform: translate(75px,  -48px)  scale(0.94) rotate(9deg);  }
+  100% { transform: translate(0px,    0px)   scale(1)    rotate(0deg);  }
+}
+
+@keyframes orb-drift-3 {
+  0%   { transform: translate(0px,  0px)    scale(1);    }
+  40%  { transform: translate(85px, -85px)  scale(1.13); }
+  70%  { transform: translate(-45px, 58px)  scale(0.91); }
+  100% { transform: translate(0px,  0px)    scale(1);    }
+}
+
+@keyframes orb-drift-4 {
+  0%   { transform: translate(0px,   0px)   scale(1);    }
+  35%  { transform: translate(-60px, -70px) scale(1.08); }
+  65%  { transform: translate(70px,   55px) scale(0.95); }
+  100% { transform: translate(0px,   0px)   scale(1);    }
+}
+
+@keyframes orb-drift-5 {
+  0%   { transform: translate(0px,  0px)    scale(1)    rotate(0deg);  }
+  45%  { transform: translate(80px,  70px)  scale(1.11) rotate(-7deg); }
+  80%  { transform: translate(-50px,-40px)  scale(0.92) rotate(5deg);  }
+  100% { transform: translate(0px,  0px)    scale(1)    rotate(0deg);  }
+}
+
+/* Horizontal aurora sweep band */
+@keyframes aurora-sweep {
+  0%   { opacity: 0.18; transform: scaleX(0.88) translateX(-4%); }
+  50%  { opacity: 0.38; transform: scaleX(1.08) translateX(4%);  }
+  100% { opacity: 0.18; transform: scaleX(0.88) translateX(-4%); }
+}
+
+/* Cursor glow fade */
+@keyframes cursor-pulse {
+  0%   { opacity: 0.55; }
+  50%  { opacity: 0.35; }
+  100% { opacity: 0.55; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYER 1 — SOLID DARK BASE
+═══════════════════════════════════════════════════════════════ */
+.bg-base-layer {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-base);
+  z-index: var(--z-base);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYER 2 — AURORA GRADIENT ORBS
+═══════════════════════════════════════════════════════════════ */
+.glow-orbs-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: var(--z-orbs);
+  width: 100%;
+  height: 100%;
+}
+
+/* Aurora sweep at top */
+.glow-orbs-container::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: -10%;
+  width: 120%;
+  height: 300px;
+  background: linear-gradient(
+    180deg,
+    rgba(34,  211, 238, 0.07)  0%,
+    rgba(59,  130, 246, 0.10) 35%,
+    rgba(139,  92, 246, 0.08) 60%,
+    rgba(236,  72, 153, 0.05) 80%,
+    transparent               100%
+  );
+  filter: blur(40px);
+  animation: aurora-sweep 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Base Orb Styles ────────────────────────────────────────── */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+
+/* Orb 1 — Cyan (top-left, large) */
+.glow-orb-1 {
+  width: 850px;
+  height: 850px;
+  background: radial-gradient(ellipse at center,
+    rgba(34, 211, 238, 0.20) 0%,
+    rgba(59, 130, 246, 0.10) 55%,
+    transparent 78%
+  );
+  filter: blur(110px);
+  top: -280px;
+  left: -220px;
+  animation: orb-drift-1 28s ease-in-out infinite;
+  opacity: 1;
+}
+
+/* Orb 2 — Blue (center-right) */
+.glow-orb-2 {
+  width: 750px;
+  height: 750px;
+  background: radial-gradient(ellipse at center,
+    rgba(59, 130, 246, 0.18) 0%,
+    rgba(139, 92, 246, 0.10) 55%,
+    transparent 80%
+  );
+  filter: blur(130px);
+  top: 10%;
+  right: -180px;
+  animation: orb-drift-2 34s ease-in-out infinite;
+  opacity: 1;
+}
+
+/* Orb 3 — Violet (center) */
+.glow-orb-3 {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(ellipse at center,
+    rgba(139, 92, 246, 0.16) 0%,
+    rgba(59, 130, 246, 0.09) 55%,
+    transparent 80%
+  );
+  filter: blur(120px);
+  top: 30%;
+  left: 20%;
+  animation: orb-drift-3 24s ease-in-out infinite;
+  opacity: 1;
+}
+
+/* Orb 4 — Pink (bottom-right) */
+.glow-orb-4 {
+  width: 750px;
+  height: 750px;
+  background: radial-gradient(ellipse at center,
+    rgba(236, 72, 153, 0.15) 0%,
+    rgba(139, 92, 246, 0.09) 55%,
+    transparent 78%
+  );
+  filter: blur(140px);
+  bottom: -200px;
+  right: -160px;
+  animation: orb-drift-4 30s ease-in-out infinite;
+  opacity: 1;
+}
+
+/* Orb 5 — Cyan-Violet mix (bottom-left) */
+.glow-orb-5 {
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(ellipse at center,
+    rgba(34, 211, 238, 0.13) 0%,
+    rgba(236, 72, 153, 0.10) 55%,
+    transparent 80%
+  );
+  filter: blur(150px);
+  bottom: -150px;
+  left: -120px;
+  animation: orb-drift-5 22s ease-in-out infinite;
+  opacity: 1;
+}
+
+/* Legacy aliases for backward compat */
+.glow-orb-blue   { --orb: 1; }
+.glow-orb-cyan   { --orb: 2; }
+.glow-orb-violet { --orb: 3; }
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYER 3 — FUTURISTIC GRID
+═══════════════════════════════════════════════════════════════ */
+.digital-grid {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(to right,  rgba(34, 211, 238, 0.030) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: var(--z-grid);
+  /* Fade toward edges */
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYER 5 — DARK READABILITY OVERLAY
+═══════════════════════════════════════════════════════════════ */
+.readability-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 22, 0.40);
+  pointer-events: none;
+  z-index: var(--z-overlay);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CURSOR GLOW
+═══════════════════════════════════════════════════════════════ */
+.cursor-glow {
+  position: fixed;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.07) 0%,
+    rgba(59, 130, 246, 0.04) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-canvas);
+  animation: cursor-pulse 3s ease-in-out infinite;
+  transition: opacity 0.4s ease;
+  filter: blur(8px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLASSMORPHISM CARDS
+═══════════════════════════════════════════════════════════════ */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 0  0px  1px rgba(34, 211, 238, 0.03) inset,
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(34, 211, 238, 0.22);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.50),
+    0 0 28px rgba(34, 211, 238, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Global glass override for existing Tailwind utility classes */
+.bg-white\/5 {
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GRADIENT TEXT
+═══════════════════════════════════════════════════════════════ */
+.gradient-text {
+  background: linear-gradient(90deg, #22D3EE, #3B82F6, #8B5CF6, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTION DIVIDER GLOW LINE
+═══════════════════════════════════════════════════════════════ */
+.section-glow-glow {
+  position: relative;
+}
+
+.section-glow-glow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(34,  211, 238, 0.40),
+    rgba(59,  130, 246, 0.40),
+    rgba(139,  92, 246, 0.35),
+    rgba(236,  72, 153, 0.30),
+    transparent
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CARD / BORDER OVERRIDES
+═══════════════════════════════════════════════════════════════ */
+.border-cyan-500\/20,
+.border-white\/10 {
+  border-color: rgba(34, 211, 238, 0.14) !important;
+}
+
+.hover\:border-cyan-400:hover {
+  border-color: #22D3EE !important;
+  box-shadow:
+    0 0 22px rgba(34,  211, 238, 0.18),
+    0 0 45px rgba(59,  130, 246, 0.09);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   AI ASSISTANT BUTTON RING
+═══════════════════════════════════════════════════════════════ */
+@keyframes ai-ring-pulse {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  70%  { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.ai-btn-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(34, 211, 238, 0.60);
+  animation: ai-ring-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.ai-btn-ring-2 {
+  animation-delay: 0.8s;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PREFERS-REDUCED-MOTION — disable all animations
+═══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .glow-orb,
+  .glow-orbs-container::after,
+  .cursor-glow,
+  .ai-btn-ring {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE — simplify
+═══════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .glow-orb-1 { width: 500px; height: 500px; filter: blur(100px); }
+  .glow-orb-2 { width: 420px; height: 420px; filter: blur(110px); }
+  .glow-orb-3 { width: 400px; height: 400px; filter: blur(100px); }
+  .glow-orb-4 { width: 380px; height: 380px; filter: blur(120px); }
+  .glow-orb-5 { width: 340px; height: 340px; filter: blur(130px); }
+  .cursor-glow { display: none; }
+  .digital-grid { background-size: 80px 80px; }
+}

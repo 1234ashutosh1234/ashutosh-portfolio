@@ -20,24 +20,27 @@ export default function Navbar() {
 
   useEffect(() => {
     const sections = document.querySelectorAll("section[id]");
+    // Track pending RAF to avoid queuing multiple frames per scroll burst
+    let rafPending = false;
 
     const onScroll = () => {
-      let current = "home";
-
-      sections.forEach((section) => {
-        const top = (section as HTMLElement).offsetTop - 120;
-        const height = (section as HTMLElement).offsetHeight;
-
-        if (window.scrollY >= top && window.scrollY < top + height) {
-          current = section.getAttribute("id") || "home";
-        }
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        let current = "home";
+        sections.forEach((section) => {
+          const top = (section as HTMLElement).offsetTop - 120;
+          const height = (section as HTMLElement).offsetHeight;
+          if (window.scrollY >= top && window.scrollY < top + height) {
+            current = section.getAttribute("id") || "home";
+          }
+        });
+        setActive(current);
+        rafPending = false;
       });
-
-      setActive(current);
     };
 
-    window.addEventListener("scroll", onScroll);
-
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
