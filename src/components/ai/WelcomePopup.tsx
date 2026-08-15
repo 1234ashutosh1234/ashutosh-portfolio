@@ -86,7 +86,7 @@ export default function WelcomePopup({
           </h2>
 
           <p className="mt-2 text-sm text-gray-300">
-            Need help exploring my portfolio?
+            Hi! I&apos;m Ashutosh Raj&apos;s AI Portfolio Assistant. I can help you quickly explore his skills, projects, resume, certifications and experience.
           </p>
 
         </div>

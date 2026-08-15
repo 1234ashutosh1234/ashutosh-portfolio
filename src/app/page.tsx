@@ -8,6 +8,7 @@ import ScrollProgress  from "../components/layout/ScrollProgress";
 // ── Below-the-fold: dynamically imported (separate JS chunks) ─
 // These are all "use client" components — code-split automatically
 const About             = dynamic(() => import("../components/about/About"));
+const WhyHireMe         = dynamic(() => import("../components/home/WhyHireMe"));
 const Education         = dynamic(() => import("../components/education/Education"));
 const Experience        = dynamic(() => import("../components/experience/Experience"));
 const Skills            = dynamic(() => import("../components/skills/Skills"));
@@ -36,6 +37,8 @@ export default function Home() {
         <Hero />
 
         <About />
+
+        <WhyHireMe />
 
         <Education />
 

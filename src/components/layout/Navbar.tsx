@@ -74,6 +74,7 @@ export default function Navbar() {
         <a
           href="/resume/Ashutosh_Rajj_Resume.pdf"
           target="_blank"
+          rel="noopener noreferrer"
           className="hidden rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] px-6 py-3 text-sm font-semibold text-white transition hover:scale-105 lg:block"
         >
           Resume

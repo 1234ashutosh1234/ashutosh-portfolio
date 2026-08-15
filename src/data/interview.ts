@@ -4,64 +4,110 @@ export const interview = {
       "introduce yourself",
       "tell me about yourself",
       "self introduction",
+      "who are you",
     ],
 
-    answer: `Hello, I'm Ashutosh Raj.
-
-I'm currently pursuing a Bachelor of Technology in Computer Science and Engineering.
-
-I enjoy building AI-powered applications, Full Stack web applications and Data Analytics solutions.
-
-Recently I built projects like the N100 Financial Intelligence Platform, Bluestock Mutual Fund Analytics Dashboard and this AI Portfolio.
-
-I'm looking for internship opportunities where I can contribute while continuously learning from experienced engineers.`,
+    answer: `Hi! I'm Ashutosh Raj's AI Portfolio Assistant. I can help you quickly explore his skills, projects, resume, certifications and experience.`,
   },
 
   hire: {
     keywords: [
-      "why should we hire you",
+      "why should i consider ashutosh",
+      "why should we hire ashutosh",
+      "why hire ashutosh",
       "why hire you",
+      "why consider ashutosh",
     ],
 
-    answer: `I believe my biggest strengths are my ability to learn quickly, solve real-world problems and build complete applications instead of only academic projects.
-
-I enjoy learning new technologies and turning ideas into working software.`,
+    answer: `Ashutosh brings hands-on experience building end-to-end data analytics and full-stack web applications (such as the Nifty 100 Financial Intelligence Platform and Bluestock Mutual Fund Dashboard). He has completed a Data Analyst Internship at Bluestock Fintech and holds certifications from Oracle (Agentic AI), TCS iON, and NPTEL.`,
   },
 
-  strengths: {
+  recruiterSummary: {
     keywords: [
-      "strength",
-      "strengths",
+      "recruiter summary",
+      "candidate overview",
+      "summary of ashutosh",
+      "profile overview",
+      "executive summary",
     ],
 
-    answer: `• Problem Solving
+    answer: `📋 Candidate Overview — Ashutosh Raj
 
-• Fast Learner
-
-• Team Player
-
-• AI & Machine Learning
-
-• Full Stack Development
-
-• Continuous Learning`,
+• Education: B.Tech in Computer Science & Engineering (Expected 2027), Bihar Engineering University, Patna.
+• Focus Areas: AI & Machine Learning, Data Analytics, Python Data Engines, and Full Stack Web Development.
+• Internship: Data Analyst Intern at Bluestock Fintech (May 2026 – July 2026).
+• Key Projects: N100 Financial Intelligence Platform (Python, SQLite, Streamlit), Bluestock Mutual Fund Capstone (CAGR & NAV Analytics), Personal Portfolio Web App (Next.js, TypeScript).
+• Top Certifications: Oracle Agentic AI Associate, TCS iON AI Foundation, NPTEL Elite Cloud Computing (IIT Kanpur) & IoT (IIT Kharagpur).
+• Repositories & Contact: GitHub: github.com/1234ashutosh1234 | Email: ashu953442@gmail.com`,
   },
 
-  weakness: {
+  strongestSkills: {
     keywords: [
-      "weakness",
-      "weaknesses",
+      "strongest technical skills",
+      "strongest skills",
+      "top skills",
+      "core competencies",
     ],
 
-    answer: `As a fresher I'm still gaining industry experience, but I actively build projects and continuously improve my technical skills through hands-on practice.`,
+    answer: `Ashutosh's strongest technical skills are:
+• Python, Pandas & NumPy (Data Processing & Analytics)
+• SQL & SQLite (Relational Database Design)
+• Streamlit & Plotly (Interactive Data Dashboards)
+• Next.js, React & TypeScript (Modern Full Stack Web Apps)
+• Tailwind CSS & Framer Motion (Responsive UI / Micro-Animations)
+• Git & GitHub (Version Control & Collaboration)`,
   },
 
-  internship: {
+  bestProject: {
     keywords: [
-      "why this internship",
-      "internship",
+      "best project",
+      "top project",
+      "featured project",
+      "major project",
+      "tell me about his best project",
     ],
 
-    answer: `I'm looking for an internship where I can apply my knowledge to real-world problems, collaborate with experienced engineers and grow professionally while contributing to meaningful projects.`,
+    answer: `Ashutosh's featured project is the N100 Financial Intelligence Platform — an end-to-end fundamental analysis tool for Nifty 100 benchmark stocks. It features an SQLite relational database, Pandas data processing engine, automated financial health scoring, and interactive Plotly visualization dashboards built in Streamlit.`,
+  },
+
+  aiProjects: {
+    keywords: [
+      "does he have ai/ml projects",
+      "ai ml projects",
+      "ai projects",
+      "machine learning projects",
+    ],
+
+    answer: `Yes — Ashutosh's AI/ML projects include:
+1. N100 Financial Intelligence Engine — Automated health scoring and ratio analytics algorithms across Nifty 100 stocks.
+2. AI Portfolio Assistant — Next.js assistant with intent classification and Gemini integration.
+3. Oracle Certified Agentic AI & TCS iON AI Foundation coursework implementations.`,
+  },
+
+  techUsed: {
+    keywords: [
+      "what technologies does he use",
+      "technologies used",
+      "tech stack used",
+      "tools used",
+    ],
+
+    answer: `Ashutosh works with:
+• Languages: Python, Java, JavaScript, TypeScript, SQL, HTML5, CSS3
+• Frameworks: Next.js, React, Streamlit, Tailwind CSS
+• Libraries: Pandas, NumPy, Plotly, Matplotlib, Framer Motion
+• Databases: SQLite
+• Platforms & Tools: Git, GitHub, Vercel, VS Code, Jupyter Notebooks, Tableau, Power BI`,
+  },
+
+  unverified: {
+    keywords: [
+      "salary",
+      "previous company salary",
+      "years of experience",
+      "work experience 10 years",
+    ],
+
+    answer: `Information unavailable in verified profile. Ashutosh is a Computer Science Engineering student (expected graduation 2027) with Data Analyst internship experience at Bluestock Fintech. For specific inquiries, please contact him directly at ashu953442@gmail.com.`,
   },
 };
