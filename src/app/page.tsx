@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 // ── Critical path: above-the-fold, always static ──────────────
 import Navbar          from "../components/layout/Navbar";
 import Hero            from "../components/home/Hero";
+import RecruiterSnapshot from "../components/home/RecruiterSnapshot";
 import ScrollProgress  from "../components/layout/ScrollProgress";
 
 // ── Below-the-fold: dynamically imported (separate JS chunks) ─
@@ -35,6 +36,8 @@ export default function Home() {
       <main>
 
         <Hero />
+
+        <RecruiterSnapshot />
 
         <About />
 

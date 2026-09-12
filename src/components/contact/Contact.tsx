@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, MapPin, Send, Download, CheckCircle2 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Contact() {
@@ -30,23 +30,23 @@ export default function Contact() {
       );
 
       form.current.reset();
-      setSuccess("✅ Message sent successfully!");
+      setSuccess("✅ Message sent successfully! I'll get back to you promptly.");
 
       setTimeout(() => {
         setSuccess("");
-      }, 4000);
+      }, 5000);
     } catch (err: unknown) {
       console.error(err);
 
       if (err && typeof err === "object" && "text" in err) {
         setError(String((err as { text: string }).text));
       } else {
-        setError("❌ Failed to send message.");
+        setError("❌ Failed to send message. Please reach out directly via email.");
       }
 
       setTimeout(() => {
         setError("");
-      }, 4000);
+      }, 5000);
     } finally {
       setLoading(false);
     }
@@ -55,148 +55,201 @@ export default function Contact() {
   return (
     <section id="contact" className="bg-transparent py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Heading */}
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
           className="mb-14 text-center"
         >
-          <p className="uppercase tracking-[8px] text-cyan-400 font-semibold text-xs sm:text-sm">
-            Get In Touch
-          </p>
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-3">
+            <CheckCircle2 size={13} /> Get In Touch
+          </span>
 
-          <h2 className="mt-2 bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 bg-clip-text text-3xl sm:text-5xl font-extrabold text-transparent">
-            Contact Me
+          <h2 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
+            Let&apos;s Build Something Meaningful
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-gray-300">
-            I&apos;m always open to internship opportunities, technical collaborations, and project inquiries.
+            Open to internship, entry-level software engineering, AI/ML and data-focused opportunities.
           </p>
         </motion.div>
 
-        <div className="grid gap-10 lg:grid-cols-2">
-          {/* Left Contact Cards */}
+        <div className="grid gap-10 lg:grid-cols-12">
+          {/* Left: Contact Info & Quick Action Buttons (5 cols) */}
           <motion.div
-            initial={{ opacity: 0, x: -60 }}
+            initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="space-y-4 sm:space-y-6"
+            className="lg:col-span-5 space-y-4"
           >
-            <div className="rounded-3xl border border-cyan-500/20 bg-white/5 p-5 sm:p-6 backdrop-blur-xl flex items-center gap-4 sm:gap-5">
-              <Mail className="text-cyan-400 shrink-0" size={24} />
+            {/* Email Card */}
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl flex items-center gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+                <Mail size={22} />
+              </div>
               <div className="min-w-0 flex-1">
-                <h3 className="font-bold text-white text-base">Email</h3>
-                <p className="text-gray-300 text-sm sm:text-base break-all">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                  Email Directly
+                </h3>
+                <a
+                  href="mailto:ashu953442@gmail.com"
+                  className="text-white font-medium text-sm sm:text-base hover:text-cyan-300 transition break-all"
+                >
                   ashu953442@gmail.com
-                </p>
+                </a>
               </div>
             </div>
 
-            <div className="rounded-3xl border border-cyan-500/20 bg-white/5 p-5 sm:p-6 backdrop-blur-xl flex items-center gap-4 sm:gap-5">
-              <Phone className="text-cyan-400 shrink-0" size={24} />
-              <div>
-                <h3 className="font-bold text-white text-base">Phone</h3>
-                <p className="text-gray-300 text-sm sm:text-base">
-                  +91 XXXXX XXXXX
-                </p>
+            {/* Location Card */}
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl flex items-center gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+                <MapPin size={22} />
               </div>
-            </div>
-
-            <div className="rounded-3xl border border-cyan-500/20 bg-white/5 p-5 sm:p-6 backdrop-blur-xl flex items-center gap-4 sm:gap-5">
-              <MapPin className="text-cyan-400 shrink-0" size={24} />
               <div>
-                <h3 className="font-bold text-white text-base">Location</h3>
-                <p className="text-gray-300 text-sm sm:text-base">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                  Location
+                </h3>
+                <p className="text-white font-medium text-sm sm:text-base">
                   Bihar, India
                 </p>
               </div>
             </div>
 
-            <div className="flex gap-4 pt-2">
-              <a
-                href="https://github.com/1234ashutosh1234"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-cyan-500 p-3.5 text-white transition hover:bg-cyan-500/20"
-              >
-                <FaGithub size={20} />
-              </a>
+            {/* 4 Recruiter Quick Connect Buttons */}
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl space-y-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
+                Quick Candidate Connect
+              </h3>
 
-              <a
-                href="https://www.linkedin.com/in/ashutosh-raj-90740731a/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-cyan-500 p-3.5 text-white transition hover:bg-cyan-500/20"
-              >
-                <FaLinkedin size={20} />
-              </a>
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href="mailto:ashu953442@gmail.com"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20 hover:border-cyan-400"
+                >
+                  <Mail size={14} />
+                  <span>Email Me</span>
+                </a>
+
+                <a
+                  href="/resume/Ashutosh_Rajj_Resume.pdf"
+                  download="Ashutosh_Raj_Resume.pdf"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-purple-500/30 bg-purple-500/10 p-3 text-xs font-semibold text-purple-300 transition hover:bg-purple-500/20 hover:border-purple-400"
+                >
+                  <Download size={14} />
+                  <span>Resume PDF</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/ashutosh-raj-90740731a/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-xs font-semibold text-gray-200 transition hover:bg-white/10 hover:border-[#6366F1] hover:text-indigo-300"
+                >
+                  <FaLinkedin size={14} />
+                  <span>LinkedIn</span>
+                </a>
+
+                <a
+                  href="https://github.com/1234ashutosh1234"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-xs font-semibold text-gray-200 transition hover:bg-white/10 hover:border-cyan-400 hover:text-cyan-300"
+                >
+                  <FaGithub size={14} />
+                  <span>GitHub</span>
+                </a>
+              </div>
             </div>
           </motion.div>
 
-          {/* Right Contact Form */}
+          {/* Right: Working EmailJS Form (7 cols) */}
           <motion.form
             ref={form}
             onSubmit={sendEmail}
-            initial={{ opacity: 0, x: 60 }}
+            initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="rounded-3xl border border-cyan-500/20 bg-white/5 p-5 sm:p-8 backdrop-blur-xl max-w-full"
+            className="lg:col-span-7 rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8 backdrop-blur-xl shadow-xl"
           >
-            <input
-              type="text"
-              name="from_name"
-              required
-              placeholder="Your Name"
-              className="mb-4 w-full rounded-xl border border-white/10 bg-[#111827] p-3.5 text-sm text-white placeholder-gray-400 outline-none focus:border-cyan-400"
-            />
-            <input
-              type="email"
-              name="from_email"
-              required
-              placeholder="Your Email"
-              className="mb-4 w-full rounded-xl border border-white/10 bg-[#111827] p-3.5 text-sm text-white placeholder-gray-400 outline-none focus:border-cyan-400"
-            />
-            <input
-              type="text"
-              name="subject"
-              required
-              placeholder="Subject"
-              className="mb-4 w-full rounded-xl border border-white/10 bg-[#111827] p-3.5 text-sm text-white placeholder-gray-400 outline-none focus:border-cyan-400"
-            />
-            <textarea
-              rows={5}
-              name="message"
-              required
-              placeholder="Your Message"
-              className="mb-5 w-full rounded-xl border border-white/10 bg-[#111827] p-3.5 text-sm text-white placeholder-gray-400 outline-none focus:border-cyan-400"
-            />
+            <h3 className="text-xl font-bold text-white mb-4">
+              Send a Direct Message
+            </h3>
 
-            <input type="hidden" name="_subject" value="New Portfolio Contact Message" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value="https://ashutoshvats.in" />
+            <div className="grid gap-4 sm:grid-cols-2 mb-4">
+              <div>
+                <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                  Your Name
+                </label>
+                <input
+                  type="text"
+                  name="from_name"
+                  required
+                  placeholder="e.g. Sarah Connor"
+                  className="w-full rounded-xl border border-white/10 bg-[#0F172A]/80 p-3 text-sm text-white placeholder-gray-500 outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                  Your Email
+                </label>
+                <input
+                  type="email"
+                  name="from_email"
+                  required
+                  placeholder="e.g. sarah@company.com"
+                  className="w-full rounded-xl border border-white/10 bg-[#0F172A]/80 p-3 text-sm text-white placeholder-gray-500 outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+                />
+              </div>
+            </div>
+
+            <div className="mb-4">
+              <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                Subject
+              </label>
+              <input
+                type="text"
+                name="subject"
+                required
+                placeholder="e.g. Internship Opportunity / Technical Collaboration"
+                className="w-full rounded-xl border border-white/10 bg-[#0F172A]/80 p-3 text-sm text-white placeholder-gray-500 outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+              />
+            </div>
+
+            <div className="mb-5">
+              <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                Message
+              </label>
+              <textarea
+                rows={4}
+                name="message"
+                required
+                placeholder="Share role details, team context, or project questions..."
+                className="w-full rounded-xl border border-white/10 bg-[#0F172A]/80 p-3 text-sm text-white placeholder-gray-500 outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 resize-none"
+              />
+            </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 px-8 py-3.5 text-sm font-semibold text-white transition hover:scale-105 disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500 px-7 py-3 text-sm font-semibold text-white transition hover:scale-[1.02] shadow-lg shadow-cyan-500/20 disabled:opacity-50 cursor-pointer"
             >
-              <Send size={18} />
-              {loading ? "Sending..." : "Send Message"}
+              <Send size={15} />
+              {loading ? "Sending Message..." : "Send Message"}
             </button>
 
             {success && (
-              <p className="mt-4 rounded-xl bg-green-500/20 p-3.5 text-xs sm:text-sm text-green-400">
+              <p className="mt-4 rounded-xl bg-emerald-500/20 border border-emerald-500/30 p-3 text-xs sm:text-sm text-emerald-300">
                 {success}
               </p>
             )}
 
             {error && (
-              <p className="mt-4 rounded-xl bg-red-500/20 p-3.5 text-xs sm:text-sm text-red-400">
+              <p className="mt-4 rounded-xl bg-red-500/20 border border-red-500/30 p-3 text-xs sm:text-sm text-red-300">
                 {error}
               </p>
             )}

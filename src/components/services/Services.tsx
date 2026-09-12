@@ -3,49 +3,40 @@
 import { motion } from "framer-motion";
 import {
   Brain,
-  Code2,
-  Database,
-  Globe,
   BarChart3,
-  Cpu,
+  Globe,
+  Wrench,
+  CheckCircle2,
 } from "lucide-react";
 
-const services = [
+const buildCategories = [
   {
     icon: Brain,
-    title: "Artificial Intelligence",
+    title: "AI Applications",
     description:
-      "Building intelligent applications using AI concepts, automation, and modern tools.",
-  },
-  {
-    icon: Cpu,
-    title: "Machine Learning",
-    description:
-      "Creating predictive models, data-driven solutions, and ML-powered applications.",
+      "Intelligent decision-support platforms, NLP classification pipelines, local speech-to-text, and contextual AI assistants.",
+    tag: "NLP • Speech • AI Systems",
   },
   {
     icon: BarChart3,
     title: "Data Analytics",
     description:
-      "Transforming raw data into meaningful insights using Python, SQL, and visualization tools.",
-  },
-  {
-    icon: Code2,
-    title: "Python Development",
-    description:
-      "Developing scalable Python applications, automation scripts, APIs, and dashboards.",
+      "Quantitative analytics engines, benchmark screening platforms, and multi-factor scoring systems using Pandas and Plotly.",
+    tag: "Financial • Scoring • EDA",
   },
   {
     icon: Globe,
-    title: "Full Stack Development",
+    title: "Full-Stack Applications",
     description:
-      "Building responsive web applications using React, Next.js, TypeScript, and Tailwind CSS.",
+      "Responsive, high-performance web applications built with Next.js App Router, React 19, FastAPI, and PostgreSQL.",
+    tag: "Next.js • FastAPI • PostgreSQL",
   },
   {
-    icon: Database,
-    title: "Database Management",
+    icon: Wrench,
+    title: "Developer / Automation Tools",
     description:
-      "Designing and managing SQL databases, data models, and efficient backend systems.",
+      "Webhook-driven platforms, automated pull request review engines, multi-file diff parsers, and CI/CD pipelines.",
+    tag: "GitHub API • Webhooks • DevOps",
   },
 ];
 
@@ -53,68 +44,69 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="bg-transparent py-24"
+      className="bg-transparent py-20"
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
 
-        {/* Heading */}
-
+        {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="mb-20 text-center"
+          className="mb-12 text-center"
         >
-          <p className="uppercase tracking-[8px] text-cyan-400">
-            What I Do
-          </p>
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-3">
+            <CheckCircle2 size={13} /> Engineering Capabilities
+          </span>
 
-          <h2 className="mt-3 bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 bg-clip-text text-5xl font-bold text-transparent">
-            My Services
+          <h2 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
+            What I Build
           </h2>
 
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-gray-400">
-            I enjoy building modern software solutions using Artificial
-            Intelligence, Machine Learning, Data Analytics and Full Stack
-            Web Development technologies.
+          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-gray-300">
+            Four core software engineering domains I architect and deploy from concept to production.
           </p>
         </motion.div>
 
-        {/* Cards */}
+        {/* 4 Compact Cards in 2x2 Grid */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {buildCategories.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.08,
+                }}
+                viewport={{ once: true }}
+                className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/40 hover:bg-white/[0.07] flex flex-col justify-between"
+              >
+                <div>
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+                    <Icon size={22} />
+                  </div>
 
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.1,
-              }}
-              viewport={{ once: true }}
-              whileHover={{
-                y: -10,
-              }}
-              className="rounded-3xl border border-cyan-500/20 bg-white/5 p-8 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400 hover:shadow-[0_0_35px_rgba(34,211,238,0.25)]"
-            >
-              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-500/10">
-                <service.icon
-                  size={34}
-                  className="text-cyan-400"
-                />
-              </div>
+                  <h3 className="mb-2 text-lg font-bold text-white">
+                    {item.title}
+                  </h3>
 
-              <h3 className="mb-4 text-2xl font-bold text-white">
-                {service.title}
-              </h3>
+                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
 
-              <p className="leading-8 text-gray-400">
-                {service.description}
-              </p>
-            </motion.div>
-          ))}
+                <div className="mt-4 pt-3 border-t border-white/5">
+                  <span className="text-[11px] font-medium text-cyan-300/90">
+                    {item.tag}
+                  </span>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
       </div>

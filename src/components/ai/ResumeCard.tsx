@@ -11,7 +11,7 @@ export default function ResumeCard() {
       </h3>
 
       <p className="mt-2 text-gray-300">
-        Download Ashutosh Raj's latest resume.
+        Download Ashutosh Raj&apos;s latest resume.
       </p>
 
       <a

@@ -85,6 +85,75 @@ Pandas
 Plotly
 MFAPI
 
+Project 3
+
+DevFlow — AI-Powered Developer Collaboration & Code Review Platform
+
+Features:
+
+• Automated GitHub Pull Request Webhook Ingestion with HMAC-SHA256 Security
+• Multi-File Unified Diff Parsing & File Change Analysis
+• Pluggable Review Provider Architecture with Rule-Based & AI Code Review
+• Automated Inline Review Comment Publication directly on GitHub PRs
+• PostgreSQL Persistence for Pull Requests, Reviews, and Finding Metrics
+• Interactive React Dashboard with JWT Authentication & API Docs
+
+Technologies:
+
+Python
+FastAPI
+Uvicorn
+SQLAlchemy
+Alembic
+PostgreSQL
+Pydantic
+HTTPX
+JWT (Python-JOSE, Passlib, bcrypt)
+Docker
+GitHub REST API & Webhooks
+React 19
+Vite
+Tailwind CSS
+
+GitHub: https://github.com/1234ashutosh1234/devflow
+Live Demo: https://devflow-1-s18m.onrender.com
+
+Project 4
+
+DPI Governance AI
+
+Features:
+
+• Multilingual NLP Citizen Grievance Categorization (Water, Roads, Healthcare, Education, Electricity)
+• Voice Grievance Transcription with Local OpenAI Whisper Engine
+• Interactive GIS Spatial Hotspot Mapping & Cluster Detection with Leaflet
+• Algorithmic Multi-Factor Priority Scoring Engine (0–100)
+• Government Command Center Dashboard with Sector Demand Visualizations
+• Contextual Policy Recommendations with Budget Estimates & Action Plans
+
+Technologies:
+
+Python 3.12
+FastAPI
+Uvicorn
+SQLite
+SQLAlchemy
+Pydantic v2
+Scikit-Learn (Multinomial Naive Bayes, TF-IDF Vectorizer)
+NLTK
+OpenAI Whisper
+FFmpeg
+GeoPandas
+Shapely
+PyProj
+React 19
+Vite
+Leaflet
+Recharts
+
+GitHub: https://github.com/1234ashutosh1234/dpi-governance-ai
+Live Demo: https://dpi-governance-ai-1.onrender.com
+
 ==========================
 RULES
 ==========================
@@ -97,7 +166,7 @@ If someone asks:
 
 "How does it work?"
 
-Use the previous conversation to determine whether they mean N100, Bluestock or another portfolio project.
+Use the previous conversation to determine whether they mean N100, Bluestock, DevFlow, DPI Governance AI or another portfolio project.
 
 If the answer is not in the portfolio, clearly say you don't know instead of inventing information.
 `;

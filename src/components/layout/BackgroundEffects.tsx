@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback, useSyncExternalStore } from "react";
 
 /* ─── Constants ──────────────────────────────────────────────── */
 const PARTICLE_PALETTE: readonly [number, number, number][] = [
@@ -97,10 +97,8 @@ export default function BackgroundEffects() {
   const canvasRef   = useRef<HTMLCanvasElement>(null);
   const cursorRef   = useRef<HTMLDivElement>(null);
   const mouseRef    = useRef<{ x: number | null; y: number | null }>({ x: null, y: null });
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [aiOpen,  setAiOpen]  = useState(false); // drives extra glow when AI panel opens
-
-  useEffect(() => { setMounted(true); }, []);
 
   // Listen for custom event from FullScreenAI so we can amplify glow
   useEffect(() => {
@@ -257,7 +255,6 @@ export default function BackgroundEffects() {
     } else {
       // Static render only for reduced-motion users
       const w = window.innerWidth;
-      const h = window.innerHeight;
       const isMobile = w < 768;
       particles.forEach(p => p.draw(ctx));
       drawConnections(w, isMobile);

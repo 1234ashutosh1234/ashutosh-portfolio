@@ -1,16 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, FileText } from "lucide-react";
 
 const links = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Education", href: "#education" },
   { name: "Experience", href: "#experience" },
   { name: "Skills", href: "#skills" },
-  { name: "Services", href: "#services" },
   { name: "Projects", href: "#projects" },
+  { name: "Certifications", href: "#certifications" },
+  { name: "Resume", href: "#resume" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -20,7 +20,6 @@ export default function Navbar() {
 
   useEffect(() => {
     const sections = document.querySelectorAll("section[id]");
-    // Track pending RAF to avoid queuing multiple frames per scroll burst
     let rafPending = false;
 
     const onScroll = () => {
@@ -45,25 +44,32 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#0F172A]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+    <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#0F172A]/85 backdrop-blur-xl transition-all">
+      <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
 
+        {/* Brand Logo */}
         <a
           href="#home"
-          className="bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] bg-clip-text text-3xl font-bold text-transparent"
+          className="flex items-center gap-2 group"
         >
-          Ashutosh Raj
+          <span className="bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#A855F7] bg-clip-text text-xl sm:text-2xl font-black tracking-tight text-transparent">
+            Ashutosh Raj
+          </span>
+          <span className="hidden sm:inline-block rounded-full bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 text-[10px] font-semibold text-cyan-300">
+            SWE / AI
+          </span>
         </a>
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        {/* Desktop Navigation Links */}
+        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex">
           {links.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className={`transition duration-300 hover:text-[#00E5FF] ${
+              className={`text-xs sm:text-sm font-medium transition-colors duration-200 hover:text-[#00E5FF] ${
                 active === link.href.substring(1)
-                  ? "text-[#00E5FF]"
-                  : "text-white"
+                  ? "text-[#00E5FF] font-semibold"
+                  : "text-gray-300"
               }`}
             >
               {link.name}
@@ -71,49 +77,60 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <a
-          href="/resume/Ashutosh_Rajj_Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] px-6 py-3 text-sm font-semibold text-white transition hover:scale-105 lg:block"
-        >
-          Resume
-        </a>
+        {/* Desktop Resume CTA Button */}
+        <div className="hidden lg:flex items-center gap-3">
+          <a
+            href="/resume/Ashutosh_Rajj_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-cyan-500/20 transition hover:scale-105"
+          >
+            <FileText size={14} />
+            <span>Resume</span>
+          </a>
+        </div>
 
+        {/* Mobile Hamburger Toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className="text-white lg:hidden"
+          className="text-gray-300 hover:text-white p-2 lg:hidden cursor-pointer"
+          aria-label="Toggle navigation menu"
         >
-          {open ? <X size={30} /> : <Menu size={30} />}
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
+      {/* Mobile Drawer Navigation */}
       {open && (
         <div className="border-t border-white/10 bg-[#0F172A] lg:hidden">
-          <div className="flex flex-col px-6 py-6">
-
+          <div className="flex flex-col px-6 py-4 space-y-2">
             {links.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`py-4 transition ${
+                className={`py-2.5 text-sm font-medium transition-colors ${
                   active === link.href.substring(1)
-                    ? "text-[#00E5FF]"
-                    : "text-white"
+                    ? "text-[#00E5FF] font-semibold"
+                    : "text-gray-300 hover:text-white"
                 }`}
               >
                 {link.name}
               </a>
             ))}
 
-            <a
-              href="/resume/Ashutosh_Rajj_Resume.pdf"
-              className="mt-4 rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] py-3 text-center font-semibold text-white"
-            >
-              Resume
-            </a>
-
+            <div className="pt-2 border-t border-white/10">
+              <a
+                href="/resume/Ashutosh_Rajj_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500 py-2.5 text-center text-xs font-semibold text-white shadow-md"
+              >
+                <FileText size={14} />
+                <span>View Resume</span>
+              </a>
+            </div>
           </div>
         </div>
       )}

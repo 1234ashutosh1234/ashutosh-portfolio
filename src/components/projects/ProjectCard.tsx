@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-import { BookOpen, Code2, AlertCircle, CheckCircle, TrendingUp } from "lucide-react";
+import { BookOpen, CheckCircle2 } from "lucide-react";
 import { ProjectData } from "@/data/projects";
 
 interface ProjectCardProps {
@@ -17,28 +17,36 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const {
     title,
-    problem,
-    solution,
-    impactMetrics,
+    category,
     impactStatement,
+    solution,
     keyFeatures,
     technologies,
-    myContribution,
-    technicalHighlights,
     image,
     github,
     demo,
+    liveDemo,
   } = project;
+
+  const demoUrl = liveDemo || demo;
+
+  // Use impactStatement or first sentence of solution as one-line value proposition
+  const valueProposition = impactStatement || solution;
+  // Pick top 3 key features for 10-second scan
+  const highlights = keyFeatures ? keyFeatures.slice(0, 3) : [];
 
   return (
     <motion.div
       whileHover={{ y: -6 }}
-      transition={{ duration: 0.3 }}
-      className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl shadow-xl hover:border-cyan-400/50 hover:shadow-2xl hover:shadow-cyan-500/20 h-full"
+      transition={{ duration: 0.25 }}
+      className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-xl hover:border-cyan-400/40 hover:bg-white/[0.07] hover:shadow-2xl hover:shadow-cyan-500/10 h-full transition-all duration-300"
     >
       <div>
-        {/* 1. Project Image */}
-        <div className="relative h-64 w-full overflow-hidden cursor-pointer">
+        {/* 1. Project Image with Category Badge */}
+        <div
+          onClick={() => onOpenCaseStudy(project)}
+          className="relative h-52 w-full overflow-hidden cursor-pointer"
+        >
           <Image
             src={image}
             alt={title}
@@ -47,156 +55,99 @@ export default function ProjectCard({
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width:768px)100vw,(max-width:1200px)50vw,33vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/40 to-transparent" />
-          
-          <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between">
-            <span className="rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-semibold text-cyan-300 backdrop-blur-md border border-cyan-500/30">
-              Engineering Project
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/30 to-transparent" />
+
+          {/* Category Badge */}
+          <div className="absolute top-4 left-4">
+            <span className="rounded-full bg-[#0F172A]/85 px-3 py-1 text-[11px] font-semibold text-cyan-300 backdrop-blur-md border border-cyan-500/30 shadow-md">
+              {category || "Engineering Project"}
             </span>
           </div>
         </div>
 
-        {/* Card Content Body */}
-        <div className="p-7 space-y-6">
-          {/* 2. Project Name */}
-          <h3 className="text-2xl font-extrabold text-white transition group-hover:text-cyan-400">
+        {/* 2. Content Body */}
+        <div className="p-6 space-y-4">
+          {/* Project Title */}
+          <h3
+            onClick={() => onOpenCaseStudy(project)}
+            className="text-xl font-bold text-white transition-colors group-hover:text-cyan-300 cursor-pointer line-clamp-2"
+          >
             {title}
           </h3>
 
-          {/* 3. Impact & Scope Metrics */}
-          {impactMetrics && impactMetrics.length > 0 && (
-            <div className="rounded-2xl border border-green-500/30 bg-green-500/10 p-4">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-green-400 uppercase tracking-wider mb-2">
-                <TrendingUp size={14} /> Project Scope & Verifiable Impact
-              </div>
-              <div className="flex flex-wrap gap-2 mb-2">
-                {impactMetrics.map((metric, idx) => (
-                  <span
-                    key={idx}
-                    className="rounded-full bg-green-500/20 px-2.5 py-1 text-xs font-semibold text-green-300 border border-green-500/30"
-                  >
-                    ✓ {metric}
-                  </span>
-                ))}
-              </div>
-              <p className="text-xs text-green-200/90 leading-relaxed font-medium">
-                {impactStatement}
-              </p>
-            </div>
-          )}
+          {/* One-line Value Proposition */}
+          <p className="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-2">
+            {valueProposition}
+          </p>
 
-          {/* 4. Problem Statement */}
-          <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">
-              <AlertCircle size={14} /> Problem Statement
-            </div>
-            <p className="text-sm text-gray-300 leading-relaxed">
-              {problem}
-            </p>
-          </div>
-
-          {/* 5. Solution / What I Built */}
-          <div className="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">
-              <CheckCircle size={14} /> Solution Built
-            </div>
-            <p className="text-sm text-gray-300 leading-relaxed">
-              {solution}
-            </p>
-          </div>
-
-          {/* 6. Key Features */}
-          <div>
-            <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-              Key Features
-            </h4>
-            <ul className="space-y-1.5 text-sm text-gray-300">
-              {keyFeatures.map((feature, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span className="text-cyan-400 font-bold">•</span>
-                  <span>{feature}</span>
-                </li>
+          {/* 3-4 Key Highlights */}
+          {highlights.length > 0 && (
+            <div className="space-y-2 pt-1 border-t border-white/5">
+              {highlights.map((highlight, idx) => (
+                <div key={idx} className="flex items-start gap-2 text-xs text-gray-300">
+                  <CheckCircle2 size={14} className="text-emerald-400 shrink-0 mt-0.5" />
+                  <span className="leading-snug">{highlight}</span>
+                </div>
               ))}
-            </ul>
-          </div>
-
-          {/* 7. My Contribution */}
-          <div className="border-t border-white/10 pt-4">
-            <h4 className="flex items-center gap-1.5 text-xs font-bold text-purple-400 uppercase tracking-wider mb-1.5">
-              <Code2 size={14} /> My Engineering Contribution
-            </h4>
-            <p className="text-xs text-gray-300 leading-relaxed">
-              {myContribution}
-            </p>
-          </div>
-
-          {/* 8. Technical Highlights */}
-          {technicalHighlights && technicalHighlights.length > 0 && (
-            <div>
-              <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                Technical Highlights
-              </h4>
-              <ul className="space-y-1 text-xs text-gray-400">
-                {technicalHighlights.map((highlight, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-cyan-400">⚡</span>
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           )}
 
-          {/* 9. Tech Stack Badges */}
-          <div>
-            <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-              Tech Stack
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {technologies.map((tech) => (
+          {/* Tech Stack Pills */}
+          <div className="pt-2 border-t border-white/5">
+            <div className="flex flex-wrap gap-1.5">
+              {technologies.slice(0, 5).map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-full bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300 border border-cyan-500/20"
+                  className="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] font-medium text-cyan-200 border border-white/10"
                 >
                   {tech}
                 </span>
               ))}
+              {technologies.length > 5 && (
+                <span className="rounded-lg bg-white/5 px-2 py-1 text-[11px] font-medium text-gray-400 border border-white/10">
+                  +{technologies.length - 5}
+                </span>
+              )}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Card Action Buttons */}
-      <div className="p-7 pt-0 mt-4 border-t border-white/10 pt-6">
-        <div className="flex flex-wrap gap-3">
-          {/* GitHub */}
+      {/* 3. Action Buttons */}
+      <div className="p-6 pt-0 border-t border-white/5 pt-4">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* GitHub Link */}
           <a
             href={github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:scale-105 shadow-md"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/15 hover:border-cyan-400"
           >
-            <FaGithub size={14} /> GitHub
+            <FaGithub size={13} />
+            <span>GitHub</span>
           </a>
 
-          {/* Live Demo */}
-          {demo && demo !== "/" && (
+          {/* Live Demo Link (only if non-empty and not root) */}
+          {demoUrl && demoUrl !== "/" && demoUrl !== "#" && (
             <a
-              href={demo}
+              href={demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-green-500/50 bg-green-500/10 px-4 py-2.5 text-xs font-semibold text-green-400 transition hover:bg-green-500/20"
+              onClick={(e) => e.stopPropagation()}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
             >
-              <FaExternalLinkAlt size={12} /> Live Demo
+              <FaExternalLinkAlt size={10} />
+              <span>Live Demo</span>
             </a>
           )}
 
-          {/* View Case Study / Details Button */}
+          {/* View Case Study Modal Trigger */}
           <button
             onClick={() => onOpenCaseStudy(project)}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-400/10 px-4 py-2.5 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-400/20 hover:border-cyan-400"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 px-3 py-2 text-xs font-semibold text-white transition hover:brightness-110 shadow-md cursor-pointer"
           >
-            <BookOpen size={14} /> View Case Study
+            <BookOpen size={13} />
+            <span>View Architecture Case Study</span>
           </button>
         </div>
       </div>

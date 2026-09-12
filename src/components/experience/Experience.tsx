@@ -11,7 +11,7 @@ const experiences = [
   {
     title: "AI & Data Analytics Learner",
     company: "Microsoft Learn",
-    year: "2025 - Present",
+    year: "2026 - Present",
     description:
       "Learning Artificial Intelligence, Machine Learning, Data Analytics, Azure AI and modern cloud technologies through Microsoft learning programs.",
     icon: Briefcase,
@@ -19,17 +19,17 @@ const experiences = [
   {
     title: "Technology Job Simulations",
     company: "Deloitte • Tata Group",
-    year: "2025",
+    year: "2026",
     description:
       "Completed virtual job simulations focused on software engineering, business analytics, problem solving and real-world projects.",
     icon: Award,
   },
   {
     title: "Full Stack Developer",
-    company: "Personal Projects",
-    year: "2024 - Present",
+    company: "Personal Projects • Full-Stack & AI Projects",
+    year: "2026 - Present",
     description:
-      "Building AI-powered dashboards, portfolio websites, financial analytics platforms and modern web applications using Next.js and Python.",
+      "Building full-stack, AI-powered and data-driven applications using Python, FastAPI, React, Next.js, PostgreSQL, SQLAlchemy, machine learning and modern web technologies.",
     icon: Code2,
   },
 ];
@@ -83,7 +83,7 @@ export default function Experience() {
                   {item.year}
                 </p>
 
-                <p className="mt-5 leading-8 text-gray-300">
+                <p className="mt-5 leading-8 text-gray-300 whitespace-pre-line">
                   {item.description}
                 </p>
               </div>

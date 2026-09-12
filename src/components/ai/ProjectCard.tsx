@@ -47,20 +47,24 @@ export default function ProjectCard({
           <a
             href={github}
             target="_blank"
+            rel="noopener noreferrer"
             className="rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-white"
           >
             <FaGithub className="inline mr-2" />
             GitHub
           </a>
 
-          <a
-            href={demo}
-            target="_blank"
-            className="rounded-xl border border-green-500 px-4 py-2 text-green-400"
-          >
-            <FaExternalLinkAlt className="inline mr-2" />
-            Live Demo
-          </a>
+          {demo && demo.trim() !== "" && demo !== "#" && demo !== "/" && (
+            <a
+              href={demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-green-500 px-4 py-2 text-green-400"
+            >
+              <FaExternalLinkAlt className="inline mr-2" />
+              Live Demo
+            </a>
+          )}
 
           <Link
             href={projectPage}

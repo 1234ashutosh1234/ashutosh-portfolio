@@ -43,15 +43,17 @@ export default function ProjectCard({
 
         <div className="mt-5 flex gap-3">
 
-          <a
-            href={demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2"
-          >
-            <FaExternalLinkAlt size={18} />
-            Live Demo
-          </a>
+          {demo && demo !== "#" && demo !== "/" && (
+            <a
+              href={demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2"
+            >
+              <FaExternalLinkAlt size={18} />
+              Live Demo
+            </a>
+          )}
 
           <a
             href={github}

@@ -30,18 +30,6 @@ export const certificates: CertificateData[] = [
   },
 
   {
-    id: "tcs-ai",
-    title: "TCS iON Career Edge — AI Foundation",
-    organization: "TCS iON (Tata Consultancy Services)",
-    category: "AI / ML",
-    skills: ["Generative AI", "Prompt Engineering", "Responsible AI"],
-    image: "/images/certificates/Ashutosh_Raj_tcs.png",
-    description:
-      "Certificate of Achievement for successfully completing TCS iON Career Edge — AI Foundation course, covering Generative AI, Prompt Engineering, and Responsible AI.",
-    link: "/images/certificates/Ashutosh_Raj_tcs.pdf",
-  },
-
-  {
     id: "microsoft-ai-data",
     title: "Microsoft AI / Data Certification",
     organization: "Microsoft",
@@ -54,6 +42,18 @@ export const certificates: CertificateData[] = [
   },
 
   {
+    id: "tcs-ai",
+    title: "TCS iON Career Edge — AI Foundation",
+    organization: "TCS iON (Tata Consultancy Services)",
+    category: "AI / ML",
+    skills: ["Generative AI", "Prompt Engineering", "Responsible AI"],
+    image: "/images/certificates/Ashutosh_Raj_tcs.png",
+    description:
+      "Certificate of Achievement for successfully completing TCS iON Career Edge — AI Foundation course, covering Generative AI, Prompt Engineering, and Responsible AI.",
+    link: "/images/certificates/Ashutosh_Raj_tcs.pdf",
+  },
+
+  {
     id: "bluestock-internship",
     title: "Bluestock Fintech — Data Analyst Internship",
     organization: "Bluestock Fintech",
@@ -63,6 +63,18 @@ export const certificates: CertificateData[] = [
     description:
       "Certificate of Internship awarded for successfully completing the role of Data Analyst Intern at Bluestock Fintech from May 2026 to July 2026.",
     link: "/images/certificates/Bluestock_certificate%20.pdf",
+  },
+
+  {
+    id: "deloitte-tech",
+    title: "Deloitte Technology Job Simulation",
+    organization: "Deloitte",
+    category: "Development",
+    skills: ["Software Engineering", "Tech Consulting", "Code Analysis"],
+    image: "/images/certificates/deloitte.png",
+    description:
+      "Completed Deloitte Technology Virtual Job Simulation with real-world enterprise software tasks and practices.",
+    link: "/images/certificates/deloitte.pdf",
   },
 
   {
@@ -87,18 +99,6 @@ export const certificates: CertificateData[] = [
     description:
       "NPTEL Online Certification (Elite) for completing Cloud Computing and Distributed Systems with a consolidated score of 73% (IIT Kanpur).",
     link: "/images/certificates/nptel.pdf",
-  },
-
-  {
-    id: "deloitte-tech",
-    title: "Deloitte Technology Job Simulation",
-    organization: "Deloitte",
-    category: "Development",
-    skills: ["Software Engineering", "Tech Consulting", "Code Analysis"],
-    image: "/images/certificates/deloitte.png",
-    description:
-      "Completed Deloitte Technology Virtual Job Simulation with real-world enterprise software tasks and practices.",
-    link: "/images/certificates/deloitte.pdf",
   },
 
   {

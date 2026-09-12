@@ -44,15 +44,17 @@ export default function ProjectPreviewCard({
 
         <div className="mt-5 flex gap-3">
 
-          <a
-            href={demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-white"
-          >
-            <FaExternalLinkAlt />
-            Live Demo
-          </a>
+          {demo && demo !== "#" && demo !== "/" && (
+            <a
+              href={demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-white"
+            >
+              <FaExternalLinkAlt />
+              Live Demo
+            </a>
+          )}
 
           <a
             href={github}

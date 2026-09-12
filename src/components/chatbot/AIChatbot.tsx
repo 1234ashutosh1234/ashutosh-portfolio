@@ -18,7 +18,7 @@ interface Message {
   sender: "bot" | "user";
   text?: string;
   type?: "text" | "project" | "card";
-  project?: "n100" | "bluestock";
+  project?: "n100" | "bluestock" | "devflow" | "dpiGovernance";
   card?: "resume" | "github" | "contact" | "certificates";
 }
 

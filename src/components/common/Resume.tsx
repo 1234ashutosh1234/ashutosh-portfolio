@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, Eye, FileText } from "lucide-react";
+import { Download, Eye, FileText, CheckCircle2 } from "lucide-react";
 
 export default function Resume() {
   const handleDownload = () => {
@@ -14,64 +14,73 @@ export default function Resume() {
   };
 
   return (
-    <section id="resume" className="bg-transparent pt-24 pb-20">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+    <section id="resume" className="bg-transparent py-20">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="mb-12 text-center"
+          className="mb-10 text-center"
         >
-          <p className="uppercase tracking-[6px] text-cyan-400 font-semibold text-xs sm:text-sm">
-            Curriculum Vitae
-          </p>
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-3">
+            <CheckCircle2 size={13} /> Official Credentials
+          </span>
 
-          <h2 className="mt-2 bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 bg-clip-text text-3xl sm:text-5xl font-extrabold text-transparent">
-            My Resume
+          <h2 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
+            Resume
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-gray-400">
-            View or download my verified resume PDF.
+          <p className="mt-3 text-sm sm:text-base text-gray-300">
+            Comprehensive curriculum vitae detailing software engineering projects, data analytics pipelines, and technical education.
           </p>
         </motion.div>
 
-        <div className="rounded-3xl border border-cyan-500/20 bg-white/5 p-6 sm:p-10 text-center backdrop-blur-xl shadow-xl max-w-full">
-          <FileText
-            size={64}
-            className="mx-auto mb-4 sm:mb-6 text-cyan-400"
-          />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-10 text-center backdrop-blur-xl shadow-2xl"
+        >
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+            <FileText size={32} />
+          </div>
 
-          <h3 className="text-2xl sm:text-3xl font-bold text-white">
-            Ashutosh Raj Resume
+          <h3 className="text-xl sm:text-2xl font-bold text-white">
+            Ashutosh Raj — Curriculum Vitae
           </h3>
 
-          <p className="mt-3 text-sm sm:text-base text-gray-400">
-            Click below to preview or download the official PDF.
+          <p className="mt-2 text-xs sm:text-sm text-cyan-300/90 font-medium">
+            Updated for 2026 • PDF Format
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-4">
-            {/* Preview */}
+          <p className="mt-2 text-xs text-gray-400 max-w-md mx-auto">
+            Includes verified project architectures (DevFlow, DPI Governance AI, N100), technical coursework, and industry certifications.
+          </p>
+
+          <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3.5">
+            {/* Download Resume */}
+            <button
+              onClick={handleDownload}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:scale-[1.02] cursor-pointer"
+            >
+              <Download size={16} />
+              Download Resume
+            </button>
+
+            {/* View Resume */}
             <a
               href="/resume/Ashutosh_Rajj_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 px-8 py-3.5 text-sm sm:text-base font-semibold text-white transition hover:scale-105 shadow-md"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/10 hover:border-cyan-400 cursor-pointer"
             >
-              <Eye size={18} />
-              Preview Resume
+              <Eye size={16} />
+              View Resume
             </a>
-
-            {/* Download */}
-            <button
-              onClick={handleDownload}
-              className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-cyan-500 px-8 py-3.5 text-sm sm:text-base font-semibold text-white transition hover:bg-cyan-500/20"
-            >
-              <Download size={18} />
-              Download Resume
-            </button>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

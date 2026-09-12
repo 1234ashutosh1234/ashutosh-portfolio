@@ -1,6 +1,12 @@
 export type Intent =
   | "n100"
   | "bluestock"
+  | "devflow"
+  | "devflowTech"
+  | "devflowHow"
+  | "dpiGovernance"
+  | "dpiGovernanceTech"
+  | "dpiGovernanceHow"
   | "resume"
   | "github"
   | "linkedin"
@@ -14,6 +20,31 @@ export type Intent =
 export function classifyIntent(message: string): Intent {
 
   const text = message.toLowerCase();
+
+  // Specific Project Questions
+  if (/(what technologies does devflow use|devflow technologies|devflow tech|devflow stack)/i.test(text)) {
+    return "devflowTech";
+  }
+
+  if (/(how does devflow work|how devflow works)/i.test(text)) {
+    return "devflowHow";
+  }
+
+  if (/(devflow|code review platform)/i.test(text)) {
+    return "devflow";
+  }
+
+  if (/(what technologies are used in dpi|what technologies does dpi|dpi governance technologies|dpi governance tech|dpi tech stack)/i.test(text)) {
+    return "dpiGovernanceTech";
+  }
+
+  if (/(how does dpi.*work|how dpi.*works)/i.test(text)) {
+    return "dpiGovernanceHow";
+  }
+
+  if (/(dpi governance|governance ai|digital public infrastructure|\bdpi\b)/i.test(text)) {
+    return "dpiGovernance";
+  }
   
    if (
   /(bluestock|mutual fund|nav|mfapi|portfolio optimization)/i.test(text)

@@ -49,7 +49,7 @@ export default function CertificateCard({
             {title}
           </h3>
 
-          <p className="mt-3 text-sm text-gray-400 leading-relaxed">
+          <p className="mt-2.5 text-xs text-gray-300 leading-relaxed line-clamp-2">
             {description}
           </p>
 

@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import TypingAnimation from "./TypingAnimation";
 import ProfileImage from "./ProfileImage";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FileText, Rocket, Mail, Copy, Check } from "lucide-react";
+import { Download, Rocket, Mail, Copy, Check, ArrowRight } from "lucide-react";
 
 export default function Hero() {
   const [copied, setCopied] = useState(false);
@@ -22,147 +22,146 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[85vh] bg-transparent flex items-center pt-20 md:pt-24 overflow-hidden"
+      className="relative min-h-[80vh] flex items-center pt-24 pb-12 sm:pt-28 sm:pb-16 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#00E5FF15,transparent_40%),radial-gradient(circle_at_bottom_left,#6366F115,transparent_35%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#00E5FF10,transparent_45%),radial-gradient(circle_at_bottom_left,#6366F112,transparent_40%)] pointer-events-none" />
 
       <FloatingIcons />
 
-      <div className="container mx-auto grid min-h-[85vh] items-center gap-8 md:gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-12 z-10 max-w-full">
+      <div className="container mx-auto grid items-center gap-8 lg:gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-12 z-10 max-w-7xl">
+        {/* Left Column: Core Value Proposition & CTAs */}
         <motion.div
-          initial={{ opacity: 0, x: -80 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          className="max-w-full"
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="lg:col-span-7 flex flex-col justify-center"
         >
-          {/* Header Badges */}
-          <div className="flex flex-wrap items-center gap-2.5 mb-4 md:mb-6">
-            {/* Tagline Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#00E5FF]/30 bg-[#00E5FF]/10 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider text-[#00E5FF] uppercase backdrop-blur-md">
-              🎓 CS Engineering Student
-            </div>
-
-            {/* HIGH PRIORITY #2: Truthful Internship Status Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider text-emerald-300 uppercase backdrop-blur-md shadow-sm">
+          {/* Recruiter Availability Badge */}
+          <div className="flex flex-wrap items-center gap-2.5 mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 backdrop-blur-md shadow-sm">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              Open to Internship Opportunities
+              Open to Internship / Entry-Level Opportunities
             </div>
           </div>
 
-          {/* Name & Headline */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold leading-tight tracking-tight text-white break-words">
-            ASHUTOSH RAJ
-            <span className="block mt-2 bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] bg-clip-text text-xl sm:text-2xl md:text-3xl xl:text-4xl font-bold text-transparent">
-              AI • Machine Learning • Data Analytics • Full Stack
-            </span>
+          {/* Name Headline */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.1]">
+            Ashutosh Raj
           </h1>
 
-          {/* Typing Animation */}
-          <div className="mt-4 w-full max-w-2xl overflow-hidden text-gray-300">
+          {/* Role Positioning */}
+          <h2 className="mt-2.5 text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#A855F7] bg-clip-text text-transparent">
+            AI & Full-Stack Developer | Data Analytics | Machine Learning
+          </h2>
+
+          {/* Typing Micro-Animation */}
+          <div className="mt-2 text-sm sm:text-base text-gray-400 font-medium">
             <TypingAnimation />
           </div>
 
-          {/* Recruiter Focused Summary */}
-          <div className="mt-6 max-w-xl rounded-2xl border border-[#6366F1]/20 bg-white/5 p-4 sm:p-6 backdrop-blur-xl shadow-xl">
-            <p className="text-sm sm:text-base md:text-lg leading-relaxed text-gray-200 font-medium">
-              &quot;Building practical AI and data-driven applications that solve real-world problems.&quot;
-            </p>
-          </div>
+          {/* Concise Supporting Statement */}
+          <p className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-gray-300 max-w-2xl font-normal">
+            Computer Science Engineering student building AI-powered, data-driven and production-oriented applications with Python, FastAPI, React, Next.js and modern data technologies.
+          </p>
 
-          {/* CTAs */}
-          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
-            <a
-              href="/resume/Ashutosh_Rajj_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#EC4899] px-6 py-3.5 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 text-sm sm:text-base"
-            >
-              <FileText size={18} />
-              View Resume
-            </a>
-
+          {/* Primary & Secondary Action CTAs */}
+          <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3.5">
+            {/* View Projects Primary CTA */}
             <a
               href="#projects"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#00E5FF] px-6 py-3.5 font-semibold text-white transition-all duration-300 hover:bg-[#00E5FF]/20 text-sm sm:text-base"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500 px-6 py-3 font-semibold text-white shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:scale-[1.02] hover:shadow-cyan-500/30 text-sm sm:text-base"
             >
-              <Rocket size={18} />
-              Explore Projects
+              <Rocket size={17} />
+              View Projects
+              <ArrowRight size={15} />
             </a>
 
+            {/* Download Resume Primary CTA */}
+            <a
+              href="/resume/Ashutosh_Rajj_Resume.pdf"
+              download="Ashutosh_Raj_Resume.pdf"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-500/40 bg-white/5 px-6 py-3 font-semibold text-cyan-300 backdrop-blur-md transition-all duration-300 hover:bg-cyan-500/15 hover:border-cyan-400 text-sm sm:text-base"
+            >
+              <Download size={17} />
+              Download Resume
+            </a>
+
+            {/* Contact Me Secondary CTA */}
             <a
               href="#contact"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#6366F1] px-6 py-3.5 font-semibold text-white transition-all duration-300 hover:bg-[#6366F1]/20 text-sm sm:text-base"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-medium text-gray-300 transition-all duration-300 hover:bg-white/10 hover:text-white text-sm sm:text-base"
             >
-              <Mail size={18} />
+              <Mail size={16} />
               Contact Me
             </a>
           </div>
 
-          {/* HIGH PRIORITY #1: Email Copy Chip & Social Profiles */}
-          <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
-            {/* Email Chip */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-white/5 p-1.5 pl-3.5 text-xs sm:text-sm text-gray-200 backdrop-blur-md hover:border-cyan-400/60 transition shadow-md">
+          {/* Recruiter Quick Reach: Email Chip + Social Proof */}
+          <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+            {/* Polished Email Copy Chip */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-[#0F172A]/90 p-1.5 pl-3.5 text-xs text-gray-300 backdrop-blur-md shadow-sm">
               <a
                 href={`mailto:${email}`}
                 className="flex items-center gap-1.5 text-cyan-300 hover:text-cyan-200 transition font-medium"
-                title="Send email via default client"
+                title="Send email directly"
               >
-                <Mail size={15} />
+                <Mail size={14} />
                 <span>{email}</span>
               </a>
 
               <button
                 onClick={handleCopyEmail}
                 type="button"
-                className="flex items-center gap-1 rounded-full bg-cyan-500/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-500/30 hover:text-white transition"
-                aria-label="Copy email address to clipboard"
+                className="flex items-center gap-1 rounded-full bg-cyan-500/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-500/30 hover:text-white transition cursor-pointer"
+                aria-label="Copy email address"
               >
                 {copied ? (
                   <>
-                    <Check size={13} className="text-green-400" />
-                    <span className="text-green-300">Copied!</span>
+                    <Check size={12} className="text-emerald-400" />
+                    <span className="text-emerald-300">Copied!</span>
                   </>
                 ) : (
                   <>
-                    <Copy size={13} />
+                    <Copy size={12} />
                     <span>Copy</span>
                   </>
                 )}
               </button>
             </div>
 
-            {/* Social Profile Badges */}
+            {/* GitHub */}
             <a
               href="https://github.com/1234ashutosh1234"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs sm:text-sm text-gray-300 transition hover:border-[#00E5FF] hover:text-[#00E5FF] hover:bg-[#00E5FF]/10"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-gray-300 transition hover:border-cyan-400 hover:text-cyan-300 hover:bg-white/10"
             >
-              <FaGithub size={16} />
+              <FaGithub size={14} />
               GitHub
             </a>
 
+            {/* LinkedIn */}
             <a
               href="https://www.linkedin.com/in/ashutosh-raj-90740731a/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs sm:text-sm text-gray-300 transition hover:border-[#6366F1] hover:text-[#6366F1] hover:bg-[#6366F1]/10"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-gray-300 transition hover:border-[#6366F1] hover:text-indigo-300 hover:bg-white/10"
             >
-              <FaLinkedin size={16} />
+              <FaLinkedin size={14} />
               LinkedIn
             </a>
           </div>
         </motion.div>
 
-        {/* Profile Image */}
+        {/* Right Column: Refined Profile Image Visual Focal Point */}
         <motion.div
-          className="order-1 flex justify-center lg:order-2 mt-4 lg:mt-0"
-          initial={{ opacity: 0, x: 80 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          className="lg:col-span-5 flex justify-center items-center mt-2 lg:mt-0"
         >
           <ProfileImage />
         </motion.div>

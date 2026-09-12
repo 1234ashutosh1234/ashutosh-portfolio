@@ -2,7 +2,7 @@ export type ProficiencyLevel = "Proficient" | "Working Knowledge" | "Familiar";
 
 export interface SkillItem {
   name: string;
-  proficiency: ProficiencyLevel;
+  proficiency?: ProficiencyLevel;
   iconName?: string;
   description?: string;
 }
@@ -17,79 +17,76 @@ export interface SkillCategoryGroup {
 export const skillCategories: SkillCategoryGroup[] = [
   {
     id: "programming",
-    title: "1. Programming",
+    title: "Programming",
     icon: "Code",
     skills: [
-      { name: "Python", proficiency: "Proficient", description: "Core data science, scripting, Streamlit, and backend logic" },
-      { name: "Java", proficiency: "Working Knowledge", description: "Object-oriented programming and data structures" },
-      { name: "JavaScript", proficiency: "Proficient", description: "ES6+, client-side scripts, dynamic web features" },
-      { name: "TypeScript", proficiency: "Working Knowledge", description: "Type-safe Next.js & React app development" },
-      { name: "SQL", proficiency: "Proficient", description: "Relational queries, aggregations, and SQLite database schema" },
+      { name: "Python", description: "Backend APIs, ML models, data analysis, and automation" },
+      { name: "JavaScript", description: "ES6+, interactive interfaces, and asynchronous workflows" },
+      { name: "TypeScript", description: "Type-safe Next.js & React architecture" },
+      { name: "Java", description: "Object-oriented design and data structures" },
+      { name: "SQL", description: "Relational queries, aggregations, and schema modeling" },
     ],
   },
   {
     id: "ai-ml",
-    title: "2. AI / Machine Learning",
+    title: "AI / ML",
     icon: "Brain",
     skills: [
-      { name: "Machine Learning", proficiency: "Working Knowledge", description: "Predictive modeling, classification, and regression" },
-      { name: "Prompt Engineering", proficiency: "Proficient", description: "Structured LLM prompts & AI chatbot context design" },
-      { name: "AI Chatbot Architecture", proficiency: "Proficient", description: "Intent classification & automated Q&A workflow" },
+      { name: "Machine Learning", description: "Supervised models, Scikit-Learn pipelines, and feature engineering" },
+      { name: "NLP", description: "TF-IDF text classification, Whisper voice transcription, and tokenization" },
+      { name: "Prompt Engineering", description: "Structured contextual prompts, system instructions, and few-shot formatting" },
+      { name: "AI Application Development", description: "End-to-end ML integration with FastAPI and interactive frontends" },
+      { name: "AI Chatbot Architecture", description: "Intent classification, stateful context management, and knowledge retrieval" },
     ],
   },
   {
     id: "data-analytics",
-    title: "3. Data Analytics",
+    title: "Data Analytics",
     icon: "BarChart3",
     skills: [
-      { name: "Data Analytics", proficiency: "Proficient", description: "Exploratory data analysis, insights, and data cleaning" },
-      { name: "Pandas", proficiency: "Proficient", description: "Dataframes, time-series, filtering, and aggregation" },
-      { name: "NumPy", proficiency: "Proficient", description: "Numerical operations and array data transformations" },
-      { name: "Matplotlib", proficiency: "Working Knowledge", description: "Data plotting and static graphical charting" },
-      { name: "Plotly", proficiency: "Proficient", description: "Interactive financial & NAV visualization charts" },
+      { name: "Pandas", description: "Dataframes, cleaning, time-series, and aggregation" },
+      { name: "NumPy", description: "Array operations, vectorization, and mathematical modeling" },
+      { name: "Matplotlib", description: "Exploratory charts, distribution plots, and trends" },
+      { name: "Plotly", description: "Interactive financial charts and multi-metric visualizers" },
+      { name: "Data Analytics", description: "Exploratory data analysis, KPI calculation, and insight generation" },
     ],
   },
   {
-    id: "web-dev",
-    title: "4. Web Development",
+    id: "full-stack",
+    title: "Full Stack",
     icon: "Globe",
     skills: [
-      { name: "Next.js", proficiency: "Proficient", description: "App Router, Server/Client components, dynamic routing" },
-      { name: "React", proficiency: "Proficient", description: "Hooks, component architecture, state management" },
-      { name: "HTML5", proficiency: "Proficient", description: "Semantic markups, accessible structure" },
-      { name: "CSS3 / Tailwind CSS", proficiency: "Proficient", description: "Responsive layouts, glassmorphism, design tokens" },
-      { name: "Streamlit", proficiency: "Proficient", description: "Multi-page Python web dashboards & UI widgets" },
+      { name: "React", description: "Reusable component systems, hooks, and client state" },
+      { name: "Next.js", description: "App Router, SSR, dynamic routing, and build optimization" },
+      { name: "FastAPI", description: "Asynchronous Python REST APIs, Pydantic validation, and dependency injection" },
+      { name: "Streamlit", description: "Rapid data application prototyping and multi-page dashboards" },
+      { name: "HTML", description: "Semantic markup and web accessibility" },
+      { name: "CSS / Tailwind", description: "Modern responsive utility styling and design systems" },
     ],
   },
   {
     id: "databases",
-    title: "5. Databases",
+    title: "Databases",
     icon: "Database",
     skills: [
-      { name: "SQLite", proficiency: "Proficient", description: "Embedded relational database, indexing, schema design" },
-      { name: "Relational Data Modeling", proficiency: "Working Knowledge", description: "Entity relationships, keys, normalization" },
+      { name: "PostgreSQL", description: "Relational data persistence, indexing, and ACID transactions" },
+      { name: "SQLite", description: "Embedded database management and local analytics querying" },
+      { name: "SQLAlchemy", description: "Python ORM data models, relationships, and queries" },
+      { name: "Relational Data Modeling", description: "Entity-relationship design, foreign keys, and normalization" },
     ],
   },
   {
     id: "tools-platforms",
-    title: "6. Tools & Platforms",
+    title: "Tools / Platforms",
     icon: "Layers",
     skills: [
-      { name: "Git", proficiency: "Proficient", description: "Version control, branching, commits, git flow" },
-      { name: "GitHub", proficiency: "Proficient", description: "Repository management, releases, GitHub Pages" },
-      { name: "Vercel", proficiency: "Proficient", description: "Next.js deployment, domain routing, production hosting" },
-      { name: "Tableau", proficiency: "Working Knowledge", description: "Business analytics dashboards & metric reports" },
-      { name: "Power BI", proficiency: "Working Knowledge", description: "Data visualization & KPI dashboard creation" },
-    ],
-  },
-  {
-    id: "developer-tools",
-    title: "7. Developer Tools",
-    icon: "Wrench",
-    skills: [
-      { name: "VS Code", proficiency: "Proficient", description: "Primary IDE, debugging, extension ecosystem" },
-      { name: "Streamlit Cloud", proficiency: "Proficient", description: "Deployment and hosting for Python Streamlit applications" },
-      { name: "Jupyter Notebooks", proficiency: "Proficient", description: "Interactive data analysis, EDA, model testing" },
+      { name: "Git", description: "Version control, branching strategies, and collaboration" },
+      { name: "GitHub", description: "Repository management, pull requests, and webhooks" },
+      { name: "Vercel", description: "Production Next.js deployments and edge routing" },
+      { name: "Docker", description: "Containerization and multi-container Compose environments" },
+      { name: "GitHub Actions", description: "CI/CD automated testing and linting pipelines" },
+      { name: "VS Code", description: "Primary IDE with language servers and debugging tools" },
+      { name: "Jupyter", description: "Interactive notebook exploration and data science experiments" },
     ],
   },
 ];
@@ -97,17 +94,17 @@ export const skillCategories: SkillCategoryGroup[] = [
 export const currentlyLearning: { name: string; focusArea: string; description: string }[] = [
   {
     name: "LLM Agents & LangChain",
-    focusArea: "Advanced AI",
-    description: "Building autonomous AI agent workflows and RAG systems.",
+    focusArea: "Currently Learning",
+    description: "Multi-agent workflows, autonomous tool calling, and RAG retrieval pipelines.",
   },
   {
     name: "Deep Learning Foundations",
-    focusArea: "Machine Learning",
-    description: "Neural network architectures using PyTorch for computer vision and NLP.",
+    focusArea: "Currently Learning",
+    description: "Neural network architectures with PyTorch for vision and sequence modeling.",
   },
   {
     name: "Cloud Data Engineering",
-    focusArea: "Data Analytics",
-    description: "Scalable ETL pipelines and cloud database optimization.",
+    focusArea: "Currently Learning",
+    description: "Scalable data ingestion pipelines, cloud warehouses, and streaming analytics.",
   },
 ];

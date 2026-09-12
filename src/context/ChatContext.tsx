@@ -26,7 +26,7 @@ export type ChatAction =
     }
   | {
       type: "project";
-      payload: "n100" | "bluestock";
+      payload: "n100" | "bluestock" | "devflow" | "dpiGovernance";
     };
 
 interface ChatContextType {

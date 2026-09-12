@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function NotFound() {
   return (
     <div className="flex h-screen items-center justify-center bg-[#0F172A] text-white">
@@ -8,12 +10,12 @@ export default function NotFound() {
           Page Not Found
         </p>
 
-        <a
+        <Link
           href="/"
           className="mt-10 inline-block rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 px-8 py-4"
         >
           Back Home
-        </a>
+        </Link>
       </div>
     </div>
   );

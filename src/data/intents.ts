@@ -20,6 +20,25 @@ export const intents = {
     "fund analysis",
   ],
 
+  devflow: [
+    "devflow",
+    "code review",
+    "developer collaboration",
+    "pull request review",
+    "pr review",
+    "automated code review",
+  ],
+
+  dpiGovernance: [
+    "dpi",
+    "dpi governance",
+    "governance ai",
+    "digital public infrastructure",
+    "citizen grievance",
+    "grievance classification",
+    "hotspot map",
+  ],
+
   resume: [
     "resume",
     "cv",

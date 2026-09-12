@@ -16,7 +16,7 @@ interface ChatMessage {
   sender: "user" | "bot";
   text?: string;
   card?: "resume" | "github" | "linkedin" | "contact";
-  project?: "n100" | "bluestock";
+  project?: "n100" | "bluestock" | "devflow" | "dpiGovernance";
 }
 
 export default function ChatArea() {
@@ -332,6 +332,32 @@ return (
                 github="https://github.com/1234ashutosh1234/bluestock-mf-capstone"
                 demo="https://bluestock-mf-capstone.streamlit.app"
                 projectPage="/projects/bluestock-mf-capstone"
+              />
+            )}
+
+            {/* DevFlow */}
+
+            {msg.project === "devflow" && (
+              <ProjectCard
+                title="DevFlow — AI-Powered Developer Collaboration & Code Review Platform"
+                image="/images/projects/devflow/dashboard.png"
+                description="Automated GitHub Pull Request analysis detecting security, maintainability, and performance issues with inline review comments and PostgreSQL persistence."
+                github="https://github.com/1234ashutosh1234/devflow"
+                demo="https://devflow-1-s18m.onrender.com"
+                projectPage="/projects/devflow"
+              />
+            )}
+
+            {/* DPI Governance AI */}
+
+            {msg.project === "dpiGovernance" && (
+              <ProjectCard
+                title="DPI Governance AI"
+                image="/images/projects/dpi-governance-ai/showcase.png"
+                description="AI-powered decision-support platform for Digital Public Infrastructure with multilingual NLP classification, GIS hotspot mapping, and multi-factor priority scoring."
+                github="https://github.com/1234ashutosh1234/dpi-governance-ai"
+                demo="https://dpi-governance-ai-1.onrender.com"
+                projectPage="/projects/dpi-governance-ai"
               />
             )}
 

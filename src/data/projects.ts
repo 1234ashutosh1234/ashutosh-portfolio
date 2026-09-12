@@ -14,6 +14,8 @@ export interface CaseStudyData {
 }
 
 export interface ProjectData {
+  category: string;
+  categoryTags: string[];
   id: string;
   title: string;
   problem: string;
@@ -28,13 +30,291 @@ export interface ProjectData {
   gallery: string[];
   github: string;
   demo: string;
+  liveDemo?: string;
   detailUrl: string;
   caseStudy: CaseStudyData;
 }
 
 export const projects: ProjectData[] = [
   {
+    id: "devflow",
+    category: "Developer Tooling & AI",
+    categoryTags: ["Full Stack","Developer Tools","AI / ML"],
+    title: "DevFlow — AI-Powered Developer Collaboration & Code Review Platform",
+    problem:
+      "Manual GitHub pull request reviews are time-consuming and often miss subtle security vulnerabilities, maintainability issues, or performance regressions across complex multi-file diffs before merging.",
+    solution:
+      "Ashutosh engineered DevFlow, an automated code review platform that captures GitHub Pull Request webhooks, validates signatures with HMAC-SHA256, parses multi-file unified diffs, runs rule-based and AI-assisted analysis, and publishes structured findings as inline comments directly to GitHub.",
+    impactMetrics: [
+      "12 Automated Review Findings Verified",
+      "HMAC-SHA256 Signature Verification",
+      "Multi-File Unified Diff Parsing",
+    ],
+    impactStatement:
+      "Validated against real GitHub Pull Requests, parsing multi-file diffs to detect security and maintainability issues, calculating a 0–100 quality score, and posting inline review comments automatically.",
+    keyFeatures: [
+      "Automated GitHub Pull Request Webhook Ingestion & HMAC-SHA256 Security",
+      "Multi-File Unified Diff Parsing & File Change Analysis",
+      "Pluggable Review Provider Architecture with Rule-Based & AI Code Review",
+      "Automated Inline Review Comment Publication directly on GitHub PRs",
+      "PostgreSQL Persistence for Pull Requests, Reviews, and Finding Metrics",
+      "Interactive React Dashboard with JWT Authentication & API Docs",
+    ],
+    technologies: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Alembic",
+      "Docker",
+      "React 19",
+      "Vite",
+      "Tailwind CSS",
+    ],
+    myContribution:
+      "Architected the layered FastAPI service and repository architecture, implemented HMAC-SHA256 webhook verification, built unified diff parsing pipelines, designed PostgreSQL schema with Alembic migrations, and integrated the GitHub REST API for review publication.",
+    technicalHighlights: [
+      "FastAPI service/repository pattern with dependency injection",
+      "HMAC-SHA256 cryptographic webhook signature validation",
+      "SQLAlchemy ORM with Alembic database schema migrations",
+      "GitHub REST API integration for automated inline comments",
+    ],
+    image: "/images/projects/devflow/dashboard.png",
+    gallery: [
+      "/images/projects/devflow/dashboard.png",
+      "/images/projects/devflow/login.png",
+    ],
+    github: "https://github.com/1234ashutosh1234/devflow",
+    demo: "https://devflow-1-s18m.onrender.com",
+    liveDemo: "https://devflow-1-s18m.onrender.com",
+    detailUrl: "/projects/devflow",
+    caseStudy: {
+      problem:
+        "Software teams experience delayed feedback loops when relying solely on manual peer reviews for pull requests, allowing security and style anti-patterns to slip into main branches.",
+      architecture: [
+        "Event Layer: GitHub Webhook events delivered via HTTPS (pull_request synchronize/opened)",
+        "Security Layer: HMAC-SHA256 secret verification ensuring payload integrity and origin",
+        "Service Layer: FastAPI controllers retrieving PR metadata and multi-file unified diffs",
+        "Review Engine: Pluggable analysis provider evaluating security, syntax, and performance rules",
+        "Persistence Layer: PostgreSQL storing users, repositories, pull requests, reviews, and findings",
+        "Publication Layer: GitHub REST API posting review summaries and inline line-level comments",
+      ],
+      architectureNodes: [
+        {
+          layer: "Event Ingestion",
+          technology: "GitHub Webhooks",
+          description: "Triggered on pull_request synchronize or opened events with HMAC-SHA256 signature.",
+          icon: "user",
+        },
+        {
+          layer: "Security & API Gateway",
+          technology: "FastAPI & HMAC Verification",
+          description: "Validates webhook payload authenticity and routes request to internal processing services.",
+          icon: "logic",
+        },
+        {
+          layer: "Diff Retrieval & Parsing",
+          technology: "GitHub REST API & Diff Parser",
+          description: "Fetches unified diffs and parses changes across multiple files to identify target lines.",
+          icon: "analytics",
+        },
+        {
+          layer: "Review Engine",
+          technology: "Pluggable Code Review Engine",
+          description: "Executes rule-based and AI-assisted security, maintainability, and quality checks with confidence scoring.",
+          icon: "frontend",
+        },
+        {
+          layer: "Database Persistence",
+          technology: "PostgreSQL & SQLAlchemy",
+          description: "Stores structured reviews, findings, line numbers, severity levels, and quality scores.",
+          icon: "database",
+        },
+        {
+          layer: "Feedback & Publication",
+          technology: "GitHub Reviews API & React UI",
+          description: "Publishes inline comments to GitHub PR and displays review telemetry on the React dashboard.",
+          icon: "output",
+        },
+      ],
+      architectureSummary:
+        "A developer push triggers a GitHub webhook event received by FastAPI. After HMAC-SHA256 signature verification, the backend retrieves unified diffs via the GitHub API, parses modified lines, and runs analysis rules. Findings and calculated quality scores are stored in PostgreSQL and published back to the pull request as inline review comments.",
+      technologyStack: [
+        "Python 3.12 & FastAPI (Backend Framework & REST API)",
+        "PostgreSQL & SQLAlchemy ORM (Relational Data Persistence)",
+        "Alembic (Database Migrations)",
+        "JWT, Python-JOSE & Passlib (Authentication & Security)",
+        "GitHub REST API & Webhooks (Integration Layer)",
+        "Docker & Docker Compose (Containerized Services)",
+        "React 19 & Vite (Frontend Dashboard)",
+        "Tailwind CSS (UI Design System)",
+      ],
+      implementation: [
+        "Implemented HMAC-SHA256 cryptographic verification for GitHub webhook security",
+        "Engineered multi-file unified diff parser to accurately map findings to specific PR line numbers",
+        "Structured database models in SQLAlchemy for users, repositories, pull requests, reviews, and findings",
+        "Built REST API endpoints with Pydantic validation, JWT bearer authentication, and Swagger docs",
+      ],
+      challenges: [
+        "Accurately calculating git diff line offsets for multi-file patches to place inline comments on valid diff lines",
+        "Handling webhook retries and ensuring idempotency during concurrent GitHub delivery events",
+      ],
+      solution:
+        "Parsed unified diff hunk headers (@@ -line,count +line,count @@) into structured line mapping models before invoking the GitHub review publication endpoint.",
+      results: [
+        "End-to-end verified workflow from git push to automated GitHub inline review comments",
+        "Production deployment on Render with live React dashboard and FastAPI backend",
+      ],
+      futureImprovements: [
+        "Integrating context-aware LLM reasoning for deep architectural code review",
+        "Adding GitHub Checks API integration and commit status reporting",
+        "Persistent Redis-backed background worker queue for asynchronous review processing",
+      ],
+    },
+  },
+
+  {
+    id: "dpi-governance-ai",
+    category: "Digital Public Infrastructure & AI",
+    categoryTags: ["AI / ML","Data Analytics"],
+    title: "DPI Governance AI",
+    problem:
+      "Citizen public infrastructure grievances arrive in high volumes across diverse text and spoken formats, making it difficult for governance teams to aggregate, prioritize, and allocate infrastructure budgets objectively.",
+    solution:
+      "Ashutosh developed DPI Governance AI, an AI-powered decision support platform that processes citizen grievances via multilingual NLP classification, local Whisper voice transcription, GIS spatial hotspot detection, and multi-factor priority scoring for infrastructure allocation.",
+    impactMetrics: [
+      "5 Infrastructure Sectors Classified",
+      "Multi-Factor Priority Scoring (0–100)",
+      "GIS Spatial Hotspot Clustering",
+    ],
+    impactStatement:
+      "Transforms unstructured public grievances into structured governance intelligence by combining NLP text categorization, local voice transcription, geographic hotspot clustering, and multi-factor priority ranking.",
+    keyFeatures: [
+      "Multilingual NLP Citizen Grievance Categorization (Water, Roads, Healthcare, Education, Electricity)",
+      "Voice Grievance Transcription with Local OpenAI Whisper Engine",
+      "Interactive GIS Spatial Hotspot Mapping & Cluster Detection with Leaflet",
+      "Algorithmic Multi-Factor Priority Scoring Engine (0–100)",
+      "Government Command Center Dashboard with Sector Demand Visualizations",
+      "Contextual Policy Recommendations with Budget Estimates & Action Plans",
+    ],
+    technologies: [
+      "Python 3.12",
+      "FastAPI",
+      "SQLite",
+      "SQLAlchemy",
+      "Scikit-Learn",
+      "OpenAI Whisper",
+      "GeoPandas",
+      "React 19",
+      "Vite",
+      "Leaflet",
+      "Recharts",
+    ],
+    myContribution:
+      "Designed the NLP grievance classification pipeline using TF-IDF and Naive Bayes, integrated local Whisper speech transcription, built GIS spatial clustering models in GeoPandas, and developed the FastAPI backend and interactive React command center.",
+    technicalHighlights: [
+      "TF-IDF Vectorization & Multinomial Naive Bayes classifier",
+      "Local OpenAI Whisper speech-to-text audio pipeline",
+      "GeoPandas & Leaflet geographic spatial hotspot clustering",
+      "Bounded logarithmic normalization for multi-factor priority scoring",
+    ],
+    image: "/images/projects/dpi-governance-ai/showcase.png",
+    gallery: [
+      "/images/projects/dpi-governance-ai/showcase.png",
+    ],
+    github: "https://github.com/1234ashutosh1234/dpi-governance-ai",
+    demo: "https://dpi-governance-ai-1.onrender.com",
+    liveDemo: "https://dpi-governance-ai-1.onrender.com",
+    detailUrl: "/projects/dpi-governance-ai",
+    caseStudy: {
+      problem:
+        "Unstructured citizen feedback across spoken and written channels causes governance bottlenecks, subjective resource allocation, and delayed infrastructure maintenance.",
+      architecture: [
+        "Ingestion Layer: Citizen grievance portal capturing structured forms and audio voice recordings",
+        "Speech Pipeline: FFmpeg & local OpenAI Whisper converting spoken input to text",
+        "NLP Classification: TF-IDF vectorizer and Naive Bayes model categorizing grievances into sectors",
+        "Spatial Analytics: GeoPandas, Shapely & PyProj detecting geographic grievance clusters",
+        "Priority Engine: Multi-factor scoring model balancing citizen demand, population impact, and urgency",
+        "Decision Support & UI: React 19 dashboard with Leaflet GIS maps, Recharts analytics, and policy recommendations",
+      ],
+      architectureNodes: [
+        {
+          layer: "Citizen Ingestion",
+          technology: "Web Portal & Audio Input",
+          description: "Captures citizen text grievances and spoken audio reports with geolocation coordinates.",
+          icon: "user",
+        },
+        {
+          layer: "Speech & Text Processing",
+          technology: "OpenAI Whisper & FFmpeg",
+          description: "Transcribes voice audio recordings into normalized text for downstream processing.",
+          icon: "logic",
+        },
+        {
+          layer: "NLP Categorization",
+          technology: "Scikit-Learn (TF-IDF & Naive Bayes)",
+          description: "Classifies unstructured text into infrastructure sectors: Water, Roads, Healthcare, Education, Electricity.",
+          icon: "analytics",
+        },
+        {
+          layer: "GIS Spatial Analytics",
+          technology: "GeoPandas & Leaflet",
+          description: "Performs geographic cluster detection to identify infrastructure hotspots on interactive maps.",
+          icon: "frontend",
+        },
+        {
+          layer: "Data Persistence",
+          technology: "SQLite & SQLAlchemy",
+          description: "Stores grievances, district parameters, categories, coordinates, and computed priority scores.",
+          icon: "database",
+        },
+        {
+          layer: "Command Center Output",
+          technology: "React 19 & Recharts",
+          description: "Renders decision-support dashboards, policy recommendations, budget projections, and priority rankings.",
+          icon: "output",
+        },
+      ],
+      architectureSummary:
+        "Citizen grievances arrive via text or voice. Voice files are transcribed using local OpenAI Whisper. The text is classified into sector categories by a Scikit-Learn TF-IDF model. GeoPandas detects geographic hotspots, while a multi-factor scoring engine calculates priority rankings and budget estimates displayed on the React command center.",
+      technologyStack: [
+        "Python 3.12 & FastAPI (Backend Service)",
+        "SQLite & SQLAlchemy ORM (Database Storage)",
+        "Scikit-Learn & NLTK (NLP Classification Pipeline)",
+        "OpenAI Whisper & FFmpeg (Speech-to-Text Transcription)",
+        "GeoPandas, Shapely & PyProj (Spatial GIS Analytics)",
+        "React 19 & Vite (Command Center Frontend)",
+        "Leaflet & React-Leaflet (Interactive GIS Mapping)",
+        "Recharts (Statistical Visualizations)",
+      ],
+      implementation: [
+        "Trained Multinomial Naive Bayes model with TF-IDF vectorizer for sector-level grievance tagging",
+        "Integrated local OpenAI Whisper model for offline speech recognition without cloud API reliance",
+        "Implemented multi-factor priority algorithm normalizing population and urgency parameters (0–100)",
+        "Created interactive GIS hotspot map with custom severity indicators and district boundaries",
+      ],
+      challenges: [
+        "Handling noisy, multilingual citizen descriptions with dialect variations and spelling errors",
+        "Normalizing disparate factors (population count vs. categorical urgency) into a mathematically stable score",
+      ],
+      solution:
+        "Applied bounded logarithmic scaling to population metrics and text preprocessing before TF-IDF vectorization, ensuring balanced weighting across rural and urban districts.",
+      results: [
+        "Functional command center dashboard with real-time district analytics and GIS hotspot mapping",
+        "Automated grievance categorization and objective multi-factor priority scoring",
+      ],
+      futureImprovements: [
+        "Cloud containerization with Docker and deployment to AWS / GCP",
+        "PostgreSQL / PostGIS migration for multi-region spatial querying",
+        "Automated PDF / Excel governance report generation for administration officials",
+      ],
+    },
+  },
+
+  {
     id: "n100",
+    category: "Financial Data Analytics",
+    categoryTags: ["Data Analytics","Full Stack"],
     title: "N100 Financial Intelligence Platform",
     problem:
       "Retail investors and financial analysts lack a consolidated, interactive analytics tool to evaluate fundamentals, ROE trends, and health scores across Nifty 100 benchmark stocks.",
@@ -162,6 +442,8 @@ export const projects: ProjectData[] = [
 
   {
     id: "bluestock",
+    category: "Financial Analytics & Risk Modeling",
+    categoryTags: ["Data Analytics"],
     title: "Bluestock MF Capstone",
     problem:
       "Evaluating mutual fund performance, tracking historical NAV trends, and calculating CAGR & risk metrics manually via static spreadsheets is inefficient for individual investors.",
@@ -281,6 +563,8 @@ export const projects: ProjectData[] = [
 
   {
     id: "portfolio",
+    category: "Full Stack & Interactive AI",
+    categoryTags: ["Full Stack"],
     title: "Personal Portfolio Website",
     problem:
       "Standard static portfolio templates fail to showcase software engineering depth, interactive project case studies, and AI features to recruiters effectively.",

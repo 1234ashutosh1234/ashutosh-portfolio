@@ -28,6 +28,16 @@ export const chatbotData = [
   },
 
   {
+    keywords: ["devflow", "code review"],
+    answer: "__PROJECT_DEVFLOW__"
+  },
+
+  {
+    keywords: ["dpi", "dpi governance", "governance ai"],
+    answer: "__PROJECT_DPI_GOVERNANCE__"
+  },
+
+  {
     keywords: ["portfolio"],
     answer:
       "This portfolio is built using Next.js, React, TypeScript, Tailwind CSS, Framer Motion and EmailJS. It is fully responsive and deployed on Vercel."

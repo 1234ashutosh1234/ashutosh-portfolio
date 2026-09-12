@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ExternalLink, Cpu, CheckCircle2, AlertTriangle, Lightbulb, Trophy, Sparkles, TrendingUp } from "lucide-react";
+import { X, ExternalLink, CheckCircle2, AlertTriangle, Lightbulb, Trophy, Sparkles, TrendingUp } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import Image from "next/image";
 import { ProjectData } from "@/data/projects";
@@ -16,6 +16,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
   if (!project) return null;
 
   const { caseStudy, impactMetrics, impactStatement } = project;
+  const demoUrl = project.liveDemo || project.demo;
 
   return (
     <AnimatePresence>
@@ -100,9 +101,9 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
             >
               <FaGithub size={18} /> View Source Code
             </a>
-            {project.demo && (
+            {demoUrl && demoUrl !== "/" && demoUrl !== "#" && (
               <a
-                href={project.demo}
+                href={demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-green-500 bg-green-500/10 px-6 py-3 font-semibold text-green-400 transition hover:bg-green-500/20"

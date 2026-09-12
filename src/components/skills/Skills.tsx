@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Search, Code, Brain, BarChart3, Globe, Database, Layers, Wrench, Sparkles, BookOpen } from "lucide-react";
-import { skillCategories, currentlyLearning, ProficiencyLevel } from "@/data/skills";
+import { Search, Code, Brain, BarChart3, Globe, Database, Layers, BookOpen } from "lucide-react";
+import { skillCategories, currentlyLearning } from "@/data/skills";
 
 export default function Skills() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -23,33 +23,8 @@ export default function Skills() {
         return <Database className="text-amber-400" size={20} />;
       case "Layers":
         return <Layers className="text-pink-400" size={20} />;
-      case "Wrench":
-        return <Wrench className="text-green-400" size={20} />;
       default:
         return <Code className="text-cyan-400" size={20} />;
-    }
-  };
-
-  const getProficiencyBadge = (level: ProficiencyLevel) => {
-    switch (level) {
-      case "Proficient":
-        return (
-          <span className="rounded-full bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-300">
-            Proficient
-          </span>
-        );
-      case "Working Knowledge":
-        return (
-          <span className="rounded-full bg-purple-500/15 border border-purple-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-purple-300">
-            Working Knowledge
-          </span>
-        );
-      case "Familiar":
-        return (
-          <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">
-            Familiar
-          </span>
-        );
     }
   };
 
@@ -88,16 +63,16 @@ export default function Skills() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <p className="uppercase tracking-[6px] text-cyan-400 font-semibold text-xs md:text-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-3">
             Recruiter Skill Index
-          </p>
+          </span>
 
-          <h2 className="text-4xl md:text-5xl font-extrabold mt-2 bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
             Technical Skills & Expertise
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-base text-gray-300">
-            Structured inventory of actual technologies, frameworks, and developer tools used across my AI, Data Analytics, and Full Stack engineering projects.
+            A scannable inventory of verified languages, frameworks, databases, and developer tooling used across my software engineering and data analytics projects.
           </p>
         </motion.div>
 
@@ -125,7 +100,7 @@ export default function Skills() {
                   : "border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10"
               }`}
             >
-              All Skills
+              All Categories
             </button>
 
             {skillCategories.map((cat) => (
@@ -138,13 +113,13 @@ export default function Skills() {
                     : "border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10"
                 }`}
               >
-                {cat.title.replace(/^\d+\.\s*/, "")}
+                {cat.title}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Skills Grid (7 Categories) */}
+        {/* Skills Grid (6 Structured Categories) */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredCategories.map((category, index) => (
             <motion.div
@@ -157,7 +132,7 @@ export default function Skills() {
             >
               <div>
                 {/* Category Header */}
-                <div className="flex items-center gap-3 border-b border-white/10 pb-4 mb-6">
+                <div className="flex items-center gap-3 border-b border-white/10 pb-4 mb-5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/5 border border-white/10">
                     {getCategoryIcon(category!.icon)}
                   </div>
@@ -167,20 +142,20 @@ export default function Skills() {
                 </div>
 
                 {/* Skill Items */}
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {category!.skills.map((skill, i) => (
                     <div
                       key={i}
                       className="group rounded-2xl border border-white/5 bg-[#0F172A]/60 p-3.5 transition hover:border-cyan-500/30 hover:bg-[#0F172A]"
                     >
-                      <div className="flex items-center justify-between gap-2 mb-1">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-bold text-white group-hover:text-cyan-300">
                           {skill.name}
                         </span>
-                        {getProficiencyBadge(skill.proficiency)}
+                        <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 group-hover:scale-125 transition-transform" />
                       </div>
                       {skill.description && (
-                        <p className="text-xs text-gray-400 leading-relaxed">
+                        <p className="mt-1 text-xs text-gray-400 leading-relaxed">
                           {skill.description}
                         </p>
                       )}
@@ -192,33 +167,33 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* Currently Learning Section */}
+        {/* Currently Learning Section (Visually Secondary) */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="mt-16 rounded-3xl border border-purple-500/20 bg-purple-500/5 p-8 backdrop-blur-xl"
+          className="mt-16 rounded-3xl border border-purple-500/20 bg-purple-500/5 p-7 backdrop-blur-xl"
         >
           <div className="mb-6 flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-purple-500/20 border border-purple-500/30 text-purple-300">
               <BookOpen size={20} />
             </div>
             <div>
-              <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-purple-400 uppercase tracking-wider">
                 Continuous Technical Growth
               </span>
-              <h3 className="text-2xl font-extrabold text-white">
-                Currently Learning & Expanding
+              <h3 className="text-xl font-extrabold text-white">
+                Currently Learning
               </h3>
             </div>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {currentlyLearning.map((item, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:border-purple-500/40"
+                className="rounded-2xl border border-white/10 bg-[#0F172A]/50 p-5 transition hover:border-purple-500/40"
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-bold text-purple-300">
