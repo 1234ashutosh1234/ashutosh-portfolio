@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-import { BookOpen, CheckCircle2, FileCode2, TrendingUp } from "lucide-react";
+import { BookOpen, CheckCircle2, FileCode2, Layers, TrendingUp } from "lucide-react";
 import { ProjectData } from "@/data/projects";
 
 interface ProjectCardProps {
@@ -43,6 +44,8 @@ export default function ProjectCard({
   const valueProposition = impactStatement || solution;
   const highlights = keyFeatures ? keyFeatures.slice(0, 3) : [];
   const topTechnologies = technologies.slice(0, 5);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const hasImageError = !image || failedSrc === image;
 
   return (
     <motion.div
@@ -56,35 +59,50 @@ export default function ProjectCard({
     >
       <div>
         {/* Preview Media Slot — swap DevFlow screenshot/GIF asset via project.image */}
-        <div
-          onClick={() => onOpenCaseStudy(project)}
-          data-preview-slot={id}
-          className="relative h-56 w-full overflow-hidden cursor-pointer bg-[#0B1221]"
-        >
-          <Image
-            src={image}
-            alt={title}
-            fill
-            loading="lazy"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            sizes="(max-width:768px)100vw,50vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/25 to-transparent" />
-
-          {/* Category & Status Badges */}
-          <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-            <span className="rounded-full bg-[#0F172A]/85 px-3 py-1 text-[11px] font-semibold text-cyan-300 backdrop-blur-md border border-cyan-500/30 shadow-md truncate">
-              {featuredLead ? `Lead Project • ${category}` : category}
-            </span>
-            {status && (
-              <span
-                className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold backdrop-blur-md border shadow-md ${
-                  statusStyles[status] || "bg-white/10 text-gray-200 border-white/20"
-                }`}
-              >
-                {status}
-              </span>
+        <div className="p-3.5 pb-0">
+          <div
+            onClick={() => onOpenCaseStudy(project)}
+            data-preview-slot={id}
+            className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#070B14] cursor-pointer"
+          >
+            {hasImageError ? (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#070B14] px-4 text-center">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/10 text-indigo-300">
+                  <Layers size={18} />
+                </div>
+                <p className="text-xs font-semibold text-gray-200 line-clamp-1">{title}</p>
+                <span className="text-[11px] text-gray-400">Preview unavailable • Open Case Study</span>
+              </div>
+            ) : (
+              <Image
+                src={image}
+                alt={title}
+                fill
+                loading="lazy"
+                onError={() => setFailedSrc(image)}
+                className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                sizes="(max-width:768px)100vw,50vw"
+              />
             )}
+
+            {/* Clean dark bottom vignette */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070B14]/90 via-[#070B14]/20 to-transparent" />
+
+            {/* Category & Status Badges */}
+            <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span className="rounded-full bg-[#070B14]/85 px-3 py-1 text-[11px] font-semibold text-cyan-300 backdrop-blur-md border border-cyan-500/30 shadow-md truncate">
+                {featuredLead ? `Lead Project • ${category}` : category}
+              </span>
+              {status && (
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold backdrop-blur-md border shadow-md ${
+                    statusStyles[status] || "bg-white/10 text-gray-200 border-white/20"
+                  }`}
+                >
+                  {status}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
