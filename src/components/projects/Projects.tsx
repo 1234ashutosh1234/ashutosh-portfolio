@@ -10,11 +10,8 @@ const filterOptions = [
   "All",
   "AI / ML",
   "Full Stack",
-  "Backend / API",
   "Developer Tools",
   "Data Analytics",
-  "Document Intelligence",
-  "Civic Tech",
 ];
 
 export default function Projects() {
@@ -31,31 +28,30 @@ export default function Projects() {
       id="projects"
       className="bg-transparent py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-12 text-center"
+          transition={{ duration: 0.7 }}
+          className="mb-10 text-center"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-3">
-            Engineering Portfolio
+            Selected Work
           </span>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
-            Featured Engineering Projects
+            Featured Projects
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-gray-300">
-            Real software systems, developer tooling, and quantitative data platforms built with Python, FastAPI, React 19, and Next.js. Click <strong className="text-cyan-300">&quot;View Architecture Case Study&quot;</strong> for deep-dive diagrams and technical findings.
+            Four focused software engineering and data systems built with FastAPI, PostgreSQL, React, Scikit-learn, and Python. Open any card for the system architecture case study.
           </p>
         </motion.div>
 
         {/* Category Filter Tabs */}
-        <div className="mb-12 flex flex-wrap justify-center gap-2.5">
+        <div className="mb-10 flex flex-wrap justify-center gap-2.5">
           {filterOptions.map((filter) => (
             <button
               key={filter}
@@ -71,16 +67,16 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Project Grid */}
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        {/* 2x2 Featured Project Grid */}
+        <div className="grid gap-8 md:grid-cols-2">
           {filteredProjects.map((project, index) => (
             <motion.div
-              key={project.id || index}
-              initial={{ opacity: 0, y: 35 }}
+              key={project.id}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.5,
-                delay: index * 0.1,
+                duration: 0.45,
+                delay: index * 0.08,
               }}
               viewport={{ once: true }}
               className="h-full"
@@ -93,12 +89,11 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Case Study Modal (Deploys architecture diagrams & full details) */}
+        {/* Case Study Modal */}
         <CaseStudyModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
         />
-
       </div>
     </section>
   );

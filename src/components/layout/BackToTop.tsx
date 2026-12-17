@@ -26,9 +26,11 @@ export default function BackToTop() {
           behavior: "smooth",
         })
       }
-      className="fixed bottom-8 right-8 z-50 rounded-full bg-cyan-500 p-4 text-white shadow-lg transition hover:scale-110"
+      aria-label="Scroll back to top"
+      title="Back to top"
+      className="fixed bottom-24 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-cyan-500/30 bg-[#0F172A]/90 text-cyan-300 shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-cyan-400 hover:text-white cursor-pointer"
     >
-      <ArrowUp />
+      <ArrowUp size={18} />
     </button>
   );
 }

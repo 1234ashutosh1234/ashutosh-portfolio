@@ -4,16 +4,6 @@ import ProjectHero from "@/components/projects/ProjectHero";
 import TechnicalArchitecture from "@/components/projects/TechnicalArchitecture";
 import { projects } from "@/data/projects";
 
-export function generateStaticParams() {
-  return projects
-    .filter((p) =>
-      ["invoice-checker", "careerpilot-ai", "iimbx-course-helpdesk", "aivoa-ai"].includes(
-        p.id
-      )
-    )
-    .map((p) => ({ slug: p.id }));
-}
-
 export default async function ProjectDetailPage({
   params,
 }: {

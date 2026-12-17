@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import { certificates, CertificateCategory } from "@/data/certificates";
 import CertificateCard from "./CertificateCard";
 
+const filterOptions = ["All", "AI / ML", "Data", "Development"];
+
 export default function Certifications() {
   const [selectedFilter, setSelectedFilter] = useState<string>("All");
-
-  const filterOptions = ["All", "AI / ML", "Data", "Programming", "Development", "Other"];
 
   const filteredCertificates = certificates.filter((cert) => {
     if (selectedFilter === "All") return true;
@@ -16,39 +16,39 @@ export default function Certifications() {
   });
 
   return (
-    <section id="certifications" className="bg-transparent py-24">
-      <div className="container mx-auto px-6 max-w-7xl">
+    <section id="certifications" className="bg-transparent py-20">
+      <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
         {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="mb-12 text-center"
+          className="mb-10 text-center"
         >
-          <p className="uppercase tracking-[6px] text-cyan-400 font-semibold text-xs md:text-sm">
-            Verified Accomplishments
-          </p>
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-3">
+            Credentials
+          </span>
 
-          <h2 className="mt-2 bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 bg-clip-text text-4xl md:text-5xl font-extrabold text-transparent">
-            Professional Certifications
+          <h2 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
+            Certifications
           </h2>
 
-          <p className="mt-3 text-base text-gray-300 max-w-2xl mx-auto">
-            Industry & academic certifications in Artificial Intelligence, Machine Learning, Data Analytics, Cloud Computing, and Software Engineering.
+          <p className="mt-3 text-sm sm:text-base text-gray-300 max-w-2xl mx-auto">
+            Technical certifications, internship credentials, and academic coursework in AI, Cloud Computing, Distributed Systems, and Data Analytics.
           </p>
         </motion.div>
 
         {/* Filter Buttons */}
-        <div className="mb-12 flex flex-wrap justify-center gap-3">
+        <div className="mb-10 flex flex-wrap justify-center gap-2.5">
           {filterOptions.map((filter) => (
             <button
               key={filter}
               onClick={() => setSelectedFilter(filter)}
-              className={`rounded-full px-5 py-2 text-xs md:text-sm font-semibold transition ${
+              className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${
                 selectedFilter === filter
-                  ? "bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 text-white shadow-lg shadow-cyan-500/20 scale-105"
-                  : "border border-cyan-500/20 bg-white/5 text-gray-300 hover:bg-white/10 hover:border-cyan-400"
+                  ? "bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500 text-white shadow-lg shadow-cyan-500/20 scale-105"
+                  : "border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 hover:border-cyan-400/40"
               }`}
             >
               {filter}
@@ -56,8 +56,8 @@ export default function Certifications() {
           ))}
         </div>
 
-        {/* Certificate Cards Grid */}
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {/* Curated Certificate Cards Grid */}
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {filteredCertificates.map((certificate) => (
             <CertificateCard
               key={certificate.id}

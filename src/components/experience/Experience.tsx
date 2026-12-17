@@ -1,96 +1,108 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Briefcase,
-  Award,
-  Code2,
-  BookOpen,
-} from "lucide-react";
+import { Briefcase, Award, CheckCircle2 } from "lucide-react";
 import { experiences, ExperienceItem } from "@/data/experience";
 
 const typeBadgeStyles: Record<ExperienceItem["type"], string> = {
   Internship: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
-  "Independent Projects": "border-cyan-500/40 bg-cyan-500/15 text-cyan-300",
   "Job Simulation": "border-purple-500/40 bg-purple-500/15 text-purple-300",
-  "Learning Program": "border-blue-500/40 bg-blue-500/15 text-blue-300",
 };
 
 const typeIcons: Record<ExperienceItem["type"], typeof Briefcase> = {
   Internship: Briefcase,
-  "Independent Projects": Code2,
   "Job Simulation": Award,
-  "Learning Program": BookOpen,
 };
 
 export default function Experience() {
   return (
-    <section id="experience" className="bg-transparent py-24">
-      <div className="mx-auto max-w-6xl px-6">
-
+    <section id="experience" className="bg-transparent py-20">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="mb-20 text-center"
+          className="mb-14 text-center"
         >
-          <p className="uppercase tracking-[8px] text-cyan-400">
-            Journey
-          </p>
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-3">
+            Career Timeline
+          </span>
 
-          <h2 className="mt-3 bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 bg-clip-text text-5xl font-bold text-transparent">
+          <h2 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
             Experience
           </h2>
         </motion.div>
 
-        <div className="relative border-l-2 border-cyan-500/30 pl-8">
-
+        <div className="relative border-l-2 border-cyan-500/30 pl-8 space-y-8">
           {experiences.map((item, index) => {
             const Icon = typeIcons[item.type];
+            const isCompact = item.type === "Job Simulation";
+
             return (
               <motion.div
                 key={item.title + item.company}
-                initial={{ opacity: 0, x: -40 }}
+                initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.15 }}
+                transition={{ delay: index * 0.12 }}
                 viewport={{ once: true }}
-                className="relative mb-12"
+                className="relative"
               >
-                <div className="absolute -left-[46px] flex h-10 w-10 items-center justify-center rounded-full bg-cyan-500 text-[#0F172A]">
-                  <Icon size={20} />
+                <div className="absolute -left-[46px] flex h-10 w-10 items-center justify-center rounded-full bg-cyan-500 text-[#0F172A] shadow-md shadow-cyan-500/20">
+                  <Icon size={19} />
                 </div>
 
-                <div className="rounded-3xl border border-cyan-500/20 bg-white/5 p-8 backdrop-blur-xl">
+                <div
+                  className={`rounded-3xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl ${
+                    isCompact ? "p-6" : "p-7 sm:p-8"
+                  }`}
+                >
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="text-2xl font-bold text-white">
-                      {item.title}
-                    </h3>
-                    <span
-                      className={`rounded-full border px-3 py-1 text-xs font-semibold ${typeBadgeStyles[item.type]}`}
-                    >
-                      {item.type}
-                    </span>
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-white">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-cyan-400 font-semibold text-sm sm:text-base">
+                        {item.company}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="text-xs sm:text-sm text-gray-400 font-medium">
+                        {item.year} • {item.location}
+                      </span>
+                      <span
+                        className={`rounded-full border px-3 py-1 text-xs font-semibold ${typeBadgeStyles[item.type]}`}
+                      >
+                        {item.type}
+                      </span>
+                    </div>
                   </div>
 
-                  <p className="mt-2 text-cyan-400 font-medium">
-                    {item.company}
-                  </p>
+                  {item.bullets && item.bullets.length > 0 && (
+                    <ul className="mt-5 space-y-2.5 text-sm sm:text-base text-gray-200">
+                      {item.bullets.map((bullet) => (
+                        <li key={bullet} className="flex items-start gap-2.5">
+                          <CheckCircle2
+                            size={16}
+                            className="text-emerald-400 shrink-0 mt-1"
+                          />
+                          <span className="leading-relaxed">{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
-                  <p className="mt-1 text-sm text-gray-400">
-                    {item.year} • {item.location}
-                  </p>
-
-                  <p className="mt-5 leading-8 text-gray-300 whitespace-pre-line">
-                    {item.description}
-                  </p>
+                  {item.description && (
+                    <p className="mt-3 text-sm leading-relaxed text-gray-300">
+                      {item.description}
+                    </p>
+                  )}
                 </div>
               </motion.div>
             );
           })}
-
         </div>
-
       </div>
     </section>
   );

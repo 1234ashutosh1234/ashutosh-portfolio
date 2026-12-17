@@ -30,11 +30,18 @@ export default function Footer() {
               <a href="#home" className="hover:text-[#00E5FF] transition">Home</a>
               <a href="#about" className="hover:text-[#00E5FF] transition">About</a>
               <a href="#experience" className="hover:text-[#00E5FF] transition">Experience</a>
-              <a href="#skills" className="hover:text-[#00E5FF] transition">Skills</a>
               <a href="#projects" className="hover:text-[#00E5FF] transition">Projects</a>
-              <a href="#proof-of-work" className="hover:text-[#00E5FF] transition">Proof of Work</a>
+              <a href="#skills" className="hover:text-[#00E5FF] transition">Skills</a>
               <a href="#certifications" className="hover:text-[#00E5FF] transition">Certifications</a>
               <a href="#contact" className="hover:text-[#00E5FF] transition">Contact</a>
+              <a
+                href="/resume/Ashutosh_Raj_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#00E5FF] transition"
+              >
+                Resume PDF
+              </a>
             </div>
           </div>
 

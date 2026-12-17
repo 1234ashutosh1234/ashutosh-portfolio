@@ -134,7 +134,7 @@ export default function Contact() {
                 </a>
 
                 <a
-                  href="/resume/Ashutosh_Rajj_Resume.pdf"
+                  href="/resume/Ashutosh_Raj_Resume.pdf"
                   download="Ashutosh_Raj_Resume.pdf"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-purple-500/30 bg-purple-500/10 p-3 text-xs font-semibold text-purple-300 transition hover:bg-purple-500/20 hover:border-purple-400"
                 >
