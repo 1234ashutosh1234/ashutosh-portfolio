@@ -18,7 +18,7 @@ export default function CertificateCard({
     <motion.div
       whileHover={{ y: -10, scale: 1.02 }}
       transition={{ duration: 0.3 }}
-      className="flex flex-col justify-between overflow-hidden rounded-3xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl shadow-xl h-full"
+      className="flex flex-col justify-between overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-md shadow-xl transition-colors duration-300 hover:border-indigo-400/35 h-full"
     >
       <div>
         {/* Certificate Image Header */}

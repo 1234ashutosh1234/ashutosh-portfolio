@@ -42,17 +42,17 @@ section {
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .gradient-text {
   background: linear-gradient(
     90deg,
-    #00E5FF,
+    #06B6D4,
     #6366F1,
-    #EC4899
+    #8B5CF6
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -63,12 +63,12 @@ section {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #00E5FF, #6366F1);
+  background: linear-gradient(180deg, #06B6D4, #6366F1);
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-dark-1, #050816);
+  background: var(--bg-dark-1, #070B14);
 }
 
 ::selection {

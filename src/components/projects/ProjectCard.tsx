@@ -48,10 +48,10 @@ export default function ProjectCard({
     <motion.div
       whileHover={{ y: -5 }}
       transition={{ duration: 0.25 }}
-      className={`group flex flex-col justify-between overflow-hidden rounded-3xl border bg-white/5 backdrop-blur-xl shadow-xl hover:bg-white/[0.07] hover:shadow-2xl hover:shadow-cyan-500/10 h-full transition-all duration-300 ${
+      className={`group flex flex-col justify-between overflow-hidden rounded-3xl border bg-white/[0.03] backdrop-blur-md shadow-xl hover:bg-white/[0.06] hover:shadow-2xl hover:shadow-indigo-500/10 h-full transition-all duration-300 ${
         featuredLead
-          ? "border-cyan-400/40 ring-1 ring-cyan-500/20"
-          : "border-white/10 hover:border-cyan-400/40"
+          ? "border-cyan-400/35 ring-1 ring-indigo-500/25"
+          : "border-white/[0.08] hover:border-indigo-400/35"
       }`}
     >
       <div>

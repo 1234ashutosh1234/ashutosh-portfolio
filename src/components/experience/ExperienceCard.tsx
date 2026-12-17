@@ -22,7 +22,7 @@ export default function ExperienceCard({
     <motion.div
       whileHover={{ y: -8 }}
       transition={{ duration: 0.3 }}
-      className="rounded-3xl border border-cyan-500/20 bg-white/5 p-8 backdrop-blur-xl"
+      className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-8 backdrop-blur-md shadow-xl"
     >
       <div className="flex items-center gap-4">
         <div className="rounded-full bg-cyan-500/20 p-3">

@@ -1,31 +1,29 @@
 /* ═══════════════════════════════════════════════════════════════
-   Premium AI/Futuristic Background System
-   Base: #050816 | Cyan #22D3EE | Blue #3B82F6 | Violet #8B5CF6 | Pink #EC4899
+   Obsidian-Indigo Ambient Theme
+   Base: #070B14 -> #0B1120 | Indigo #6366F1 | Cyan #06B6D4 | Violet #8B5CF6
 ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  --bg-base:      #050816;
-  --bg-dark-1:    #050816;
-  --bg-dark-2:    #070c1f;
-  --bg-dark-3:    #0a1028;
+  --bg-base:      #070B14;
+  --bg-dark-1:    #070B14;
+  --bg-dark-2:    #0B1120;
+  --bg-dark-3:    #0F172A;
 
-  /* Text */
-  --text-main:      #F0F4FF;
-  --text-secondary: #A5B4FC;
+  /* Text (WCAG AA compliant on #070B14-#0B1120) */
+  --text-main:      #F8FAFC;
+  --text-secondary: #CBD5E1;
 
   /* Brand accents */
-  --color-primary:   #22D3EE;   /* Electric Cyan  */
-  --color-secondary: #3B82F6;   /* Blue           */
-  --color-accent:    #8B5CF6;   /* Violet         */
-  --color-pink:      #EC4899;   /* Magenta / Pink */
+  --color-primary:   #06B6D4;   /* Cyan            */
+  --color-secondary: #6366F1;   /* Electric Indigo */
+  --color-accent:    #8B5CF6;   /* Subtle Violet   */
 
   /* Glow helpers */
-  --glow-cyan:   rgba(34,  211, 238, 0.18);
-  --glow-blue:   rgba(59,  130, 246, 0.16);
-  --glow-violet: rgba(139,  92, 246, 0.16);
-  --glow-pink:   rgba(236,  72, 153, 0.14);
+  --glow-cyan:   rgba(6,   182, 212, 0.16);
+  --glow-indigo: rgba(99,  102, 241, 0.18);
+  --glow-violet: rgba(139,  92, 246, 0.15);
 
-  /* Particle canvas z-index (above grid, below content) */
+  /* Background z-index tokens */
   --z-base: -20;
   --z-orbs: -10;
   --z-grid:  -9;
@@ -35,6 +33,7 @@
 
 /* ─── Base Body ───────────────────────────────────────────────── */
 body {
+  background: linear-gradient(180deg, #070B14 0%, #0B1120 55%, #070B14 100%);
   background-color: var(--bg-base);
   background-attachment: fixed;
   color: var(--text-main);
@@ -292,37 +291,29 @@ body {
    GLASSMORPHISM CARDS
 ═══════════════════════════════════════════════════════════════ */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.45),
-    0 0  0px  1px rgba(34, 211, 238, 0.03) inset,
+    0 8px 32px rgba(3, 7, 18, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .glass-panel:hover {
-  border-color: rgba(34, 211, 238, 0.22);
+  border-color: rgba(99, 102, 241, 0.35);
   box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.50),
-    0 0 28px rgba(34, 211, 238, 0.07),
+    0 12px 40px rgba(3, 7, 18, 0.55),
+    0 0 28px rgba(6, 182, 212, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-/* Global glass override for existing Tailwind utility classes */
-.bg-white\/5 {
-  background: rgba(255, 255, 255, 0.06) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
 }
 
 /* ═══════════════════════════════════════════════════════════════
    GRADIENT TEXT
 ═══════════════════════════════════════════════════════════════ */
 .gradient-text {
-  background: linear-gradient(90deg, #22D3EE, #3B82F6, #8B5CF6, #EC4899);
+  background: linear-gradient(90deg, #06B6D4, #6366F1, #8B5CF6);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -345,27 +336,11 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(34,  211, 238, 0.40),
-    rgba(59,  130, 246, 0.40),
+    rgba(6,   182, 212, 0.35),
+    rgba(99,  102, 241, 0.40),
     rgba(139,  92, 246, 0.35),
-    rgba(236,  72, 153, 0.30),
     transparent
   );
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   CARD / BORDER OVERRIDES
-═══════════════════════════════════════════════════════════════ */
-.border-cyan-500\/20,
-.border-white\/10 {
-  border-color: rgba(34, 211, 238, 0.14) !important;
-}
-
-.hover\:border-cyan-400:hover {
-  border-color: #22D3EE !important;
-  box-shadow:
-    0 0 22px rgba(34,  211, 238, 0.18),
-    0 0 45px rgba(59,  130, 246, 0.09);
 }
 
 /* ═══════════════════════════════════════════════════════════════

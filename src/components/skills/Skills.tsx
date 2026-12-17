@@ -78,7 +78,7 @@ export default function Skills() {
         </motion.div>
 
         {/* Search & Filter Bar */}
-        <div className="mb-10 flex flex-col md:flex-row items-center justify-between gap-4 rounded-3xl border border-cyan-500/20 bg-white/5 p-4 backdrop-blur-xl shadow-xl">
+        <div className="mb-10 flex flex-col md:flex-row items-center justify-between gap-4 rounded-3xl border border-white/[0.08] bg-white/[0.03] p-4 backdrop-blur-md shadow-xl">
           <div className="relative w-full md:w-80">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400" size={18} />
             <input
@@ -127,7 +127,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.06 }}
               viewport={{ once: true }}
-              className="flex flex-col justify-between rounded-3xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl p-6 shadow-xl hover:border-cyan-400/40 transition-all duration-300"
+              className="flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-md p-6 shadow-xl hover:border-indigo-400/35 transition-all duration-300"
             >
               <div>
                 <div className="flex items-center gap-3 border-b border-white/10 pb-4 mb-4">

@@ -17,7 +17,7 @@ export default function About() {
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.15 }}
-      className="mt-10 sm:mt-12 rounded-2xl border border-white/10 bg-[#0F172A]/80 p-5 sm:p-6 backdrop-blur-xl shadow-xl scroll-mt-24"
+      className="mt-10 sm:mt-12 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 sm:p-6 backdrop-blur-md shadow-xl scroll-mt-24"
     >
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <p className="text-sm sm:text-base leading-relaxed text-gray-300 max-w-3xl">

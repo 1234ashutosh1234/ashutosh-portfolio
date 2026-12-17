@@ -53,7 +53,7 @@ export default function Experience() {
                 </div>
 
                 <div
-                  className={`rounded-3xl border border-cyan-500/20 bg-white/5 backdrop-blur-xl ${
+                  className={`rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-md shadow-xl transition-colors duration-300 hover:border-indigo-400/30 ${
                     isCompact ? "p-6" : "p-7 sm:p-8"
                   }`}
                 >

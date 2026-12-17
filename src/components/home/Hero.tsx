@@ -13,19 +13,31 @@ export default function Hero() {
       id="home"
       className="relative flex items-center pt-24 pb-12 sm:pt-28 sm:pb-16 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#00E5FF10,transparent_45%),radial-gradient(circle_at_bottom_left,#6366F112,transparent_40%)] pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 65% 55% at 22% 38%, rgba(99, 102, 241, 0.16), transparent 65%), radial-gradient(ellipse 50% 50% at 78% 35%, rgba(6, 182, 212, 0.14), transparent 60%), radial-gradient(ellipse 45% 45% at 50% 80%, rgba(139, 92, 246, 0.10), transparent 65%)",
+        }}
+      />
 
       <FloatingIcons />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-12 z-10 max-w-7xl">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl">
         <div className="grid items-center gap-8 lg:gap-12 lg:grid-cols-12">
           {/* Left Column: Core Value Proposition & CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-7 flex flex-col justify-center"
+            className="relative lg:col-span-7 flex flex-col justify-center"
           >
+            {/* Subtle radial glow behind headline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-12 -left-10 -z-10 h-64 w-80 rounded-full bg-indigo-500/15 blur-3xl sm:h-72 sm:w-[28rem]"
+            />
             {/* Availability & Domain Clarification */}
             <div className="flex flex-wrap items-center gap-2.5 mb-4">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 backdrop-blur-md">

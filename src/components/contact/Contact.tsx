@@ -86,7 +86,7 @@ export default function Contact() {
             className="lg:col-span-5 space-y-4"
           >
             {/* Email Card */}
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl flex items-center gap-4">
+            <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5 backdrop-blur-md flex items-center gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
                 <Mail size={22} />
               </div>
@@ -104,7 +104,7 @@ export default function Contact() {
             </div>
 
             {/* Location Card */}
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl flex items-center gap-4">
+            <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5 backdrop-blur-md flex items-center gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
                 <MapPin size={22} />
               </div>
@@ -119,7 +119,7 @@ export default function Contact() {
             </div>
 
             {/* 4 Recruiter Quick Connect Buttons */}
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl space-y-3">
+            <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5 backdrop-blur-md space-y-3">
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
                 Quick Candidate Connect
               </h3>
@@ -173,7 +173,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="lg:col-span-7 rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8 backdrop-blur-xl shadow-xl"
+            className="lg:col-span-7 rounded-3xl border border-white/[0.08] bg-white/[0.03] p-6 sm:p-8 backdrop-blur-md shadow-xl"
           >
             <h3 className="text-xl font-bold text-white mb-4">
               Send a Direct Message
