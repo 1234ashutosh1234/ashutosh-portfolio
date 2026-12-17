@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   // Serve certificate images and project screenshots in modern formats
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 95],
   },
 
   // Long-lived cache headers for static assets (certificates, images, resume PDF)

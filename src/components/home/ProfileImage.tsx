@@ -8,9 +8,9 @@ export default function ProfileImage() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.7 }}
       className="relative flex justify-center items-center"
     >
       {/* Rich obsidian-indigo / cyan / violet ambient halo */}
@@ -52,8 +52,10 @@ export default function ProfileImage() {
               alt="Ashutosh Raj — Software Engineer & AI Developer"
               fill
               priority
-              className="object-cover transition-transform duration-700 hover:scale-105"
-              sizes="(max-width:380px) 260px, (max-width:768px) 340px, 380px"
+              quality={95}
+              unoptimized
+              className="object-cover object-top"
+              sizes="(max-width: 640px) 260px, (max-width: 768px) 340px, 380px"
             />
           </div>
         </div>
