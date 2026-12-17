@@ -1,4 +1,45 @@
 export const intents = {
+  latestProjects: [
+    "latest projects",
+    "recent projects",
+    "explore projects",
+    "what are your latest projects",
+    "new projects",
+  ],
+
+  demoLinks: [
+    "live demo",
+    "demo link",
+    "deployed",
+    "frontend url",
+  ],
+
+  invoiceChecker: [
+    "invoice checker",
+    "invoice",
+    "the invoice that almost got paid",
+  ],
+
+  careerPilot: [
+    "careerpilot",
+    "career pilot",
+    "career copilot",
+    "pgvector",
+  ],
+
+  iimbxHelpdesk: [
+    "iimbx",
+    "course helpdesk",
+    "dpm-101",
+  ],
+
+  aivoa: [
+    "aivoa",
+    "complaint management",
+    "langgraph",
+    "capa",
+  ],
+
   n100: [
     "financial project",
     "finance project",
@@ -52,7 +93,6 @@ export const intents = {
     "source code",
     "repositories",
     "repo",
-    "code",
   ],
 
   linkedin: [
@@ -75,5 +115,11 @@ export const intents = {
     "technologies",
     "programming languages",
     "tools",
+  ],
+
+  certifications: [
+    "certifications",
+    "certificates",
+    "certificate",
   ],
 };

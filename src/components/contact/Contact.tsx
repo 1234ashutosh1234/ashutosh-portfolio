@@ -72,7 +72,7 @@ export default function Contact() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-gray-300">
-            Open to internship, entry-level software engineering, AI/ML and data-focused opportunities.
+            Open to Software Engineering / SDE Internships and Entry-Level Opportunities in India — including Full-Stack, Backend, AI/ML, and Data Analytics roles.
           </p>
         </motion.div>
 

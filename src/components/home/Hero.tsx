@@ -43,7 +43,7 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              Open to Internship / Entry-Level Opportunities
+              Open to Software Engineering / SDE Internships & Entry-Level Roles in India
             </div>
           </div>
 
@@ -54,7 +54,7 @@ export default function Hero() {
 
           {/* Role Positioning */}
           <h2 className="mt-2.5 text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#A855F7] bg-clip-text text-transparent">
-            AI & Full-Stack Developer | Data Analytics | Machine Learning
+            Software Engineer Intern | Full-Stack, Backend, AI/ML & Data
           </h2>
 
           {/* Typing Micro-Animation */}
@@ -64,7 +64,7 @@ export default function Hero() {
 
           {/* Concise Supporting Statement */}
           <p className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-gray-300 max-w-2xl font-normal">
-            Computer Science Engineering student building AI-powered, data-driven and production-oriented applications with Python, FastAPI, React, Next.js and modern data technologies.
+            Computer Science undergraduate (B.Tech 2027) &amp; former Data Analyst Intern at Bluestock Fintech. Building reliable backend APIs, full-stack web systems, and grounded AI applications with Python, FastAPI, React, TypeScript, and PostgreSQL.
           </p>
 
           {/* Primary & Secondary Action CTAs */}

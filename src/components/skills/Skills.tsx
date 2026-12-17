@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Search, Code, Brain, BarChart3, Globe, Database, Layers, BookOpen } from "lucide-react";
+import { Search, Code, Brain, BarChart3, Globe, Database, Layers, BookOpen, Server } from "lucide-react";
 import { skillCategories, currentlyLearning } from "@/data/skills";
 
 export default function Skills() {
@@ -19,6 +19,8 @@ export default function Skills() {
         return <BarChart3 className="text-blue-400" size={20} />;
       case "Globe":
         return <Globe className="text-[#00E5FF]" size={20} />;
+      case "Server":
+        return <Server className="text-emerald-400" size={20} />;
       case "Database":
         return <Database className="text-amber-400" size={20} />;
       case "Layers":

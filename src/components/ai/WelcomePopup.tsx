@@ -123,8 +123,8 @@ setTimeout(() => {
           <button
             onClick={() => {
               dispatch({
-                type: "project",
-                payload: "n100",
+                type: "message",
+                payload: "What are your latest projects?",
               });
 
               onChat();

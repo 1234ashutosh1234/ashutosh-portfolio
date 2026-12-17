@@ -7,17 +7,15 @@ export default function TypingAnimation() {
     <div className="w-full min-h-[60px] flex items-center">
       <TypeAnimation
         sequence={[
-          "Artificial Intelligence Engineer",
+          "Software Engineer / SDE Intern",
           2000,
-          "Machine Learning Developer",
+          "Backend Developer (Python / FastAPI)",
           2000,
-          "Data Analyst",
+          "Full-Stack Developer (React / Next.js)",
           2000,
-          "Python Developer",
+          "AI / ML Engineering Intern",
           2000,
-          "Full Stack Web Developer",
-          2000,
-          "Open Source Learner",
+          "Data Analyst (Python / SQL)",
           2000,
         ]}
         wrapper="span"

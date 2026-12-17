@@ -15,26 +15,83 @@ const GitHubCalendar = dynamic(
   }
 );
 
-const featuredRepos = [
+interface ProofRepo {
+  name: string;
+  description: string;
+  tech: string;
+  status: "Live Demo" | "In Development" | "Prototype";
+  url: string;
+  demoUrl?: string;
+}
+
+const featuredRepos: ProofRepo[] = [
+  {
+    name: "invoice-checker",
+    description:
+      "AI-assisted invoice extraction, deterministic Decimal verification, SQLite duplicate detection, and human review triage.",
+    tech: "Python • FastAPI • Gemini • SQLite",
+    status: "Live Demo",
+    url: "https://github.com/1234ashutosh1234/invoice-checker",
+    demoUrl: "https://council-invoice-checker.onrender.com",
+  },
+  {
+    name: "CareerPilot-AI",
+    description:
+      "In-development career copilot with Argon2/cookie JWT auth, PDF/DOCX resume intelligence, and pgvector RAG retrieval.",
+    tech: "React • TypeScript • FastAPI • pgvector",
+    status: "In Development",
+    url: "https://github.com/1234ashutosh1234/CareerPilot-AI",
+  },
   {
     name: "devflow",
-    description: "AI-powered PR code review platform with FastAPI, React, PostgreSQL & GitHub Webhooks.",
-    tech: "Python • FastAPI • React",
+    description:
+      "Automated GitHub PR review platform with HMAC-SHA256 webhooks, unified diff parsing, PostgreSQL persistence, and CI smoke/monitor checks.",
+    tech: "Python • FastAPI • PostgreSQL • React",
+    status: "Live Demo",
     url: "https://github.com/1234ashutosh1234/devflow",
+    demoUrl: "https://devflow-1-s18m.onrender.com",
   },
   {
     name: "dpi-governance-ai",
-    description: "Digital public infrastructure decision support platform with NLP, Whisper & GIS hotspot analysis.",
-    tech: "Python • Scikit-Learn • Leaflet",
+    description:
+      "Digital Public Infrastructure decision-support platform with TF-IDF NLP classification, Leaflet GIS hotspots, and priority scoring.",
+    tech: "React 19 • FastAPI • Scikit-learn • Leaflet",
+    status: "Live Demo",
     url: "https://github.com/1234ashutosh1234/dpi-governance-ai",
+    demoUrl: "https://dpi-governance-ai-1.onrender.com",
+  },
+  {
+    name: "iimbx-course-helpdesk",
+    description:
+      "Policy-grounded course helpdesk chatbot with document authority hierarchy, prompt-injection defense, and SQLite WAL caching.",
+    tech: "Python • FastAPI • SQLite WAL • Gemini",
+    status: "Live Demo",
+    url: "https://github.com/1234ashutosh1234/iimbx-course-helpdesk",
+    demoUrl: "https://iimbx-course-helpdesk.onrender.com",
+  },
+  {
+    name: "aivoa-ai-customer-complaint-management",
+    description:
+      "Engineering prototype for complaint intake, 8-node LangGraph/Groq triage, CAPA drafting, human verification, and SHA-256 audit logging.",
+    tech: "FastAPI • React • Redux • LangGraph • Groq",
+    status: "Prototype",
+    url: "https://github.com/1234ashutosh1234/aivoa-ai-customer-complaint-management",
   },
   {
     name: "N100-Financial-Intelligence-Platform",
-    description: "Financial analytics platform calculating fundamental ratios and health scores across Nifty 100 companies.",
-    tech: "Python • Streamlit • SQLite",
+    description:
+      "Nifty 100 analytics platform with ETL pipelines, ratio & valuation engines, FastAPI REST APIs, Streamlit UI, and PDF tear sheets.",
+    tech: "Python • FastAPI • Streamlit • SQLite • Pandas",
+    status: "Prototype",
     url: "https://github.com/1234ashutosh1234/N100-Financial-Intelligence-Platform",
   },
 ];
+
+const statusBadgeClass: Record<ProofRepo["status"], string> = {
+  "Live Demo": "text-emerald-300 bg-emerald-500/15 border-emerald-500/30",
+  "In Development": "text-amber-300 bg-amber-500/15 border-amber-500/30",
+  Prototype: "text-purple-300 bg-purple-500/15 border-purple-500/30",
+};
 
 export default function GithubContributions() {
   return (
@@ -58,38 +115,62 @@ export default function GithubContributions() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-gray-300">
-            Verifiable open-source contributions, repositories, and development activity tracked directly on GitHub.
+            Verifiable public repositories, verified tech stacks, deployment status, and GitHub commit activity.
           </p>
         </motion.div>
 
-        {/* Featured Repositories Quick Bar */}
+        {/* Featured Repositories Grid */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mb-8">
-          {featuredRepos.map((repo, idx) => (
-            <a
-              key={idx}
-              href={repo.url}
-              target="_blank"
-              rel="noopener noreferrer"
+          {featuredRepos.map((repo) => (
+            <div
+              key={repo.name}
               className="group rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/40 hover:bg-white/[0.08] flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2 text-white font-bold text-sm sm:text-base group-hover:text-cyan-300 transition-colors">
-                    <FaCodeBranch className="text-cyan-400" size={14} />
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-2 text-white font-bold text-sm sm:text-base min-w-0">
+                    <FaCodeBranch className="text-cyan-400 shrink-0" size={14} />
                     <span className="truncate">{repo.name}</span>
                   </div>
-                  <ExternalLink size={14} className="text-gray-400 group-hover:text-white transition-colors shrink-0" />
+                  <span
+                    className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${statusBadgeClass[repo.status]}`}
+                  >
+                    {repo.status}
+                  </span>
                 </div>
                 <p className="text-xs text-gray-300 leading-relaxed mb-3">
                   {repo.description}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[11px] text-gray-400">
-                <span className="text-cyan-300/80 font-medium">{repo.tech}</span>
-                <span className="text-emerald-400 font-semibold">Public</span>
+              <div className="space-y-2.5 pt-3 border-t border-white/5">
+                <div className="text-[11px] text-cyan-300/85 font-medium truncate">
+                  {repo.tech}
+                </div>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white hover:border-cyan-400 hover:bg-white/10 transition"
+                  >
+                    <FaGithub size={12} />
+                    <span>GitHub</span>
+                  </a>
+                  {repo.demoUrl && (
+                    <a
+                      href={repo.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20 transition"
+                    >
+                      <ExternalLink size={11} />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
+                </div>
               </div>
-            </a>
+            </div>
           ))}
         </div>
 

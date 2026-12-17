@@ -56,7 +56,7 @@ export default function Resume() {
           </p>
 
           <p className="mt-2 text-xs text-gray-400 max-w-md mx-auto">
-            Includes verified project architectures (DevFlow, DPI Governance AI, N100), technical coursework, and industry certifications.
+            Includes Bluestock Fintech internship, education, technical skills, certifications, and project highlights.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3.5">

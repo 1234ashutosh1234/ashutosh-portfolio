@@ -12,10 +12,11 @@ export default function N100Project() {
     <main className="min-h-screen bg-[#0F172A] text-white">
       <ProjectHero
         title="N100 Financial Intelligence Platform"
-        subtitle="An AI-powered financial intelligence platform for analyzing Nifty 100 companies with interactive dashboards, financial ratios, sector insights, stock analysis and data visualization."
+        subtitle="An end-to-end financial intelligence platform for analyzing Nifty 100 companies with ETL pipelines, FastAPI REST APIs, interactive Streamlit dashboards, valuation analysis, peer comparisons, and automated PDF reports."
         image="/images/projects/n100/dashboard.png"
         github="https://github.com/1234ashutosh1234/N100-Financial-Intelligence-Platform"
-        demo="https://n100-financial-intelligence-platform-hhchh7t8mwhbhdwwj4bj2p.streamlit.app/"
+        demo=""
+        status="Prototype"
       />
 
       <section className="mx-auto max-w-7xl px-6 py-16">

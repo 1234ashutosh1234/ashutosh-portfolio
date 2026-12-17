@@ -11,11 +11,14 @@ export default function DevFlowProject() {
   return (
     <main className="min-h-screen bg-[#0F172A] text-white">
       <ProjectHero
-        title="DevFlow — AI-Powered Developer Collaboration & Code Review Platform"
-        subtitle="Automated GitHub Pull Request analysis that detects security, maintainability, and performance issues, persists structured findings, and publishes actionable inline comments directly to GitHub."
+        title="DevFlow — Developer Collaboration & Automated GitHub Code Review"
+        subtitle="Automated GitHub Pull Request analysis that detects security, maintainability, and performance issues, persists structured findings in PostgreSQL, and publishes actionable inline comments directly to GitHub."
         image="/images/projects/devflow/dashboard.png"
         github="https://github.com/1234ashutosh1234/devflow"
         demo="https://devflow-1-s18m.onrender.com"
+        status="Live Demo"
+        backendUrl="https://devflow-11ku.onrender.com"
+        apiDocsUrl="https://devflow-11ku.onrender.com/docs"
       />
 
       {/* Overview */}
@@ -80,7 +83,7 @@ export default function DevFlowProject() {
         </h2>
         <div className="flex flex-wrap gap-4">
           {[
-            "Python 3.12",
+            "Python 3.13",
             "FastAPI",
             "PostgreSQL",
             "SQLAlchemy",
@@ -92,7 +95,7 @@ export default function DevFlowProject() {
             "GitHub Webhooks",
             "React 19",
             "Vite",
-            "Tailwind CSS",
+            "GitHub Actions CI",
             "Render",
           ].map((tech) => (
             <span

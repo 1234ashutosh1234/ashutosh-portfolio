@@ -16,6 +16,9 @@ export default function DPIGovernanceProject() {
         image="/images/projects/dpi-governance-ai/showcase.png"
         github="https://github.com/1234ashutosh1234/dpi-governance-ai"
         demo="https://dpi-governance-ai-1.onrender.com"
+        status="Live Demo"
+        backendUrl="https://dpi-governance-ai.onrender.com"
+        apiDocsUrl="https://dpi-governance-ai.onrender.com/docs"
       />
 
       {/* Overview */}
@@ -24,7 +27,7 @@ export default function DPIGovernanceProject() {
           🚀 Project Overview
         </h2>
         <p className="text-lg leading-9 text-gray-300">
-          DPI Governance AI is an enterprise-grade decision support platform engineered to
+          DPI Governance AI is a full-stack decision-support platform engineered to
           help government administrators prioritize public infrastructure investments. It converts
           unstructured citizen reports (submitted via text or voice) into structured intelligence
           through multilingual NLP classification, speech transcription, GIS hotspot cluster detection,

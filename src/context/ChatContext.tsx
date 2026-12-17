@@ -7,6 +7,8 @@ import {
   ReactNode,
 } from "react";
 
+import { ProjectAIKey } from "@/data/projectsAI";
+
 export type ChatAction =
   | {
       type: "message";
@@ -25,8 +27,11 @@ export type ChatAction =
       type: "contact";
     }
   | {
+      type: "certificates";
+    }
+  | {
       type: "project";
-      payload: "n100" | "bluestock" | "devflow" | "dpiGovernance";
+      payload: ProjectAIKey;
     };
 
 interface ChatContextType {

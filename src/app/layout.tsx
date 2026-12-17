@@ -4,20 +4,23 @@ import { ChatProvider } from "@/context/ChatContext";
 import BackgroundEffects from "@/components/layout/BackgroundEffects";
 
 export const metadata: Metadata = {
-  title: "Ashutosh Raj | AI & Data Analytics Portfolio",
+  title: "Ashutosh Raj | Software Engineer, AI & Data Portfolio",
   description:
-    "Portfolio of Ashutosh Raj - Computer Science Engineering student specializing in Artificial Intelligence, Data Analytics, Machine Learning, Business Intelligence and Full Stack Development.",
+    "Portfolio of Ashutosh Raj — B.Tech CSE student & Bluestock Fintech Data Analyst Intern open to Software Engineering / SDE Internships and entry-level roles in India.",
 
   keywords: [
     "Ashutosh Raj",
     "Portfolio",
-    "Data Analyst",
+    "Software Engineer Intern",
+    "SDE Intern",
+    "Backend Developer",
+    "Full-Stack Developer",
     "AI Engineer",
-    "Machine Learning",
+    "Data Analyst",
     "Python",
-    "Power BI",
+    "FastAPI",
+    "React",
     "Next.js",
-    "Streamlit",
   ],
 
   authors: [{ name: "Ashutosh Raj" }],
@@ -25,9 +28,9 @@ export const metadata: Metadata = {
   creator: "Ashutosh Raj",
 
   openGraph: {
-    title: "Ashutosh Raj Portfolio",
+    title: "Ashutosh Raj | Software Engineer & AI Portfolio",
     description:
-      "AI • Machine Learning • Data Analytics • Full Stack Developer",
+      "Software Engineering • Full-Stack • Backend • AI/ML • Data Analytics",
     images: ["/images/profile.png"],
   },
 };

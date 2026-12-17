@@ -5,9 +5,10 @@ interface Props {
 }
 
 const questions = [
+  "🚀 What are your latest projects?",
   "💡 Why should I consider Ashutosh?",
   "⚡ What are his strongest technical skills?",
-  "🚀 Tell me about his best project.",
+  "🌐 Which projects have live demos?",
   "🛠 What technologies does he use?",
   "🤖 Does he have AI/ML projects?",
   "🐙 Where can I see his GitHub?",

@@ -9,9 +9,12 @@ import { projects, ProjectData } from "@/data/projects";
 const filterOptions = [
   "All",
   "AI / ML",
-  "Data Analytics",
   "Full Stack",
+  "Backend / API",
   "Developer Tools",
+  "Data Analytics",
+  "Document Intelligence",
+  "Civic Tech",
 ];
 
 export default function Projects() {

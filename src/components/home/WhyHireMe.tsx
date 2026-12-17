@@ -16,32 +16,32 @@ const strengths: StrengthCard[] = [
     id: "end-to-end",
     title: "1. Builds End-to-End Applications",
     evidenceText:
-      "Architects complete software solutions independently—from relational database modeling and API services to responsive user interfaces and webhook event automation.",
+      "Architects complete software solutions independently—from PostgreSQL/SQLite database modeling and FastAPI services to React/TypeScript interfaces and GitHub webhook automation.",
     proofBadge: "DevFlow • DPI Governance AI",
     icon: "rocket",
   },
   {
     id: "python-data",
-    title: "2. Strong Python + Data Foundation",
+    title: "2. Strong Python, Validation & Data Foundation",
     evidenceText:
-      "Applies rigorous data transformations, multi-factor scoring engines, and quantitative calculations using Python, Pandas, NumPy, and relational SQL.",
-    proofBadge: "N100 Platform • Bluestock Capstone",
+      "Applies exact Decimal financial validation, ETL pipelines, and quantitative analytics using Python, Pandas, NumPy, and relational SQL—backed by a Bluestock Fintech internship.",
+    proofBadge: "Invoice Checker • N100 Platform",
     icon: "layers",
   },
   {
     id: "full-stack",
-    title: "3. Full-Stack Implementation Experience",
+    title: "3. Full-Stack & Backend Engineering",
     evidenceText:
-      "Builds modular, type-safe web applications using Next.js App Router, React 19, FastAPI, PostgreSQL, and Tailwind CSS with clean code principles.",
-    proofBadge: "DevFlow • Portfolio System",
+      "Builds modular, typed web applications with Next.js App Router, React, FastAPI, SQLAlchemy, Alembic, JWT/CSRF auth, and automated GitHub Actions CI pipelines.",
+    proofBadge: "CareerPilot AI • Portfolio",
     icon: "code",
   },
   {
     id: "ai-tooling",
-    title: "4. AI/ML & Developer Tooling Focus",
+    title: "4. Grounded AI/ML & Agentic Workflows",
     evidenceText:
-      "Integrates practical machine learning models into real workflows—including Scikit-Learn NLP text categorization, local Whisper audio transcription, and automated PR review scoring.",
-    proofBadge: "Review Engine • NLP Classifier",
+      "Integrates LLMs and ML safely with deterministic verification, policy-grounded retrieval, pgvector RAG, LangGraph state machines, and human-in-the-loop review gates.",
+    proofBadge: "IIMBx Helpdesk • AIVOA AI",
     icon: "brain",
   },
 ];

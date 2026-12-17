@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ExternalLink, CheckCircle2, AlertTriangle, Lightbulb, Trophy, Sparkles, TrendingUp } from "lucide-react";
+import { X, ExternalLink, CheckCircle2, AlertTriangle, Lightbulb, Trophy, Sparkles, TrendingUp, FileCode2, Server, ShieldAlert } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import Image from "next/image";
 import { ProjectData } from "@/data/projects";
@@ -48,9 +48,16 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
 
           {/* Header */}
           <div className="mb-8">
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-3">
-              <Sparkles size={14} /> Case Study & Technical Architecture
-            </span>
+            <div className="flex flex-wrap items-center gap-2.5 mb-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-400 uppercase tracking-wider">
+                <Sparkles size={14} /> Case Study & Technical Architecture
+              </span>
+              {project.status && (
+                <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white uppercase tracking-wider">
+                  {project.status}
+                </span>
+              )}
+            </div>
             <h2 className="text-3xl font-extrabold md:text-4xl bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
               {project.title}
             </h2>
@@ -58,6 +65,13 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
               {project.problem}
             </p>
           </div>
+
+          {project.safetyNote && (
+            <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
+              <ShieldAlert size={18} className="text-amber-400 shrink-0 mt-0.5" />
+              <span>{project.safetyNote}</span>
+            </div>
+          )}
 
           {/* Verifiable Impact Banner */}
           {impactMetrics && impactMetrics.length > 0 && (
@@ -109,6 +123,26 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                 className="inline-flex items-center gap-2 rounded-full border border-green-500 bg-green-500/10 px-6 py-3 font-semibold text-green-400 transition hover:bg-green-500/20"
               >
                 <ExternalLink size={18} /> Live Demo
+              </a>
+            )}
+            {project.backendUrl && (
+              <a
+                href={project.backendUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-6 py-3 font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+              >
+                <Server size={18} /> Backend API
+              </a>
+            )}
+            {project.apiDocsUrl && (
+              <a
+                href={project.apiDocsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-indigo-500/40 bg-indigo-500/10 px-6 py-3 font-semibold text-indigo-300 transition hover:bg-indigo-500/20"
+              >
+                <FileCode2 size={18} /> API Docs (Swagger)
               </a>
             )}
           </div>

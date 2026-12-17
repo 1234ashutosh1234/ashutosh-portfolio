@@ -12,13 +12,13 @@ import SuggestedQuestions from "./SuggestedQuestions";
 import ProjectPreviewCard from "./ProjectPreviewCard";
 
 import { cardsAI } from "@/data/cardsAI";
-import { projectsAI } from "@/data/projectsAI";
+import { ProjectAIKey, projectsAI } from "@/data/projectsAI";
 
 interface Message {
   sender: "bot" | "user";
   text?: string;
   type?: "text" | "project" | "card";
-  project?: "n100" | "bluestock" | "devflow" | "dpiGovernance";
+  project?: ProjectAIKey;
   card?: "resume" | "github" | "contact" | "certificates";
 }
 

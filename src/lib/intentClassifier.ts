@@ -1,4 +1,10 @@
 export type Intent =
+  | "latestProjects"
+  | "demoLinks"
+  | "invoiceChecker"
+  | "careerPilot"
+  | "iimbxHelpdesk"
+  | "aivoa"
   | "n100"
   | "bluestock"
   | "devflow"
@@ -14,14 +20,37 @@ export type Intent =
   | "skills"
   | "education"
   | "experience"
+  | "targetRoles"
+  | "certifications"
   | "interview"
   | "general";
 
 export function classifyIntent(message: string): Intent {
-
   const text = message.toLowerCase();
 
-  // Specific Project Questions
+  // Latest / general projects overview
+  if (/(latest projects|recent projects|new projects|explore projects|what projects|show.*projects|list.*projects)/i.test(text)) {
+    return "latestProjects";
+  }
+
+  // Specific new projects
+  if (/(invoice checker|the invoice that almost got paid|council invoice|\binvoice\b)/i.test(text)) {
+    return "invoiceChecker";
+  }
+
+  if (/(careerpilot|career pilot|career copilot|pgvector)/i.test(text)) {
+    return "careerPilot";
+  }
+
+  if (/(iimbx|course helpdesk|dpm-101|helpdesk chatbot)/i.test(text)) {
+    return "iimbxHelpdesk";
+  }
+
+  if (/(aivoa|complaint management|pharmaguard|\bcapa\b)/i.test(text)) {
+    return "aivoa";
+  }
+
+  // DevFlow specific questions
   if (/(what technologies does devflow use|devflow technologies|devflow tech|devflow stack)/i.test(text)) {
     return "devflowTech";
   }
@@ -34,6 +63,7 @@ export function classifyIntent(message: string): Intent {
     return "devflow";
   }
 
+  // DPI Governance AI specific questions
   if (/(what technologies are used in dpi|what technologies does dpi|dpi governance technologies|dpi governance tech|dpi tech stack)/i.test(text)) {
     return "dpiGovernanceTech";
   }
@@ -45,77 +75,56 @@ export function classifyIntent(message: string): Intent {
   if (/(dpi governance|governance ai|digital public infrastructure|\bdpi\b)/i.test(text)) {
     return "dpiGovernance";
   }
-  
-   if (
-  /(bluestock|mutual fund|nav|mfapi|portfolio optimization)/i.test(text)
-) {
-  return "bluestock";
-}
 
-if (
-  /(n100|financial intelligence|finance project|company analysis|stock analysis|stock screener)/i.test(text)
-) {
-  return "n100";
-}
+  if (/(bluestock.*capstone|mutual fund|\bnav\b|mfapi|portfolio optimization)/i.test(text)) {
+    return "bluestock";
+  }
 
-if (
-  /\bn100\b/i.test(text) ||
-  /\bfinancial\b/i.test(text) ||
-  /\bfinance\b/i.test(text) ||
-  /\bcompany\b/i.test(text) ||
-  /\binvestment\b/i.test(text) ||
-  /\bstock analysis\b/i.test(text) ||
-  /\bstock screener\b/i.test(text)
-) {
-  return "n100";
-}
+  if (/(n100|financial intelligence|finance project|company analysis|stock analysis|stock screener)/i.test(text)) {
+    return "n100";
+  }
 
+  if (/(live demo|demo link|deployed|deployment|frontend url)/i.test(text)) {
+    return "demoLinks";
+  }
 
-  if (
-    /(resume|cv)/i.test(text)
-  ) {
+  if (/(resume|cv)/i.test(text)) {
     return "resume";
   }
 
-  if (
-    /(github|repository|repo|source code|code)/i.test(text)
-  ) {
+  if (/(certificat)/i.test(text)) {
+    return "certifications";
+  }
+
+  if (/(github|repository|repositories|repo|source code)/i.test(text)) {
     return "github";
   }
 
-  if (
-    /(linkedin|professional profile)/i.test(text)
-  ) {
+  if (/(linkedin|professional profile)/i.test(text)) {
     return "linkedin";
   }
 
-  if (
-    /(contact|email|phone)/i.test(text)
-  ) {
+  if (/(contact|email|phone)/i.test(text)) {
     return "contact";
   }
 
-  if (
-    /(skill|technology|tech stack|language)/i.test(text)
-  ) {
+  if (/(target role|looking for|open to|availability|sde intern|software engineer intern)/i.test(text)) {
+    return "targetRoles";
+  }
+
+  if (/(skill|technology|tech stack|technologies|language)/i.test(text)) {
     return "skills";
   }
 
-  if (
-    /(education|college|university|study)/i.test(text)
-  ) {
+  if (/(education|college|university|degree|study)/i.test(text)) {
     return "education";
   }
 
-  if (
-    /(experience|internship|work)/i.test(text)
-  ) {
+  if (/(experience|internship|bluestock|work)/i.test(text)) {
     return "experience";
   }
 
-  if (
-    /(hire|strength|weakness|introduce|interview)/i.test(text)
-  ) {
+  if (/(hire|strength|weakness|introduce|interview|recruiter summary|best project)/i.test(text)) {
     return "interview";
   }
 

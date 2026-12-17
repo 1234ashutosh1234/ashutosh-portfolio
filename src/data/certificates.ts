@@ -148,4 +148,40 @@ export const certificates: CertificateData[] = [
       "Certificate of Participation in the Samsung Galaxy AI Treasure Hunt 2026 organized via Unstop.",
     link: "/images/certificates/certificate4.pdf",
   },
+
+  {
+    id: "nexus-ai-ignite",
+    title: "Nexus AI Quiz Ignite 2026 — Rank 1 (Winner)",
+    organization: "Nexus × Unstop",
+    category: "AI / ML",
+    skills: ["Artificial Intelligence", "Competitive Quiz", "Rank 1 Winner"],
+    image: "/images/certificates/certificate2.jpg",
+    description:
+      "Certificate of Excellence awarded for securing Rank 1 (Winner) in the Nexus AI Quiz Ignite 2026 Online Quiz Challenge.",
+    link: "/images/certificates/certificate2.pdf",
+  },
+
+  {
+    id: "campuscrew-100k",
+    title: "CampusCrew 100K Milestone Honor",
+    organization: "CampusCrew",
+    category: "Other",
+    skills: ["Student Community", "Leadership", "Tech Ecosystem"],
+    image: "/images/certificates/certificate3.jpg",
+    description:
+      "Recognized as a valued member of the CampusCrew student community on reaching the 100,000+ students milestone (26 June 2026).",
+    link: "/images/certificates/certificate3.pdf",
+  },
+
+  {
+    id: "gemini-quizoff-special",
+    title: "Google Gemini QuizOff 2026 — 100K Special Certificate",
+    organization: "CampusCrew × Unstop",
+    category: "AI / ML",
+    skills: ["Google Gemini", "AI Quiz", "Generative AI"],
+    image: "/images/certificates/certificate5.jpg",
+    description:
+      "Certificate of Participation in the CampusCrew 100K Special Certificate Distribution of Google Gemini QuizOff 2026.",
+    link: "/images/certificates/certificate5.pdf",
+  },
 ];

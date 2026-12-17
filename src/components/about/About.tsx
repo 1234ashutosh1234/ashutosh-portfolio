@@ -17,18 +17,18 @@ const cards = [
   },
   {
     icon: Brain,
-    title: "Specialization",
-    value: "AI / ML & Full Stack",
+    title: "Internship",
+    value: "Bluestock Fintech (2026)",
   },
   {
     icon: Code2,
-    title: "Featured Projects",
-    value: "5 Production Apps",
+    title: "Engineering Projects",
+    value: "9 Verified Systems",
   },
   {
     icon: Trophy,
     title: "Certifications",
-    value: "8+ Industry Verified",
+    value: "12+ Verified Credentials",
   },
 ];
 
@@ -76,11 +76,11 @@ export default function About() {
             {/* Evidence-oriented 2 short paragraphs */}
             <div className="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-gray-300">
               <p>
-                I architect production-oriented AI systems, developer tooling, and quantitative data analytics platforms. My engineering work centers on developing scalable asynchronous backend services with Python and FastAPI, training machine learning and NLP classification pipelines with Scikit-Learn, and designing responsive, accessible web interfaces using React, Next.js, and TypeScript.
+                I build reliable backend services, full-stack web applications, and grounded AI/data workflows. My engineering work spans Python and FastAPI APIs, PostgreSQL/SQLite persistence, deterministic validation and financial calculation pipelines, and responsive React/Next.js/TypeScript interfaces.
               </p>
 
               <p>
-                Currently targeting software engineering, AI/ML, and data analytics internship or entry-level opportunities where I can apply rigorous database schema design (PostgreSQL/SQLAlchemy), automated webhook review engines, and multi-factor analytical scoring to build reliable software solutions.
+                Having completed a Data Analyst Internship at Bluestock Fintech (May–July 2026), I am targeting Software Engineer / SDE Internships and entry-level roles in India—with strong interest across Backend, Full-Stack, AI/ML Engineering, and Data Analytics.
               </p>
             </div>
 
@@ -146,15 +146,20 @@ export default function About() {
               </div>
 
               <div className="flex justify-between items-center py-1 border-b border-white/5">
-                <span className="text-gray-400">Target Disciplines</span>
-                <span className="font-semibold text-cyan-400">AI/ML • Full Stack • Data</span>
+                <span className="text-gray-400">Primary Target</span>
+                <span className="font-semibold text-cyan-400 text-right">SDE / SWE Intern (India)</span>
+              </div>
+
+              <div className="flex justify-between items-center py-1 border-b border-white/5">
+                <span className="text-gray-400">Also Open To</span>
+                <span className="font-semibold text-white text-right">Full-Stack • Backend • AI/ML • Data</span>
               </div>
 
               <div className="flex justify-between items-center py-1">
                 <span className="text-gray-400">Availability</span>
                 <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-400">
                   <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                  Open to Opportunities
+                  Internships & Entry-Level
                 </span>
               </div>
             </div>
@@ -165,37 +170,37 @@ export default function About() {
         <div className="mt-16 grid gap-4 grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-xl">
             <h4 className="text-3xl sm:text-4xl font-extrabold text-cyan-400">
-              <CountUp end={5} duration={2} />+
+              <CountUp end={9} duration={2} />
             </h4>
             <p className="mt-2 text-xs sm:text-sm text-gray-300 font-medium">
-              Featured Software Systems
+              Verified Portfolio Projects
             </p>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-xl">
             <h4 className="text-3xl sm:text-4xl font-extrabold text-cyan-400">
-              <CountUp end={8} duration={2} />+
+              <CountUp end={4} duration={2} />
             </h4>
             <p className="mt-2 text-xs sm:text-sm text-gray-300 font-medium">
-              Industry Certifications
+              Live Deployed Web Demos
             </p>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-xl">
             <h4 className="text-3xl sm:text-4xl font-extrabold text-cyan-400">
-              <CountUp end={25} duration={2.5} />+
+              <CountUp end={12} duration={2} />+
             </h4>
             <p className="mt-2 text-xs sm:text-sm text-gray-300 font-medium">
-              Verified Technologies
+              Verified Certifications
             </p>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-xl">
             <h4 className="text-3xl sm:text-4xl font-extrabold text-cyan-400">
-              <CountUp end={30} duration={2.5} />+
+              <CountUp end={11} duration={2} />
             </h4>
             <p className="mt-2 text-xs sm:text-sm text-gray-300 font-medium">
-              GitHub Repositories
+              Public GitHub Repositories
             </p>
           </div>
         </div>

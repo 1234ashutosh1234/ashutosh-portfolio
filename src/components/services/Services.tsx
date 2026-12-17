@@ -65,7 +65,7 @@ export default function Services() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-gray-300">
-            Four core software engineering domains I architect and deploy from concept to production.
+            Four core software engineering domains I build across backend APIs, full-stack web apps, and grounded AI systems.
           </p>
         </motion.div>
 

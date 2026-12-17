@@ -11,6 +11,10 @@ interface ProjectHeroProps {
   image: string;
   github: string;
   demo: string;
+  status?: string;
+  backendUrl?: string;
+  apiDocsUrl?: string;
+  safetyNote?: string;
 }
 
 export default function ProjectHero({
@@ -19,7 +23,12 @@ export default function ProjectHero({
   image,
   github,
   demo,
+  status,
+  backendUrl,
+  apiDocsUrl,
+  safetyNote,
 }: ProjectHeroProps) {
+  const hasDemo = Boolean(demo && demo !== "#" && demo !== "/");
   return (
     <section className="relative overflow-hidden bg-[#0F172A] py-20">
 
@@ -43,7 +52,13 @@ export default function ProjectHero({
             transition={{ duration: .8 }}
           >
 
-            <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+            {status && (
+              <span className="mb-4 inline-flex items-center rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                {status}
+              </span>
+            )}
+
+            <h1 className="text-4xl lg:text-5xl font-bold leading-tight">
               {title}
             </h1>
 
@@ -51,36 +66,57 @@ export default function ProjectHero({
               {subtitle}
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-5">
+            {safetyNote && (
+              <p className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+                {safetyNote}
+              </p>
+            )}
+
+            <div className="mt-8 flex flex-wrap gap-4">
 
               <a
                 href={github}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-3 rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 px-7 py-4 font-semibold text-white"
               >
                 <FaGithub size={20} />
                 View Source
               </a>
 
-              {demo !== "#" ? (
-  <a
-    href={demo}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="flex items-center gap-3 rounded-full border border-cyan-500 px-7 py-4 font-semibold text-white hover:bg-cyan-500/10 transition"
-  >
-    <FaExternalLinkAlt size={20} />
-    Live Demo
-  </a>
-) : (
-  <button
-    disabled
-    className="flex items-center gap-3 rounded-full border border-gray-600 px-7 py-4 font-semibold text-gray-500 cursor-not-allowed"
-  >
-    <FaExternalLinkAlt size={20} />
-    Coming Soon
-  </button>
-)}
+              {hasDemo && (
+                <a
+                  href={demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 rounded-full border border-cyan-500 px-7 py-4 font-semibold text-white hover:bg-cyan-500/10 transition"
+                >
+                  <FaExternalLinkAlt size={18} />
+                  Live Demo
+                </a>
+              )}
+
+              {backendUrl && (
+                <a
+                  href={backendUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 rounded-full border border-white/20 px-6 py-4 font-semibold text-gray-200 hover:bg-white/10 transition"
+                >
+                  Backend API
+                </a>
+              )}
+
+              {apiDocsUrl && (
+                <a
+                  href={apiDocsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 rounded-full border border-indigo-400/40 px-6 py-4 font-semibold text-indigo-300 hover:bg-indigo-500/10 transition"
+                >
+                  API Docs
+                </a>
+              )}
 
 
             </div>
@@ -100,7 +136,7 @@ export default function ProjectHero({
               width={1600}
               height={900}
               className="w-full object-cover"
-              priority
+              preload
             />
 
           </motion.div>

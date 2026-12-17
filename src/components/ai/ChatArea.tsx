@@ -11,13 +11,25 @@ import Message from "./Message";
 import InputBar from "./InputBar";
 
 import { useChat } from "@/context/ChatContext";
+import { ProjectAIKey, projectsAI } from "@/data/projectsAI";
 
 interface ChatMessage {
   sender: "user" | "bot";
   text?: string;
-  card?: "resume" | "github" | "linkedin" | "contact";
-  project?: "n100" | "bluestock" | "devflow" | "dpiGovernance";
+  card?: "resume" | "github" | "linkedin" | "contact" | "certificates";
+  project?: ProjectAIKey;
 }
+
+const projectPageMap: Record<ProjectAIKey, string> = {
+  invoiceChecker: "/projects/invoice-checker",
+  careerPilot: "/projects/careerpilot-ai",
+  devflow: "/projects/devflow",
+  dpiGovernance: "/projects/dpi-governance-ai",
+  iimbxHelpdesk: "/projects/iimbx-course-helpdesk",
+  aivoa: "/projects/aivoa-ai",
+  n100: "/projects/n100",
+  bluestock: "/projects/bluestock-mf-capstone",
+};
 
 export default function ChatArea() {
 
@@ -252,6 +264,13 @@ useEffect(() => {
         ]);
         break;
 
+      case "certificates":
+        setMessages(prev => [
+          ...prev,
+          { sender: "bot", card: "certificates" },
+        ]);
+        break;
+
       case "project":
         setMessages(prev => [
           ...prev,
@@ -309,55 +328,25 @@ return (
               <ContactCard />
             )}
 
-            {/* N100 */}
+            {/* Certificates */}
 
-            {msg.project === "n100" && (
-              <ProjectCard
-                title="N100 Financial Intelligence Platform"
-                image="/images/projects/n100/dashboard.png"
-                description="AI-powered financial analytics platform with company analysis, stock screener, recommendation engine, sector analytics and interactive dashboards."
-                github="https://github.com/1234ashutosh1234/n100-financial-intelligence-platform"
-                demo="https://n100-financial-intelligence-platform.streamlit.app"
-                projectPage="/projects/n100"
+            {msg.card === "certificates" && (
+              <Message
+                sender="bot"
+                text="Ashutosh holds verified certifications including Oracle Agentic AI Associate, Microsoft AI/Data & Power BI, Bluestock Fintech Internship Certificate, TCS iON AI Foundation, NPTEL Elite (Cloud Computing & IoT), Deloitte & Tata Job Simulations, and NxtWave. See the Certifications section for PDFs."
               />
             )}
 
-            {/* Bluestock */}
+            {/* Project Card */}
 
-            {msg.project === "bluestock" && (
+            {msg.project && projectsAI[msg.project] && (
               <ProjectCard
-                title="Bluestock MF Capstone"
-                image="/images/projects/bluestock/dashboard.png"
-                description="Mutual Fund Analytics Dashboard with NAV analysis, CAGR, Risk Analysis, Portfolio Optimization and Interactive Visualizations."
-                github="https://github.com/1234ashutosh1234/bluestock-mf-capstone"
-                demo="https://bluestock-mf-capstone.streamlit.app"
-                projectPage="/projects/bluestock-mf-capstone"
-              />
-            )}
-
-            {/* DevFlow */}
-
-            {msg.project === "devflow" && (
-              <ProjectCard
-                title="DevFlow — AI-Powered Developer Collaboration & Code Review Platform"
-                image="/images/projects/devflow/dashboard.png"
-                description="Automated GitHub Pull Request analysis detecting security, maintainability, and performance issues with inline review comments and PostgreSQL persistence."
-                github="https://github.com/1234ashutosh1234/devflow"
-                demo="https://devflow-1-s18m.onrender.com"
-                projectPage="/projects/devflow"
-              />
-            )}
-
-            {/* DPI Governance AI */}
-
-            {msg.project === "dpiGovernance" && (
-              <ProjectCard
-                title="DPI Governance AI"
-                image="/images/projects/dpi-governance-ai/showcase.png"
-                description="AI-powered decision-support platform for Digital Public Infrastructure with multilingual NLP classification, GIS hotspot mapping, and multi-factor priority scoring."
-                github="https://github.com/1234ashutosh1234/dpi-governance-ai"
-                demo="https://dpi-governance-ai-1.onrender.com"
-                projectPage="/projects/dpi-governance-ai"
+                title={projectsAI[msg.project].title}
+                image={projectsAI[msg.project].image}
+                description={projectsAI[msg.project].description}
+                github={projectsAI[msg.project].github}
+                demo={projectsAI[msg.project].demo}
+                projectPage={projectPageMap[msg.project]}
               />
             )}
 
