@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FaArrowLeft, FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { COLD_START_NOTE, isFreeTierColdStartUrl } from "@/lib/demoHost";
 
 interface ProjectHeroProps {
   title: string;
@@ -29,6 +30,7 @@ export default function ProjectHero({
   safetyNote,
 }: ProjectHeroProps) {
   const hasDemo = Boolean(demo && demo !== "#" && demo !== "/");
+  const hasColdStart = hasDemo && isFreeTierColdStartUrl(demo);
   return (
     <section className="relative overflow-hidden bg-[#0F172A] py-20">
 
@@ -89,6 +91,7 @@ export default function ProjectHero({
                   href={demo}
                   target="_blank"
                   rel="noopener noreferrer"
+                  title={hasColdStart ? COLD_START_NOTE : undefined}
                   className="flex items-center gap-3 rounded-full border border-cyan-500 px-7 py-4 font-semibold text-white hover:bg-cyan-500/10 transition"
                 >
                   <FaExternalLinkAlt size={18} />

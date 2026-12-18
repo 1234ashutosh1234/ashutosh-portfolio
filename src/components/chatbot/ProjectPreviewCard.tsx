@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { COLD_START_NOTE, isFreeTierColdStartUrl } from "@/lib/demoHost";
 
 interface Props {
   title: string;
@@ -49,6 +50,7 @@ export default function ProjectPreviewCard({
               href={demo}
               target="_blank"
               rel="noopener noreferrer"
+              title={isFreeTierColdStartUrl(demo) ? COLD_START_NOTE : undefined}
               className="flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-white"
             >
               <FaExternalLinkAlt />

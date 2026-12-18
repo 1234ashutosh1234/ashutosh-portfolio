@@ -5,6 +5,7 @@ import { X, ExternalLink, CheckCircle2, AlertTriangle, Lightbulb, Trophy, Sparkl
 import { FaGithub } from "react-icons/fa";
 import Image from "next/image";
 import { ProjectData } from "@/data/projects";
+import { COLD_START_NOTE, isFreeTierColdStartUrl } from "@/lib/demoHost";
 import TechnicalArchitecture from "./TechnicalArchitecture";
 
 interface CaseStudyModalProps {
@@ -17,6 +18,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
 
   const { caseStudy, impactMetrics, impactStatement } = project;
   const demoUrl = project.liveDemo || project.demo;
+  const hasColdStart = isFreeTierColdStartUrl(demoUrl);
 
   return (
     <AnimatePresence>
@@ -120,6 +122,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                 href={demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                title={hasColdStart ? COLD_START_NOTE : undefined}
                 className="inline-flex items-center gap-2 rounded-full border border-green-500 bg-green-500/10 px-6 py-3 font-semibold text-green-400 transition hover:bg-green-500/20"
               >
                 <ExternalLink size={18} /> Live Demo

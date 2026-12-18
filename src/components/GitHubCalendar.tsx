@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { FaGithub, FaCodeBranch } from "react-icons/fa";
-import { ExternalLink, CheckCircle2 } from "lucide-react";
+import { ExternalLink, CheckCircle2, Clock } from "lucide-react";
+import { COLD_START_NOTE, isFreeTierColdStartUrl } from "@/lib/demoHost";
 
 const GitHubCalendar = dynamic(
   () =>
@@ -162,6 +163,7 @@ export default function GithubContributions() {
                       href={repo.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      title={isFreeTierColdStartUrl(repo.demoUrl) ? COLD_START_NOTE : undefined}
                       className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20 transition"
                     >
                       <ExternalLink size={11} />
@@ -169,6 +171,12 @@ export default function GithubContributions() {
                     </a>
                   )}
                 </div>
+                {repo.demoUrl && isFreeTierColdStartUrl(repo.demoUrl) && (
+                  <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                    <Clock size={11} className="shrink-0 text-slate-400/80" />
+                    <span>{COLD_START_NOTE}</span>
+                  </p>
+                )}
               </div>
             </div>
           ))}

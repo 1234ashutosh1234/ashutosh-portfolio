@@ -4,8 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-import { BookOpen, CheckCircle2, FileCode2, Layers, TrendingUp } from "lucide-react";
+import { BookOpen, CheckCircle2, Clock, FileCode2, Layers, TrendingUp } from "lucide-react";
 import { ProjectData } from "@/data/projects";
+import { COLD_START_NOTE, isFreeTierColdStartUrl } from "@/lib/demoHost";
 
 interface ProjectCardProps {
   project: ProjectData;
@@ -41,6 +42,8 @@ export default function ProjectCard({
   } = project;
 
   const demoUrl = liveDemo || demo;
+  const hasLiveDemo = Boolean(demoUrl && demoUrl !== "/" && demoUrl !== "#");
+  const hasColdStart = hasLiveDemo && isFreeTierColdStartUrl(demoUrl);
   const valueProposition = impactStatement || solution;
   const highlights = keyFeatures ? keyFeatures.slice(0, 3) : [];
   const topTechnologies = technologies.slice(0, 5);
@@ -156,7 +159,7 @@ export default function ProjectCard({
       </div>
 
       {/* Action Buttons */}
-      <div className="p-6 pt-4 border-t border-white/5">
+      <div className="p-6 pt-4 border-t border-white/5 space-y-2.5">
         <div className="flex flex-wrap items-center gap-2.5">
           <a
             href={github}
@@ -168,11 +171,12 @@ export default function ProjectCard({
             <span>GitHub</span>
           </a>
 
-          {demoUrl && demoUrl !== "/" && demoUrl !== "#" && (
+          {hasLiveDemo && (
             <a
               href={demoUrl}
               target="_blank"
               rel="noopener noreferrer"
+              title={hasColdStart ? COLD_START_NOTE : undefined}
               onClick={(e) => e.stopPropagation()}
               className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
             >
@@ -193,15 +197,22 @@ export default function ProjectCard({
               <span>API Docs</span>
             </a>
           )}
-
-          <button
-            onClick={() => onOpenCaseStudy(project)}
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 px-3 py-2 text-xs font-semibold text-white transition hover:brightness-110 shadow-md cursor-pointer"
-          >
-            <BookOpen size={13} />
-            <span>View Architecture Case Study</span>
-          </button>
         </div>
+
+        {hasColdStart && (
+          <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+            <Clock size={11} className="shrink-0 text-slate-400/80" />
+            <span>{COLD_START_NOTE}</span>
+          </p>
+        )}
+
+        <button
+          onClick={() => onOpenCaseStudy(project)}
+          className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 px-3 py-2 text-xs font-semibold text-white transition hover:brightness-110 shadow-md cursor-pointer"
+        >
+          <BookOpen size={13} />
+          <span>View Architecture Case Study</span>
+        </button>
       </div>
     </motion.div>
   );

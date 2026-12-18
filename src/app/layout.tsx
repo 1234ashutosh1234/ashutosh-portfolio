@@ -3,10 +3,15 @@ import "./globals.css";
 import { ChatProvider } from "@/context/ChatContext";
 import AnimatedBackground from "@/components/layout/AnimatedBackground";
 
+const SITE_URL = "https://ashutoshvats.in";
+const SITE_TITLE = "Ashutosh Raj | AI & Full-Stack Software Engineer";
+const SITE_DESCRIPTION =
+  "Final-year B.Tech CSE student & Bluestock Data Analyst Intern building production AI systems, FastAPI/PostgreSQL backends, and analytics platforms.";
+
 export const metadata: Metadata = {
-  title: "Ashutosh Raj | Software Engineer, AI & Data Portfolio",
-  description:
-    "Portfolio of Ashutosh Raj — B.Tech CSE student & Bluestock Fintech Data Analyst Intern open to Software Engineering / SDE Internships and entry-level roles in India.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
 
   keywords: [
     "Ashutosh Raj",
@@ -23,15 +28,22 @@ export const metadata: Metadata = {
     "Next.js",
   ],
 
-  authors: [{ name: "Ashutosh Raj" }],
+  authors: [{ name: "Ashutosh Raj", url: SITE_URL }],
 
   creator: "Ashutosh Raj",
 
   openGraph: {
-    title: "Ashutosh Raj | Software Engineer & AI Portfolio",
-    description:
-      "Software Engineering • Full-Stack • Backend • AI/ML • Data Analytics",
-    images: ["/images/profile.png"],
+    type: "website",
+    url: SITE_URL,
+    siteName: "Ashutosh Raj — Portfolio",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 
