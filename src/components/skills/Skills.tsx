@@ -73,7 +73,7 @@ export default function Skills() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-gray-300">
-            Languages, frameworks, databases, and tools used across backend APIs, full-stack applications, AI/ML workflows, and Microsoft Learn coursework.
+            Languages, web frameworks, backend &amp; data systems, and AI, testing, and DevOps tools used across full-stack, RAG, and security-tested applications.
           </p>
         </motion.div>
 

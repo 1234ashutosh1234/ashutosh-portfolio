@@ -56,7 +56,7 @@ export default function Resume() {
           </p>
 
           <p className="mt-2 text-xs text-gray-400 max-w-md mx-auto">
-            Includes Bluestock Fintech internship, education, technical skills, certifications, and project highlights.
+            Includes Cyber Security &amp; Bluestock Fintech internships, B.Tech CSE (7.32 CGPA), technical skills, certifications, achievements, and project highlights.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3.5">

@@ -20,33 +20,39 @@ export const knowledge: Record<string, KnowledgeItem> = {
     ],
     answer: `Ashutosh's Latest Engineering Projects:
 
-1. The Invoice That Almost Got Paid (Invoice Checker) — Live Demo
-   • Stack: Python, FastAPI, Google Gemini API, Pydantic Decimal, SQLite
-   • Live Demo: https://council-invoice-checker.onrender.com (synthetic sample invoices only)
-   • GitHub: https://github.com/1234ashutosh1234/invoice-checker
-
-2. CareerPilot AI — In Development (Phases 0–2 implemented)
-   • Stack: React, TypeScript, Vite, Tailwind CSS, FastAPI, PostgreSQL, pgvector, Redis
-   • GitHub: https://github.com/1234ashutosh1234/CareerPilot-AI (This project is available on GitHub; a public live demo is not currently listed.)
-
-3. DevFlow — Live Demo
-   • Stack: React 19, Vite, FastAPI, PostgreSQL, SQLAlchemy, Alembic, JWT, GitHub Webhooks, Docker, GitHub Actions
+1. DevFlow – AI-Assisted Code Review & Collaboration Platform — Live Demo
+   • Tech: React, Vite, FastAPI, SQLAlchemy, PostgreSQL, GitHub API, Webhooks, GitHub Actions CI, Docker
+   • Built full-stack app with JWT auth, Swagger REST APIs, HMAC-SHA256 webhook verification, rule-based PR checks (security, performance), Docker, GitHub Actions CI, and Render deployment.
    • Live Frontend: https://devflow-1-s18m.onrender.com | API Docs: https://devflow-11ku.onrender.com/docs
    • GitHub: https://github.com/1234ashutosh1234/devflow
 
-4. DPI Governance AI — Live Demo
-   • Stack: React 19, Vite, FastAPI, SQLite, Scikit-learn, GeoPandas, Leaflet, Recharts
-   • Live Frontend: https://dpi-governance-ai-1.onrender.com | API Docs: https://dpi-governance-ai.onrender.com/docs
+2. PharmaGuard / AIVOA – AI Customer Complaint Management — Prototype
+   • Tech: React, Redux Toolkit, FastAPI, LangGraph, Groq API, PostgreSQL, Pytest
+   • Engineered an 8-node LangGraph workflow with Groq structured outputs, human-in-the-loop review, PostgreSQL audit trail, and 23 pytest API tests.
+   • GitHub: https://github.com/1234ashutosh1234/aivoa-ai-customer-complaint-management
+
+3. DPI Governance AI – NLP & Decision Support Platform — Live Demo
+   • Tech: React, FastAPI, scikit-learn, TF-IDF, Naive Bayes, SQLite, Leaflet
+   • Built TF-IDF + Naive Bayes grievance classification, multi-factor priority scoring, district analytics, and Leaflet hotspot maps on Render.
+   • Live Frontend: https://dpi-governance-ai-1.onrender.com
    • GitHub: https://github.com/1234ashutosh1234/dpi-governance-ai
 
-5. IIMBx Course Helpdesk — Live Demo
-   • Stack: Python, FastAPI, SQLite WAL, Google Gemini API, Pydantic v2
+4. CareerPilot AI – Full-Stack RAG & Document Intelligence — In Development
+   • Tech: React, Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, Alembic, LLM APIs
+   • Developed PDF/DOCX parsing, section-aware chunking, pgvector semantic retrieval, grounded fallbacks, Alembic migrations, and tests.
+   • GitHub: https://github.com/1234ashutosh1234/CareerPilot-AI
+
+5. IIMBx Course Helpdesk – AI Safety & Reliability Suite — Live Demo
+   • Tech: Python, Pytest, REST APIs, Render
+   • Hardened an AI helpdesk backend with 148 pytest checks covering validation, caching, idempotency, prompt-injection defense, and error handling.
    • Live Demo: https://iimbx-course-helpdesk.onrender.com
    • GitHub: https://github.com/1234ashutosh1234/iimbx-course-helpdesk
 
-6. AIVOA AI (Customer Complaint Management) — Prototype
-   • Stack: FastAPI, React 18, Redux Toolkit, LangGraph, Groq, PostgreSQL/SQLite
-   • GitHub: https://github.com/1234ashutosh1234/aivoa-ai-customer-complaint-management (This project is available on GitHub; a public live demo is not currently listed.)`,
+6. Invoice Checker – Structured LLM Extraction & Validation API — Live Demo
+   • Tech: Python, FastAPI, Google Gemini API, Pydantic, Pytest, Render
+   • Automated invoice JSON extraction via Gemini API with MIME-type/binary signature checks, Pydantic schemas, and 26 offline pytest tests.
+   • Live Demo: https://council-invoice-checker.onrender.com (synthetic sample invoices only)
+   • GitHub: https://github.com/1234ashutosh1234/invoice-checker`,
   },
 
   demoLinks: {
@@ -58,16 +64,15 @@ export const knowledge: Record<string, KnowledgeItem> = {
       "frontend url",
       "live links",
     ],
-    answer: `Verified Live Frontend Demos:
-• Invoice Checker: https://council-invoice-checker.onrender.com (synthetic sample invoices only)
+    answer: `Verified Live Frontend Demos (may take ~30s to wake on Render free tier):
 • DevFlow: https://devflow-1-s18m.onrender.com (API Docs: https://devflow-11ku.onrender.com/docs)
 • DPI Governance AI: https://dpi-governance-ai-1.onrender.com (API Docs: https://dpi-governance-ai.onrender.com/docs)
 • IIMBx Course Helpdesk: https://iimbx-course-helpdesk.onrender.com
+• Invoice Checker: https://council-invoice-checker.onrender.com (synthetic sample invoices only)
 
-Available on GitHub without a verified public live demo:
-• CareerPilot AI (In Development): https://github.com/1234ashutosh1234/CareerPilot-AI
-• AIVOA AI (Prototype): https://github.com/1234ashutosh1234/aivoa-ai-customer-complaint-management
-• N100 Financial Intelligence Platform: https://github.com/1234ashutosh1234/N100-Financial-Intelligence-Platform`,
+Available on GitHub without a public live demo:
+• PharmaGuard / AIVOA: https://github.com/1234ashutosh1234/aivoa-ai-customer-complaint-management
+• CareerPilot AI: https://github.com/1234ashutosh1234/CareerPilot-AI`,
   },
 
   invoiceChecker: {
@@ -155,11 +160,11 @@ Available on GitHub without a verified public live demo:
       "devflow stack",
     ],
     answer: `DevFlow Technologies:
-• Backend: Python 3.13, FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL
-• Auth & Security: JWT (Python-JOSE, Passlib, bcrypt), HMAC-SHA256 webhook verification
-• GitHub Integration: GitHub REST API, Pull Request webhooks, inline review publication
-• Frontend: React 19, Vite, React Router, Oxlint
-• Ops & CI: Docker, Docker Compose, GitHub Actions CI, PostgreSQL 17 integration tests, /health/ready & smoke monitoring`,
+• Frontend: React, Vite
+• Backend: FastAPI, SQLAlchemy, PostgreSQL
+• Auth & Security: JWT Auth, Swagger REST APIs, HMAC-SHA256 webhook verification
+• GitHub Integration: GitHub API, Webhooks, rule-based PR checks (security, performance)
+• Ops & CI: Docker, GitHub Actions CI, Render deployment`,
   },
 
   devflowHow: {
@@ -169,10 +174,9 @@ Available on GitHub without a verified public live demo:
     ],
     answer: `How DevFlow works:
 1. Webhook Ingestion: GitHub sends pull_request events to FastAPI.
-2. HMAC-SHA256 Verification: Validates payload signature before processing.
-3. Diff Retrieval & Parsing: Fetches unified diffs via GitHub REST API and maps modified lines and filenames.
-4. Automated Review & Scoring: Executes security, maintainability, and performance checks with a 0–100 score.
-5. PostgreSQL Persistence & Publication: Stores findings in PostgreSQL and posts inline comments to the PR.
+2. HMAC-SHA256 Verification: Validates webhook signature before processing.
+3. Diff Retrieval & PR Checks: Fetches PR diffs via GitHub API and runs rule-based security and performance checks.
+4. Persistence & CI/CD: Persists reviews in PostgreSQL via SQLAlchemy, exposed via JWT-protected Swagger REST APIs, containerized with Docker, tested with GitHub Actions CI, and deployed on Render.
 Live Frontend: https://devflow-1-s18m.onrender.com | API Docs: https://devflow-11ku.onrender.com/docs`,
   },
 
@@ -197,11 +201,10 @@ Live Frontend: https://devflow-1-s18m.onrender.com | API Docs: https://devflow-1
       "dpi tech stack",
     ],
     answer: `DPI Governance AI Technologies:
-• Frontend: React 19, Vite, React Router 7, Leaflet, React-Leaflet, Recharts, Axios
-• Backend: Python, FastAPI, Uvicorn, SQLAlchemy, Pydantic v2, SQLite
-• ML / NLP: Scikit-learn (TF-IDF Vectorizer & Multinomial Naive Bayes), NLTK
-• GIS / Spatial: GeoPandas, Shapely, PyProj, Reverse Geocoding
-• Voice (in codebase): OpenAI Whisper & FFmpeg (disabled on free Render tier due to memory constraints)`,
+• Frontend: React, Leaflet
+• Backend & Storage: FastAPI, SQLite
+• ML / NLP: scikit-learn, TF-IDF, Naive Bayes
+• Hosting: Render`,
   },
 
   dpiGovernanceHow: {
@@ -211,11 +214,10 @@ Live Frontend: https://devflow-1-s18m.onrender.com | API Docs: https://devflow-1
       "how does dpi work",
     ],
     answer: `How DPI Governance AI works:
-1. Grievance Ingestion: Collects citizen infrastructure reports via the React 19 portal.
-2. NLP Classification: Categorizes grievances into 5 sectors (Water, Roads, Healthcare, Education, Electricity) with TF-IDF & Naive Bayes.
-3. GIS Hotspot Mapping: Clusters spatial demand with GeoPandas and plots hotspots on Leaflet maps.
-4. Multi-Factor Priority Scoring: Computes a 0–100 score balancing demand, population impact, gap, urgency, and vulnerability.
-5. Policy Recommendations: Surfaces budget-backed action plans on the command center dashboard.
+1. Grievance Ingestion: Collects citizen infrastructure grievances through the React UI.
+2. NLP Classification: Classifies grievances using scikit-learn TF-IDF + Naive Bayes.
+3. Priority & District Analytics: Computes multi-factor priority scoring and district analytics in FastAPI + SQLite.
+4. Spatial Mapping: Plots interactive Leaflet hotspot maps deployed on Render.
 Live Frontend: https://dpi-governance-ai-1.onrender.com | API Docs: https://dpi-governance-ai.onrender.com/docs`,
   },
 
@@ -223,14 +225,19 @@ Live Frontend: https://dpi-governance-ai-1.onrender.com | API Docs: https://dpi-
     keywords: [
       "experience",
       "internship",
+      "cyber security",
+      "xpertintern",
+      "cyberous",
       "bluestock intern",
       "work experience",
     ],
-    answer: `Ashutosh's Verified Experience & Programs:
-• Internship: Data Analyst Intern at Bluestock Fintech (May 2026 – July 2026) — cleaned financial datasets with Python & Pandas, queried SQLite, and built Streamlit/Plotly mutual fund dashboards.
-• Independent Projects: Full-Stack & AI Systems (2026 – Present) — Invoice Checker, CareerPilot AI (In Development), DevFlow, DPI Governance AI, IIMBx Course Helpdesk, AIVOA AI, and N100.
-• Job Simulations (separate from employment): Deloitte Technology & Tata Data Analytics Virtual Job Simulations (2026).
-• Learning Program (not employment): AI & Data Analytics Learner on Microsoft Learn (2026 – Present).`,
+    answer: `Ashutosh's Verified Experience:
+1. Cyber Security Intern (Offline) — XpertIntern & Cyberous Pvt. Ltd. (Oct 2026 – Nov 2026)
+   • Completed 4-week offline Cyber Security assignments and project work (Cert: XP/2026/INT/11549; 90% assessment score, 89% attendance).
+2. Data Analyst Intern — Bluestock Fintech (May 2026 – Jul 2026)
+   • Automated Python/Pandas cleaning on mutual fund NAV datasets in SQL-backed workflows; built Streamlit/Plotly stakeholder dashboards.
+3. Technology Job Simulations — Deloitte • Tata Group (2026)
+   • Completed virtual simulations covering software engineering workflows, data cleaning, business visualization, and structured problem solving.`,
   },
 
   education: {
@@ -240,11 +247,12 @@ Live Frontend: https://dpi-governance-ai-1.onrender.com | API Docs: https://dpi-
       "university",
       "degree",
       "graduation",
+      "cgpa",
     ],
     answer: `Education:
-• Bachelor of Technology (B.Tech) in Computer Science & Engineering
-• Katihar Engineering College (KEC), Bihar Engineering University, Patna
-• Expected Graduation: 2027`,
+• Bachelor of Technology, Computer Science and Engineering (Expected 2027)
+• Katihar Engineering College, Bihar Engineering University
+• CGPA: 7.32 / 10`,
   },
 
   targetRoles: {
@@ -256,11 +264,11 @@ Live Frontend: https://dpi-governance-ai-1.onrender.com | API Docs: https://dpi-
       "availability",
       "sde intern",
       "software engineer intern",
+      "associate software engineer",
     ],
-    answer: `Availability & Target Roles:
-• Open to Software Engineering / SDE Internships and Entry-Level Opportunities in India.
-• Primary Target: Software Engineer Intern / SDE Intern
-• Additional Interests: Backend Developer Intern, Full-Stack Developer Intern, AI / ML Engineering Intern, Data Analyst / Data Analytics roles.`,
+    answer: `Availability & Positioning:
+• Positioning: Associate Software Engineer | Python | React & Next.js | FastAPI | SQL | AI & Security
+• Open to Software Engineering / SDE Internships and Entry-Level Opportunities in India (Full-Stack, Backend, AI/RAG, Security-Tested APIs, and Data Analytics).`,
   },
 
   certifications: {
@@ -272,6 +280,13 @@ Live Frontend: https://dpi-governance-ai-1.onrender.com | API Docs: https://dpi-
       "oracle",
       "nptel",
       "tcs ion",
+      "pl-300",
+      "power bi",
+      "achievement",
+      "achievements",
+      "ambassador",
+      "amazon ml",
+      "nexus",
     ],
     card: "certificates",
   },
@@ -285,13 +300,9 @@ Live Frontend: https://dpi-governance-ai-1.onrender.com | API Docs: https://dpi-
       "technical skills",
     ],
     answer: `Verified Technical Skills:
-• Programming: Python, JavaScript, TypeScript, SQL, Java
-• Frontend: React, Next.js, Vite, Tailwind CSS, Redux Toolkit
-• Backend: FastAPI, REST APIs, Pydantic, SQLAlchemy, Alembic
-• AI / ML: Scikit-learn, NLP (TF-IDF, Naive Bayes), LangGraph, Google Gemini API, Groq, Whisper, RAG
-• Data Analytics: Pandas, NumPy, Matplotlib, Plotly, Streamlit, Power BI
-• Databases: PostgreSQL, SQLite, Redis, pgvector
-• Tools / DevOps: Git, GitHub, Docker, Docker Compose, GitHub Actions, Render, Vercel`,
+• Languages & Web: Python, SQL, JavaScript, TypeScript, Java & C++ (Fundamentals), React, Next.js, Vite, Redux Toolkit, Tailwind CSS, Leaflet
+• Backend & Data: FastAPI, REST APIs, JWT Auth, HMAC-SHA256 Webhooks, Pydantic, SQLAlchemy, Alembic, PostgreSQL, pgvector, SQLite, Pandas
+• AI, Testing & Tools: LangGraph, Groq/Gemini APIs, RAG, Sentence Transformers, scikit-learn, Git, GitHub Actions CI, Docker, Render, Vercel, Pytest, Power BI`,
   },
 
   resume: {

@@ -333,7 +333,7 @@ return (
             {msg.card === "certificates" && (
               <Message
                 sender="bot"
-                text="Ashutosh holds verified certifications including Oracle Agentic AI Associate, Microsoft AI/Data & Power BI, Bluestock Fintech Internship Certificate, TCS iON AI Foundation, NPTEL Elite (Cloud Computing & IoT), Deloitte & Tata Job Simulations, and NxtWave. See the Certifications section for PDFs."
+                text="Ashutosh holds Microsoft Power BI Data Analyst (PL-300), Oracle AI Foundations — Agentic AI, NPTEL Cloud & Distributed Systems — Elite (73%), and TCS iON Career Edge — AI Foundation. Achievements & Leadership: Rank 1 Winner (Nexus AI Quiz Ignite 2026), Google Student Ambassador 2026, Shortlisted (Amazon ML Summer School), and T&P & Tech Fest Coordinator (KEC). See the Certifications section for PDFs."
               />
             )}
 

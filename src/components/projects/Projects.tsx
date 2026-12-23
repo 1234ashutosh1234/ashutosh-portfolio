@@ -11,6 +11,7 @@ const filterOptions = [
   "AI / ML",
   "Full Stack",
   "Developer Tools",
+  "Security & Testing",
   "Data Analytics",
 ];
 
@@ -46,7 +47,7 @@ export default function Projects() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-gray-300">
-            Four focused software engineering and data systems built with FastAPI, PostgreSQL, React, Scikit-learn, and Python. Open any card for the system architecture case study.
+            Six production-oriented AI, RAG, full-stack, and security-tested systems built with FastAPI, PostgreSQL, pgvector, LangGraph, React, and Pytest. Open any card for the system architecture case study.
           </p>
         </motion.div>
 

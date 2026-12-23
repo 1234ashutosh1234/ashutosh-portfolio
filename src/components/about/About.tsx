@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GraduationCap, Briefcase, Layers, Award } from "lucide-react";
+import { GraduationCap, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
 
 const statChips = [
-  { label: "B.Tech CSE 2027", icon: GraduationCap, accent: "text-cyan-300" },
-  { label: "Bluestock Intern", icon: Briefcase, accent: "text-emerald-300" },
-  { label: "4 Production Apps", icon: Layers, accent: "text-blue-300" },
-  { label: "Oracle & NPTEL Certified", icon: Award, accent: "text-purple-300" },
+  { label: "B.Tech CSE 2027 • CGPA 7.32/10", icon: GraduationCap, accent: "text-cyan-300" },
+  { label: "Cyber Security (90%) & Data Intern", icon: ShieldCheck, accent: "text-emerald-300" },
+  { label: "Amazon ML • Google Ambassador", icon: Sparkles, accent: "text-indigo-300" },
+  { label: "148+ Automated Pytest Checks", icon: CheckCircle2, accent: "text-purple-300" },
 ];
 
 export default function About() {
@@ -21,7 +21,7 @@ export default function About() {
     >
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <p className="text-sm sm:text-base leading-relaxed text-gray-300 max-w-3xl">
-          Computer Science undergraduate at Bihar Engineering University focused on building production AI systems, asynchronous FastAPI &amp; PostgreSQL backends, and automated data analytics pipelines. Previously a Data Analyst Intern at Bluestock Fintech, shipping end-to-end Python, React, and machine learning applications.
+          Final-year B.Tech CSE student (2027, CGPA: 7.32/10) at Katihar Engineering College, Bihar Engineering University, Amazon ML Summer School shortlistee, and Google Student Ambassador 2026. Completed internships in Cyber Security (90% score) and Data Analytics; shipped REST APIs with JWT auth, HMAC-SHA256 webhooks, RAG/agentic workflows, CI/CD, and 148+ automated pytest checks.
         </p>
 
         <div className="flex flex-wrap gap-2.5 lg:justify-end shrink-0">

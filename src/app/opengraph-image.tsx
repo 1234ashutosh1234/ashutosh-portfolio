@@ -7,7 +7,7 @@ export const size = {
 };
 export const contentType = "image/png";
 
-const PROJECT_PILLS = ["DevFlow", "DPI Governance AI", "N100", "Bluestock"];
+const PROJECT_PILLS = ["DevFlow", "PharmaGuard / AIVOA", "DPI Governance AI", "CareerPilot AI"];
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -166,7 +166,7 @@ export default function OpenGraphImage() {
               display: "flex",
             }}
           >
-            AI & Full-Stack Developer • Data Analytics
+            Associate Software Engineer • Python • FastAPI • AI &amp; Security
           </div>
         </div>
 

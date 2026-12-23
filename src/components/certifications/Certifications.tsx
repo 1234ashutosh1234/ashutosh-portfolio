@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { certificates, CertificateCategory } from "@/data/certificates";
+import { Award, Trophy } from "lucide-react";
+import {
+  achievementsAndLeadership,
+  certificates,
+  CertificateCategory,
+} from "@/data/certificates";
 import CertificateCard from "./CertificateCard";
 
 const filterOptions = ["All", "AI / ML", "Data", "Development"];
@@ -57,7 +62,7 @@ export default function Certifications() {
         </div>
 
         {/* Curated Certificate Cards Grid */}
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {filteredCertificates.map((certificate) => (
             <CertificateCard
               key={certificate.id}
@@ -65,6 +70,43 @@ export default function Certifications() {
             />
           ))}
         </div>
+
+        {/* Compact Achievements & Leadership Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="mt-10 rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5 sm:p-6 backdrop-blur-md shadow-xl"
+        >
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="flex items-center gap-2.5 shrink-0">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">
+                <Trophy size={16} />
+              </span>
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+                  Achievements &amp; Leadership
+                </h3>
+                <p className="text-xs text-gray-400">
+                  Verified honors &amp; campus roles
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+              {achievementsAndLeadership.map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-1.5 text-xs font-semibold text-indigo-100"
+                >
+                  <Award size={13} className="text-cyan-300 shrink-0" />
+                  <span>{item}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

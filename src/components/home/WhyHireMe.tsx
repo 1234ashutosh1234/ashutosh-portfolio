@@ -14,34 +14,34 @@ export interface StrengthCard {
 const strengths: StrengthCard[] = [
   {
     id: "end-to-end",
-    title: "1. Builds End-to-End Applications",
+    title: "1. Security-Tested Full-Stack & APIs",
     evidenceText:
-      "Architects complete software solutions independently—from PostgreSQL/SQLite database modeling and FastAPI services to React/TypeScript interfaces and GitHub webhook automation.",
-    proofBadge: "DevFlow • DPI Governance AI",
+      "Ships React/Next.js and FastAPI + PostgreSQL systems with JWT auth, HMAC-SHA256 webhook verification, Docker containers, GitHub Actions CI, and 148+ automated pytest checks.",
+    proofBadge: "DevFlow • IIMBx Helpdesk",
     icon: "rocket",
   },
   {
     id: "python-data",
-    title: "2. Strong Python, Validation & Data Foundation",
+    title: "2. Cyber Security & Data Internships",
     evidenceText:
-      "Applies exact Decimal financial validation, ETL pipelines, and quantitative analytics using Python, Pandas, NumPy, and relational SQL—backed by a Bluestock Fintech internship.",
-    proofBadge: "Invoice Checker • N100 Platform",
+      "Completed Cyber Security (XpertIntern & Cyberous, 90% assessment score) and Data Analyst (Bluestock Fintech) internships, automating Python/Pandas NAV pipelines and SQL dashboards.",
+    proofBadge: "XpertIntern • Bluestock",
     icon: "layers",
   },
   {
     id: "full-stack",
-    title: "3. Full-Stack & Backend Engineering",
+    title: "3. Structured LLM & Upload Validation",
     evidenceText:
-      "Builds modular, typed web applications with Next.js App Router, React, FastAPI, SQLAlchemy, Alembic, JWT/CSRF auth, and automated GitHub Actions CI pipelines.",
-    proofBadge: "CareerPilot AI • Portfolio",
+      "Builds deterministic validation pipelines using Pydantic schemas, Gemini/Groq structured JSON extraction, MIME-type/binary signature checks, and 26 offline pytest tests.",
+    proofBadge: "Invoice Checker • DPI AI",
     icon: "code",
   },
   {
     id: "ai-tooling",
-    title: "4. Grounded AI/ML & Agentic Workflows",
+    title: "4. Agentic AI & pgvector RAG Systems",
     evidenceText:
-      "Integrates LLMs and ML safely with deterministic verification, policy-grounded retrieval, pgvector RAG, LangGraph state machines, and human-in-the-loop review gates.",
-    proofBadge: "IIMBx Helpdesk • AIVOA AI",
+      "Engineers 8-node LangGraph workflows with PostgreSQL audit trails (23 pytest API tests) and PDF/DOCX section-aware pgvector semantic retrieval with grounded fallbacks.",
+    proofBadge: "PharmaGuard / AIVOA • CareerPilot",
     icon: "brain",
   },
 ];

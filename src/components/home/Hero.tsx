@@ -59,12 +59,12 @@ export default function Hero() {
 
             {/* Role Positioning */}
             <h2 className="mt-3 text-lg sm:text-2xl font-bold bg-gradient-to-r from-[#00E5FF] via-[#6366F1] to-[#A855F7] bg-clip-text text-transparent">
-              Software Engineer Intern | AI/ML, FastAPI &amp; Data Analytics
+              Associate Software Engineer | Python | React &amp; Next.js | FastAPI | SQL | AI &amp; Security
             </h2>
 
             {/* Concise Supporting Statement */}
             <p className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-gray-300 max-w-2xl">
-              Building production-oriented AI applications, FastAPI &amp; PostgreSQL backends, and financial data pipelines with Python, React, and Next.js.
+              Final-year B.Tech CSE student (2027, CGPA: 7.32/10) building full-stack, AI, and security-tested apps with Python, FastAPI, React/Next.js, and PostgreSQL — backed by Cyber Security (90% score) &amp; Data Analytics internships and 148+ automated pytest checks.
             </p>
 
             {/* Primary CTAs (2 buttons only) */}
@@ -113,9 +113,9 @@ export default function Hero() {
               </a>
 
               <a
-                href="mailto:ashu953442@gmail.com"
+                href="mailto:ashusaggel1234@gmail.com"
                 aria-label="Email Ashutosh Raj"
-                title="ashu953442@gmail.com"
+                title="ashusaggel1234@gmail.com"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-300 transition hover:border-cyan-400 hover:text-cyan-300 hover:bg-white/10"
               >
                 <Mail size={17} />

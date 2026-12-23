@@ -13,74 +13,54 @@ export interface CertificateData {
 
 export const certificates: CertificateData[] = [
   {
+    id: "microsoft-pl-300",
+    title: "Microsoft Power BI Data Analyst (PL-300)",
+    organization: "Microsoft",
+    category: "Data",
+    skills: ["Power BI", "DAX", "Data Modeling", "PL-300"],
+    image: "/images/certificates/microsoft.png",
+    description:
+      "Microsoft Power BI Data Analyst (PL-300) credential covering data preparation, modeling, DAX calculations, and interactive analytics reporting.",
+    link: "/images/certificates/microsoft.pdf",
+  },
+  {
     id: "oracle-ai",
-    title: "Oracle Agentic AI Certified Foundations Associate",
+    title: "Oracle AI Foundations — Agentic AI",
     organization: "Oracle University",
     category: "AI / ML",
     skills: ["Agentic AI", "AI Foundations", "Oracle Cloud"],
     image: "/images/certificates/oracle.png",
     description:
-      "Recognized by Oracle Corporation as Oracle Certified — Agentic AI Certified Foundations Associate (July 2026).",
+      "Oracle Certified Foundations Associate — Agentic AI, covering agentic workflows, tool use, and cloud AI foundations.",
     link: "/images/certificates/oracle.pdf",
   },
-
-  {
-    id: "bluestock-internship",
-    title: "Bluestock Fintech — Data Analyst Internship",
-    organization: "Bluestock Fintech",
-    category: "Data",
-    skills: ["Data Analytics", "Financial Data", "Python & SQL"],
-    image: "/images/certificates/Bluestock_certificate.png",
-    description:
-      "Certificate of Internship awarded for completing the Data Analyst Intern role at Bluestock Fintech (May 2026 – July 2026).",
-    link: "/images/certificates/Bluestock_certificate%20.pdf",
-  },
-
   {
     id: "nptel-cloud",
-    title: "Cloud Computing and Distributed Systems — Elite",
+    title: "NPTEL Cloud & Distributed Systems — Elite (73%)",
     organization: "NPTEL / IIT Kanpur",
     category: "Development",
-    skills: ["Cloud Computing", "Distributed Systems", "Virtualization"],
+    skills: ["Cloud Computing", "Distributed Systems", "Elite (73%)"],
     image: "/images/certificates/nptel.png",
     description:
-      "NPTEL Online Certification (Elite) for Cloud Computing and Distributed Systems with a consolidated score of 73% (IIT Kanpur).",
+      "NPTEL Online Certification (Elite, 73%) in Cloud Computing and Distributed Systems from IIT Kanpur.",
     link: "/images/certificates/nptel.pdf",
   },
-
-  {
-    id: "nptel-iot",
-    title: "Introduction to Internet of Things — Elite",
-    organization: "NPTEL / IIT Kharagpur",
-    category: "Development",
-    skills: ["Internet of Things", "Embedded Systems", "Sensors"],
-    image: "/images/certificates/nptel2.png",
-    description:
-      "NPTEL Online Certification (Elite) for Introduction to Internet of Things with a score of 80% (IIT Kharagpur).",
-    link: "/images/certificates/nptel2.pdf",
-  },
-
-  {
-    id: "microsoft-ai-data",
-    title: "Microsoft AI / Data Certification",
-    organization: "Microsoft • Microsoft Learn",
-    category: "AI / ML",
-    skills: ["Azure AI", "Data Analytics", "Power BI"],
-    image: "/images/certificates/microsoft.png",
-    description:
-      "Completed Microsoft AI & Data coursework and certification covering AI fundamentals, Azure AI, and data analytics.",
-    link: "/images/certificates/microsoft.pdf",
-  },
-
   {
     id: "tcs-ai",
     title: "TCS iON Career Edge — AI Foundation",
     organization: "TCS iON (Tata Consultancy Services)",
     category: "AI / ML",
-    skills: ["Generative AI", "Prompt Engineering", "Responsible AI"],
+    skills: ["AI Foundations", "Generative AI", "Responsible AI"],
     image: "/images/certificates/Ashutosh_Raj_tcs.png",
     description:
-      "Certificate of Achievement for completing TCS iON Career Edge — AI Foundation covering Generative AI and Responsible AI.",
+      "TCS iON Career Edge — AI Foundation certification covering core AI concepts, Generative AI, and Responsible AI practices.",
     link: "/images/certificates/Ashutosh_Raj_tcs.pdf",
   },
+];
+
+export const achievementsAndLeadership: string[] = [
+  "Rank 1 Winner, Nexus AI Quiz Ignite 2026",
+  "Google Student Ambassador 2026",
+  "Shortlisted, Amazon ML Summer School",
+  "T&P Coordinator & Tech Fest Coordinator (KEC)",
 ];

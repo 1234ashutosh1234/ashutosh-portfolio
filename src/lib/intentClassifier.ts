@@ -92,7 +92,7 @@ export function classifyIntent(message: string): Intent {
     return "resume";
   }
 
-  if (/(certificat)/i.test(text)) {
+  if (/(certificat|power bi|pl-300|achievement|ambassador|amazon ml|nexus)/i.test(text)) {
     return "certifications";
   }
 
@@ -116,11 +116,11 @@ export function classifyIntent(message: string): Intent {
     return "skills";
   }
 
-  if (/(education|college|university|degree|study)/i.test(text)) {
+  if (/(education|college|university|degree|study|cgpa)/i.test(text)) {
     return "education";
   }
 
-  if (/(experience|internship|bluestock|work)/i.test(text)) {
+  if (/(experience|internship|cyber security|xpertintern|cyberous|bluestock|work)/i.test(text)) {
     return "experience";
   }
 

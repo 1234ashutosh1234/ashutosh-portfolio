@@ -73,7 +73,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="mailto:ashu953442@gmail.com"
+                href="mailto:ashusaggel1234@gmail.com"
                 className="rounded-xl border border-white/10 bg-white/5 p-3 text-gray-300 transition hover:bg-white/10 hover:text-cyan-300 hover:border-cyan-400"
                 aria-label="Email"
               >
@@ -82,7 +82,7 @@ export default function Footer() {
             </div>
 
             <p className="mt-4 text-xs text-gray-500">
-              ashu953442@gmail.com • Bihar, India
+              ashusaggel1234@gmail.com • +91 9304655439 • Katihar, Bihar, India
             </p>
           </div>
 

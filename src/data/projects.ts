@@ -1,6 +1,10 @@
 import { ArchitectureNode } from "@/components/projects/TechnicalArchitecture";
 
-export type ProjectStatus = "Live Demo" | "Prototype" | "Internship Capstone";
+export type ProjectStatus =
+  | "Live Demo"
+  | "Prototype"
+  | "In Development"
+  | "Internship Capstone";
 
 export interface CaseStudyData {
   problem: string;
@@ -46,43 +50,43 @@ export interface ProjectData {
 export const projects: ProjectData[] = [
   {
     id: "devflow",
-    category: "Developer Tools & AI",
-    categoryTags: ["Developer Tools", "Full Stack", "AI / ML"],
+    category: "Developer Tools & Security",
+    categoryTags: ["Developer Tools", "Full Stack", "AI / ML", "Security & Testing"],
     status: "Live Demo",
     featuredLead: true,
-    title: "DevFlow — Automated GitHub PR Code Review Platform",
+    title: "DevFlow – AI-Assisted Code Review & Collaboration Platform",
     problem:
       "Manual GitHub pull request reviews are slow and can miss security, maintainability, or performance issues across multi-file diffs before merging.",
     solution:
-      "Automated code review platform that verifies GitHub Pull Request webhooks with HMAC-SHA256, parses multi-file unified diffs, runs security and quality checks, persists structured findings in PostgreSQL, and publishes inline PR comments.",
+      "Built full-stack app with JWT auth, Swagger REST APIs, HMAC-SHA256 webhook verification, and rule-based PR checks (security, performance). Containerized with Docker, added GitHub Actions CI, debugged startup race conditions, and deployed frontend/backend on Render.",
     impactMetric:
-      "Validated on real GitHub Pull Requests with automated HMAC-SHA256 webhook ingestion and 0–100 scoring.",
+      "JWT auth, Swagger REST APIs, HMAC-SHA256 webhook verification, rule-based security & performance PR checks, Dockerized with GitHub Actions CI on Render.",
     impactMetrics: [
       "HMAC-SHA256 Webhook Verification",
-      "PostgreSQL Integration & CI Pipeline",
-      "Production Monitoring & /health/ready",
+      "JWT Auth & Swagger REST APIs",
+      "Docker + GitHub Actions CI on Render",
     ],
     impactStatement:
-      "Automates GitHub Pull Request analysis from HMAC-SHA256 webhook ingestion and unified diff parsing to PostgreSQL persistence and inline GitHub review comments.",
+      "Built full-stack app with JWT auth, Swagger REST APIs, HMAC-SHA256 webhook verification, and rule-based PR checks (security, performance), containerized with Docker and deployed on Render.",
     keyFeatures: [
-      "GitHub PR webhook ingestion with HMAC-SHA256 signature verification",
-      "Multi-file unified diff parsing mapping findings to reviewable lines",
-      "PostgreSQL persistence (SQLAlchemy + Alembic), JWT auth, and inline PR comments",
+      "JWT authentication, Swagger REST APIs, and HMAC-SHA256 GitHub webhook verification",
+      "Rule-based PR checks covering security and performance across unified diffs",
+      "Docker containerization, GitHub Actions CI, startup race-condition fixes, and Render deployment",
     ],
     technologies: [
-      "Python",
+      "React",
+      "Vite",
       "FastAPI",
+      "SQLAlchemy",
       "PostgreSQL",
-      "GitHub Webhooks",
-      "React 19",
     ],
     myContribution:
-      "Architected the layered FastAPI backend, HMAC-SHA256 webhook pipeline, unified diff parser, SQLAlchemy/Alembic schema, React/Vite dashboard, PostgreSQL integration tests, and production monitoring runbook.",
+      "Architected the React + Vite frontend, FastAPI + SQLAlchemy + PostgreSQL backend, JWT auth, HMAC-SHA256 webhook pipeline, Docker containers, GitHub Actions CI, and Render frontend/backend deployment.",
     technicalHighlights: [
-      "FastAPI service/repository architecture with JWT bearer authentication",
-      "PostgreSQL readiness probe (/health/ready), deploy smoke checks, and daily monitoring workflow",
-      "Unified diff hunk parser mapping findings accurately to filename and line offsets",
-      "GitHub Actions CI running pytest (SQLite + PostgreSQL 17), Oxlint, and Vite builds",
+      "JWT authentication and Swagger OpenAPI documentation",
+      "HMAC-SHA256 GitHub webhook signature verification and GitHub API diff retrieval",
+      "Containerized with Docker, automated via GitHub Actions CI, and debugged startup race conditions",
+      "Deployed separate frontend and backend services on Render",
     ],
     image: "/images/projects/devflow/dashboard.png",
     gallery: [
@@ -97,132 +101,263 @@ export const projects: ProjectData[] = [
     detailUrl: "/projects/devflow",
     caseStudy: {
       problem:
-        "Software teams face slow feedback loops when relying solely on manual peer reviews, allowing subtle security and maintainability anti-patterns to slip into main branches.",
+        "Software teams face slow feedback loops when relying solely on manual peer reviews, allowing subtle security and performance issues to slip into main branches.",
       architecture: [
-        "Event Layer: GitHub Pull Request webhooks (opened/synchronize) delivered over HTTPS",
-        "Security Layer: HMAC-SHA256 signature verification and JWT authentication",
-        "Diff Layer: GitHub REST API diff retrieval and multi-file unified diff hunk parsing",
-        "Review Engine: Pluggable rule-based and OpenAI review providers scoring findings 0–100",
-        "Persistence Layer: PostgreSQL storing users, organizations, projects, repos, PRs, reviews, and findings",
-        "Ops & Publication: Inline GitHub PR comments, React 19 dashboard, /health/ready probe, and CI smoke/monitor workflows",
+        "Event Layer: GitHub Pull Request webhooks delivered over HTTPS",
+        "Security Layer: HMAC-SHA256 webhook signature verification and JWT authentication",
+        "Diff Layer: GitHub API diff retrieval and multi-file unified diff parsing",
+        "Review Engine: Rule-based PR checks targeting security and performance findings",
+        "Persistence Layer: PostgreSQL + SQLAlchemy storing users, repos, PRs, and review findings",
+        "Ops & CI: Docker containerization, GitHub Actions CI, and Render frontend/backend deployment",
       ],
       architectureNodes: [
         {
           layer: "Event Ingestion",
-          technology: "GitHub Webhooks",
+          technology: "GitHub API & Webhooks",
           description:
-            "Triggered on pull_request opened or synchronize events with HMAC-SHA256 signature.",
+            "Triggered on pull_request events with HMAC-SHA256 signature verification.",
           icon: "user",
         },
         {
           layer: "Security & API Gateway",
-          technology: "FastAPI, JWT & HMAC Verification",
+          technology: "FastAPI, JWT Auth & Swagger",
           description:
-            "Validates webhook authenticity and routes authenticated API traffic.",
+            "Validates webhook authenticity and exposes documented REST endpoints.",
           icon: "logic",
         },
         {
-          layer: "Diff Retrieval & Parsing",
-          technology: "GitHub REST API & Diff Parser",
+          layer: "Rule-Based Review Engine",
+          technology: "Security & Performance Checks",
           description:
-            "Fetches unified diffs and parses hunk headers across modified files.",
+            "Parses multi-file diffs and flags security and performance issues.",
           icon: "analytics",
         },
         {
-          layer: "Review Engine",
-          technology: "Pluggable Code Review Engine",
-          description:
-            "Executes automated security, maintainability, and performance checks with confidence scoring.",
-          icon: "frontend",
-        },
-        {
           layer: "Database Persistence",
-          technology: "PostgreSQL, SQLAlchemy & Alembic",
+          technology: "PostgreSQL & SQLAlchemy",
           description:
-            "Stores structured reviews, findings with filenames/lines, severity, and quality scores.",
+            "Stores structured reviews, findings, severity, and repository state.",
           icon: "database",
         },
         {
-          layer: "Feedback & Ops",
-          technology: "GitHub Reviews API, React 19 & CI Monitor",
+          layer: "CI & Deployment",
+          technology: "React, Vite, Docker & GitHub Actions CI",
           description:
-            "Publishes inline PR comments, serves dashboard telemetry, and runs CI smoke & health checks.",
+            "Containerized frontend/backend deployed on Render with CI verification.",
           icon: "output",
         },
       ],
       architectureSummary:
-        "A GitHub pull-request event triggers a webhook verified via HMAC-SHA256 in FastAPI. DevFlow retrieves the unified diff via the GitHub REST API, parses changed lines, runs automated review checks, persists findings in PostgreSQL, and posts inline review comments back to GitHub.",
+        "A GitHub pull-request event triggers a webhook verified via HMAC-SHA256 in FastAPI. DevFlow retrieves the diff via the GitHub API, runs rule-based security and performance checks, persists findings in PostgreSQL via SQLAlchemy, and surfaces results in the React + Vite dashboard.",
       technologyStack: [
-        "Python 3.13 & FastAPI (Backend REST API & Swagger Docs)",
-        "PostgreSQL, SQLAlchemy & Alembic (Relational Persistence & Migrations)",
-        "JWT, Python-JOSE, Passlib & bcrypt (Authentication)",
-        "GitHub REST API & HMAC-SHA256 Webhooks",
-        "React 19, Vite & React Router (Frontend Dashboard)",
-        "Docker, Docker Compose & Render (Deployment)",
-        "GitHub Actions, Pytest & Oxlint (CI, PostgreSQL Integration & Monitoring)",
+        "React",
+        "Vite",
+        "FastAPI",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "GitHub API",
+        "Webhooks (HMAC-SHA256)",
+        "GitHub Actions CI",
+        "Docker",
+        "Render",
       ],
       implementation: [
-        "Implemented HMAC-SHA256 webhook signature verification and JWT bearer auth",
-        "Engineered multi-file unified diff parser mapping findings to filenames and PR line positions",
-        "Added Alembic schema migrations including filename tracking on review_findings",
-        "Built PostgreSQL integration tests, /health/ready readiness probe, deploy smoke checks, and daily monitoring scripts",
+        "Built full-stack app with JWT auth, Swagger REST APIs, and HMAC-SHA256 webhook verification",
+        "Implemented rule-based PR checks covering security and performance",
+        "Containerized services with Docker and added GitHub Actions CI pipelines",
+        "Debugged startup race conditions and deployed frontend/backend on Render",
       ],
       challenges: [
-        "Accurately mapping unified diff hunk offsets to valid GitHub inline comment positions",
-        "Verifying database migrations and live deployment health cleanly across Render free-tier cold starts",
+        "Resolving database/service startup race conditions during container initialization",
+        "Mapping unified diff offsets reliably for automated PR review findings",
       ],
       solution:
-        "Parsed unified diff hunk headers into structured line-mapping models and added automated PostgreSQL integration tests plus retry-aware smoke and monitoring scripts.",
+        "Added startup readiness handling, containerized with Docker, wired GitHub Actions CI, and deployed separate frontend/backend services on Render.",
       results: [
-        "Live React frontend, FastAPI backend, Swagger API docs, and /health/ready readiness checks on Render",
-        "Automated CI covering backend unit tests, PostgreSQL 17 integration tests, frontend Oxlint, and Vite build",
+        "Live React + Vite frontend, FastAPI Swagger APIs, and PostgreSQL persistence on Render",
+        "Automated security and performance PR checks backed by GitHub Actions CI",
       ],
       futureImprovements: [
-        "Persistent Redis/Celery worker queue for high-volume asynchronous PR reviews",
-        "GitHub Checks API status integration",
-        "Repository-level custom rule configuration",
+        "Persistent async worker queue for high-volume PR bursts",
+        "Custom repository-level rule thresholds",
+      ],
+    },
+  },
+
+  {
+    id: "aivoa-ai",
+    category: "Agentic AI & Workflow Automation",
+    categoryTags: ["AI / ML", "Full Stack", "Security & Testing"],
+    status: "Prototype",
+    title: "PharmaGuard / AIVOA – AI Customer Complaint Management",
+    problem:
+      "Customer and regulated-domain complaint intake is manual and error-prone without structured extraction, deterministic human review gates, and verifiable audit trails.",
+    solution:
+      "Engineered an 8-node LangGraph workflow with Groq structured outputs, human-in-the-loop review, PostgreSQL audit trail, and 23 pytest API tests.",
+    impactMetric:
+      "8-node LangGraph workflow with Groq structured outputs, human-in-the-loop review, PostgreSQL audit trail, and 23 pytest API tests.",
+    impactMetrics: [
+      "8-Node LangGraph Workflow",
+      "Groq Structured Outputs + HITL Review",
+      "23 Pytest API Tests & PostgreSQL Audit Trail",
+    ],
+    impactStatement:
+      "Engineered an 8-node LangGraph workflow with Groq structured outputs, human-in-the-loop review, PostgreSQL audit trail, and 23 pytest API tests.",
+    keyFeatures: [
+      "8-node LangGraph multi-step workflow powered by Groq structured outputs",
+      "Human-in-the-loop verification form before finalizing complaint records",
+      "PostgreSQL audit trail and 23 automated pytest API tests",
+    ],
+    technologies: [
+      "React",
+      "Redux Toolkit",
+      "FastAPI",
+      "LangGraph",
+      "Groq API",
+    ],
+    myContribution:
+      "Engineered the 8-node LangGraph workflow, Groq structured extraction integration, React + Redux Toolkit state machine UI, PostgreSQL audit logging, and 23 pytest API tests.",
+    technicalHighlights: [
+      "8-node stateful LangGraph workflow with Groq structured JSON outputs",
+      "Redux Toolkit frontend managing intake, AI copilot, and human verification",
+      "PostgreSQL persistence with immutable audit trail",
+      "23 pytest API tests validating workflow endpoints and audit integrity",
+    ],
+    image: "/images/projects/aivoa/01-dashboard.png",
+    gallery: [
+      "/images/projects/aivoa/01-dashboard.png",
+      "/images/projects/aivoa/02-intake.png",
+      "/images/projects/aivoa/03-ai-analysis.png",
+      "/images/projects/aivoa/04-ai-copilot.png",
+      "/images/projects/aivoa/05-verification-form.png",
+      "/images/projects/aivoa/06-complaint-register.png",
+      "/images/projects/aivoa/07-swagger.png",
+    ],
+    github:
+      "https://github.com/1234ashutosh1234/aivoa-ai-customer-complaint-management",
+    demo: "",
+    safetyNote:
+      "Engineering prototype only — NOT FDA-certified, GMP-certified, or validated as a production pharmaceutical QMS.",
+    detailUrl: "/projects/aivoa-ai",
+    caseStudy: {
+      problem:
+        "High-stakes complaint management workflows require structured classification, root-cause support, and mandatory human sign-off rather than opaque black-box LLM output.",
+      architecture: [
+        "Frontend: React + Redux Toolkit dashboard, intake portal, and human verification UI",
+        "API Layer: FastAPI REST backend with Swagger docs",
+        "Agentic Engine: 8-node LangGraph workflow calling Groq API with structured outputs",
+        "Audit & Persistence: PostgreSQL storing complaints, provenance, and audit trail",
+        "Verification: 23 pytest API tests covering workflow states and validation",
+      ],
+      architectureNodes: [
+        {
+          layer: "Complaint Intake UI",
+          technology: "React & Redux Toolkit",
+          description:
+            "Captures complaint intake details and manages multi-step review state.",
+          icon: "user",
+        },
+        {
+          layer: "API Layer",
+          technology: "FastAPI REST Endpoints",
+          description:
+            "Validates payloads and orchestrates workflow execution and verification.",
+          icon: "logic",
+        },
+        {
+          layer: "Agentic Triage",
+          technology: "8-Node LangGraph + Groq API",
+          description:
+            "Executes structured extraction, risk scoring, and CAPA drafting.",
+          icon: "analytics",
+        },
+        {
+          layer: "Audit Persistence",
+          technology: "PostgreSQL Audit Trail",
+          description:
+            "Records human-in-the-loop sign-off and immutable audit logs.",
+          icon: "database",
+        },
+        {
+          layer: "Quality Assurance",
+          technology: "23 Pytest API Tests",
+          description:
+            "Verifies endpoint contracts, schema bounds, and state transitions.",
+          icon: "output",
+        },
+      ],
+      architectureSummary:
+        "Incoming complaints enter the React + Redux Toolkit portal and trigger a FastAPI-hosted 8-node LangGraph workflow using Groq structured outputs. Every AI-extracted field goes through human-in-the-loop review and is recorded in a PostgreSQL audit trail verified by 23 pytest API tests.",
+      technologyStack: [
+        "React",
+        "Redux Toolkit",
+        "FastAPI",
+        "LangGraph",
+        "Groq API",
+        "PostgreSQL",
+        "Pytest",
+      ],
+      implementation: [
+        "Engineered an 8-node LangGraph workflow with Groq structured outputs",
+        "Built React + Redux Toolkit human-in-the-loop verification interface",
+        "Implemented PostgreSQL audit trail persistence",
+        "Wrote 23 pytest API tests covering workflow endpoints and error paths",
+      ],
+      challenges: [
+        "Enforcing deterministic structured outputs across multi-step LLM nodes",
+        "Preserving human-in-the-loop provenance alongside automated extraction",
+      ],
+      solution:
+        "Constrained Groq responses to strict schemas inside an 8-node LangGraph state machine with explicit human verification gates and PostgreSQL audit logging.",
+      results: [
+        "End-to-end 8-node LangGraph complaint triage prototype",
+        "23 passing pytest API tests and verifiable PostgreSQL audit trail",
+      ],
+      futureImprovements: [
+        "Public cloud demo deployment with role-based access control",
+        "Automated PDF regulatory report export",
       ],
     },
   },
 
   {
     id: "dpi-governance-ai",
-    category: "Civic Tech & AI",
+    category: "NLP & Decision Support",
     categoryTags: ["AI / ML", "Data Analytics", "Full Stack"],
     status: "Live Demo",
-    title: "DPI Governance AI",
+    title: "DPI Governance AI – NLP & Decision Support Platform",
     problem:
       "Public infrastructure grievances arrive across unstructured channels, making it difficult for administrators to classify demand, detect hotspots, and prioritize interventions objectively.",
     solution:
-      "Full-stack decision-support platform combining Scikit-learn NLP grievance classification, GeoPandas/Leaflet GIS hotspot mapping, multi-factor priority scoring, and district analytics.",
+      "Built TF-IDF + Naive Bayes grievance classification, multi-factor priority scoring, district analytics, and Leaflet hotspot maps on Render.",
     impactMetric:
-      "Categorizes grievances across 5 civic domains with local Whisper transcription and GIS hotspot clustering.",
+      "TF-IDF + Naive Bayes grievance classification, multi-factor priority scoring, district analytics, and Leaflet hotspot maps deployed on Render.",
     impactMetrics: [
-      "5 Infrastructure Sectors Classified",
-      "Multi-Factor Priority Scoring (0–100)",
-      "Leaflet GIS Spatial Hotspot Mapping",
+      "TF-IDF + Naive Bayes Classification",
+      "Multi-Factor Priority Scoring",
+      "District Analytics & Leaflet Hotspot Maps",
     ],
     impactStatement:
-      "Transforms citizen infrastructure grievances into district analytics, Leaflet GIS hotspot clusters, 0–100 priority rankings, and contextual policy recommendations.",
+      "Built TF-IDF + Naive Bayes grievance classification, multi-factor priority scoring, district analytics, and Leaflet hotspot maps on Render.",
     keyFeatures: [
-      "NLP grievance classification across 5 infrastructure sectors (TF-IDF & Naive Bayes)",
-      "Interactive GIS spatial hotspot mapping using GeoPandas and React-Leaflet",
-      "Multi-factor 0–100 priority scoring engine and policy recommendation workflow",
+      "scikit-learn TF-IDF + Naive Bayes automated grievance classification",
+      "Multi-factor priority scoring and district analytics engine",
+      "Interactive Leaflet GIS hotspot maps deployed on Render",
     ],
     technologies: [
-      "Python",
+      "React",
       "FastAPI",
-      "Scikit-learn",
-      "React 19",
+      "scikit-learn",
+      "SQLite",
       "Leaflet",
     ],
     myContribution:
-      "Built the TF-IDF + Multinomial Naive Bayes classifier, multi-factor priority scoring engine, GeoPandas spatial analytics, FastAPI backend, React 19 command center, and Render frontend/backend deployment.",
+      "Built the scikit-learn TF-IDF + Naive Bayes classifier, multi-factor priority scoring engine, district analytics, FastAPI + SQLite backend, Leaflet hotspot maps, and Render deployment.",
     technicalHighlights: [
-      "Scikit-learn TF-IDF vectorization and Multinomial Naive Bayes sector classification",
-      "GeoPandas, Shapely, PyProj, and React-Leaflet interactive GIS hotspot visualization",
-      "Bounded logarithmic normalization across multi-factor civic priority metrics",
-      "Separate Render frontend (React 19) and FastAPI backend deployment with production CORS",
+      "scikit-learn TF-IDF vectorization and Naive Bayes grievance classifier",
+      "Multi-factor priority scoring across district infrastructure demand",
+      "Interactive Leaflet hotspot visualization and district analytics",
+      "FastAPI + SQLite backend and React frontend deployed on Render",
     ],
     image: "/images/projects/dpi-governance-ai/showcase.png",
     gallery: ["/images/projects/dpi-governance-ai/showcase.png"],
@@ -236,338 +371,457 @@ export const projects: ProjectData[] = [
       problem:
         "Fragmented citizen complaints make it hard for governance teams to pinpoint geographic hotspots and prioritize public infrastructure budgets transparently.",
       architecture: [
-        "Citizen & Admin UI: React 19, Vite, React Router 7, Leaflet, and Recharts dashboard",
-        "API Layer: FastAPI REST endpoints for requests, district analytics, hotspots, priority, and recommendations",
-        "NLP Pipeline: Text preprocessing + TF-IDF + Multinomial Naive Bayes sector classifier",
-        "GIS Analytics: GeoPandas, Shapely, PyProj, and reverse geocoding for spatial hotspot clustering",
-        "Priority & Policy Engine: Multi-factor 0–100 scoring and contextual intervention recommendations",
-        "Data Layer: SQLAlchemy + SQLite persistence seeded with district indicators",
+        "Frontend: React + Leaflet interactive GIS hotspot maps and district analytics",
+        "API Layer: FastAPI REST endpoints for requests, analytics, hotspots, and scoring",
+        "NLP Pipeline: scikit-learn TF-IDF + Naive Bayes grievance classifier",
+        "Priority Engine: Multi-factor priority scoring across districts",
+        "Data Layer: SQLite persistence seeded with district indicators",
       ],
       architectureNodes: [
         {
           layer: "Citizen Ingestion",
-          technology: "React 19 Portal & FastAPI",
+          technology: "React Portal & FastAPI",
           description:
-            "Captures citizen infrastructure requests with district coordinates and sector context.",
+            "Captures citizen infrastructure requests with district coordinates.",
           icon: "user",
         },
         {
-          layer: "NLP Categorization",
-          technology: "Scikit-learn (TF-IDF & Naive Bayes)",
+          layer: "NLP Classification",
+          technology: "scikit-learn (TF-IDF + Naive Bayes)",
           description:
-            "Classifies unstructured requests into Water, Roads, Healthcare, Education, or Electricity.",
+            "Classifies unstructured grievances across infrastructure domains.",
           icon: "analytics",
         },
         {
-          layer: "GIS Spatial Analytics",
-          technology: "GeoPandas, Shapely & Leaflet",
+          layer: "GIS Spatial Mapping",
+          technology: "Leaflet Hotspot Maps",
           description:
-            "Aggregates spatial demand clusters and renders interactive district hotspot maps.",
+            "Visualizes regional demand clusters and district hotspot maps.",
           icon: "frontend",
         },
         {
-          layer: "Priority & Policy Engine",
-          technology: "Multi-Factor Scoring & Recommendations",
+          layer: "Priority Engine",
+          technology: "Multi-Factor Priority Scoring",
           description:
-            "Computes 0–100 priority scores and generates contextual policy actions and cost estimates.",
+            "Computes objective priority rankings across district analytics.",
           icon: "logic",
         },
         {
-          layer: "Data Persistence",
-          technology: "SQLite & SQLAlchemy",
+          layer: "Data & Hosting",
+          technology: "SQLite & Render",
           description:
-            "Stores citizen requests, district indicators, categories, and priority scores.",
+            "Persists district grievances and serves live analytics on Render.",
           icon: "database",
-        },
-        {
-          layer: "Command Center",
-          technology: "React 19, Recharts & Render",
-          description:
-            "Serves live government analytics, hotspot maps, and decision-support workflows.",
-          icon: "output",
         },
       ],
       architectureSummary:
-        "Citizen grievances submitted through the React 19 portal are classified by a Scikit-learn TF-IDF + Naive Bayes pipeline in FastAPI, enriched with GeoPandas spatial clustering and district indicators in SQLite, scored (0–100) by the priority engine, and visualized on Leaflet maps and Recharts dashboards.",
+        "Citizen grievances submitted through React are classified by a scikit-learn TF-IDF + Naive Bayes pipeline in FastAPI, persisted in SQLite, ranked by multi-factor priority scoring, and displayed via district analytics and Leaflet hotspot maps on Render.",
       technologyStack: [
-        "React 19, Vite, React Router 7 & Axios (Frontend)",
-        "Leaflet, React-Leaflet & Recharts (GIS Mapping & Charts)",
-        "Python & FastAPI (Backend REST API)",
-        "SQLAlchemy & SQLite (Database Persistence)",
-        "Scikit-learn & NLTK (TF-IDF + Naive Bayes NLP)",
-        "GeoPandas, Shapely & PyProj (Spatial Analytics)",
-        "OpenAI Whisper & FFmpeg (Voice pipeline in codebase; disabled on free tier)",
+        "React",
+        "FastAPI",
+        "scikit-learn",
+        "TF-IDF",
+        "Naive Bayes",
+        "SQLite",
+        "Leaflet",
+        "Render",
       ],
       implementation: [
-        "Trained TF-IDF and Multinomial Naive Bayes classifier across five public infrastructure sectors",
-        "Built interactive Leaflet GIS hotspot maps and Recharts district demand analytics",
-        "Implemented multi-factor priority scoring balancing demand, population impact, gap, urgency, and vulnerability",
-        "Deployed separate React static site and FastAPI web service on Render with configured CORS and /health endpoint",
+        "Built TF-IDF + Naive Bayes grievance classification pipeline in scikit-learn",
+        "Implemented multi-factor priority scoring and district analytics endpoints",
+        "Built interactive Leaflet hotspot maps in React",
+        "Deployed frontend and FastAPI + SQLite backend on Render",
       ],
       challenges: [
-        "Normalizing disparate population and urgency scales into a stable 0–100 priority score",
-        "Fitting the live deployment cleanly inside Render free-tier memory constraints",
+        "Normalizing disparate population and urgency scales into stable priority scores",
+        "Keeping spatial analytics responsive inside Render free-tier memory limits",
       ],
       solution:
-        "Used bounded logarithmic scaling for priority normalization and kept the heavy Whisper audio router disabled on the free-tier deployment so analytics, GIS, and priority scoring stay responsive.",
+        "Used bounded logarithmic normalization for priority scoring and lightweight SQLite + Leaflet rendering on Render.",
       results: [
-        "Live frontend dashboard and healthy FastAPI backend + Swagger docs deployed on Render",
-        "End-to-end decision-support workflow connecting NLP, GIS hotspots, and policy recommendations",
+        "Live React dashboard, FastAPI + SQLite backend, and Leaflet hotspot maps on Render",
+        "Automated TF-IDF + Naive Bayes classification and district priority analytics",
       ],
       futureImprovements: [
-        "PostgreSQL + PostGIS migration for multi-region spatial queries",
-        "Dedicated asynchronous worker for Whisper voice transcription",
-        "Role-based access control and scheduled PDF/Excel audit exports",
+        "PostgreSQL + PostGIS migration for larger regional datasets",
+        "Scheduled district summary exports",
       ],
     },
   },
 
   {
-    id: "n100",
-    category: "Financial Data Analytics",
-    categoryTags: ["Data Analytics", "Full Stack"],
-    status: "Prototype",
-    title: "N100 Financial Intelligence Platform",
+    id: "careerpilot-ai",
+    category: "RAG & Document Intelligence",
+    categoryTags: ["AI / ML", "Full Stack"],
+    status: "In Development",
+    title: "CareerPilot AI – Full-Stack RAG & Document Intelligence",
     problem:
-      "Retail investors and analysts lack a consolidated tool to evaluate fundamental ratios, valuation metrics, peer comparisons, and health scores across Nifty 100 companies.",
+      "Generic LLM career tools hallucinate resume advice because they lack structured document parsing, section-aware retrieval, and grounded fallback guarantees.",
     solution:
-      "End-to-end financial analytics platform combining automated ETL pipelines, SQLite persistence, financial ratio & valuation engines, FastAPI REST APIs, an 11-page Streamlit dashboard, and PDF tear-sheet generation.",
+      "Developed PDF/DOCX parsing, section-aware chunking, pgvector semantic retrieval, grounded fallbacks, Alembic migrations, and tests.",
     impactMetric:
-      "Automates fundamental ratio screening, health scoring, and sector benchmarking across Nifty 100 tickers.",
+      "PDF/DOCX parsing, section-aware chunking, pgvector semantic retrieval, grounded fallbacks, Alembic migrations, and automated tests.",
     impactMetrics: [
-      "Nifty 100 Financial ETL & Ratios",
-      "FastAPI REST APIs + Streamlit Dashboard",
-      "Automated PDF Tear Sheets & Sector Reports",
+      "PDF/DOCX Section-Aware Chunking",
+      "pgvector Semantic Retrieval + Grounded Fallbacks",
+      "Alembic Migrations & Automated Tests",
     ],
     impactStatement:
-      "Automates fundamental ratio calculations, valuation analysis, clustering, peer comparisons, and PDF report generation across Nifty 100 companies.",
+      "Developed PDF/DOCX parsing, section-aware chunking, pgvector semantic retrieval, grounded fallbacks, Alembic migrations, and tests.",
     keyFeatures: [
-      "Automated ETL pipeline ingesting Nifty 100 financial statements into SQLite",
-      "Ratio, valuation, clustering, and peer comparison engines exposed via FastAPI",
-      "Multi-page Streamlit dashboard with Plotly charts and automated PDF tear sheets",
+      "PDF/DOCX resume parsing with section-aware chunking",
+      "Sentence Transformers embeddings + PostgreSQL pgvector semantic retrieval",
+      "Grounded fallbacks, Alembic schema migrations, and automated tests",
+    ],
+    technologies: [
+      "React",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+    ],
+    myContribution:
+      "Built the React frontend, Python + FastAPI backend, PDF/DOCX parser, section-aware chunker, Sentence Transformers + pgvector retrieval pipeline, grounded fallbacks, Alembic migrations, and test suite.",
+    technicalHighlights: [
+      "PDF/DOCX ingestion and section-aware document chunking",
+      "Sentence Transformers embeddings indexed in PostgreSQL + pgvector",
+      "Grounded heuristic fallbacks when LLM APIs are unavailable",
+      "Versioned Alembic migrations and automated backend tests",
+    ],
+    image: "/images/projects/careerpilot/preview.png",
+    gallery: ["/images/projects/careerpilot/preview.png"],
+    github: "https://github.com/1234ashutosh1234/CareerPilot-AI",
+    demo: "",
+    detailUrl: "/projects/careerpilot-ai",
+    caseStudy: {
+      problem:
+        "Unstructured resume text loses critical section context (Experience vs. Skills vs. Education) when fed into naive fixed-size RAG chunkers.",
+      architecture: [
+        "Frontend: React interface for resume upload, profile view, and RAG queries",
+        "API Layer: FastAPI backend with auth and document endpoints",
+        "Document Pipeline: PDF/DOCX parsing and section-aware chunking",
+        "Vector Retrieval: Sentence Transformers embeddings stored in PostgreSQL + pgvector",
+        "Reliability: Grounded deterministic fallbacks, Alembic migrations, and tests",
+      ],
+      architectureNodes: [
+        {
+          layer: "Document Upload UI",
+          technology: "React Frontend",
+          description:
+            "Uploads PDF/DOCX documents and displays grounded intelligence.",
+          icon: "user",
+        },
+        {
+          layer: "Parsing & Chunking",
+          technology: "Python PDF/DOCX + Section Chunker",
+          description:
+            "Extracts clean text while preserving resume section boundaries.",
+          icon: "analytics",
+        },
+        {
+          layer: "Semantic Vector Store",
+          technology: "Sentence Transformers & pgvector",
+          description:
+            "Generates embeddings and runs cosine-similarity retrieval in PostgreSQL.",
+          icon: "database",
+        },
+        {
+          layer: "LLM & Grounded Fallbacks",
+          technology: "FastAPI & LLM APIs",
+          description:
+            "Synthesizes answers with grounded deterministic fallbacks.",
+          icon: "logic",
+        },
+        {
+          layer: "Migrations & Testing",
+          technology: "Alembic & Automated Tests",
+          description:
+            "Manages PostgreSQL/pgvector schema evolution and verifies retrieval.",
+          icon: "output",
+        },
+      ],
+      architectureSummary:
+        "Uploaded PDF/DOCX documents are parsed and split by section-aware chunking in Python, embedded with Sentence Transformers into PostgreSQL + pgvector, and queried via FastAPI with LLM APIs and grounded fallbacks backed by Alembic migrations and tests.",
+      technologyStack: [
+        "React",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "Sentence Transformers",
+        "Alembic",
+        "LLM APIs",
+      ],
+      implementation: [
+        "Developed PDF/DOCX parsing and section-aware chunking pipeline",
+        "Implemented Sentence Transformers + pgvector semantic retrieval",
+        "Added grounded fallbacks for resilient offline/degraded inference",
+        "Configured Alembic schema migrations and automated tests",
+      ],
+      challenges: [
+        "Preserving section headers and multi-column layout order across PDF and DOCX files",
+        "Keeping retrieval responses grounded when external LLM APIs rate-limit or fail",
+      ],
+      solution:
+        "Built section-aware chunking metadata tags and deterministic grounded fallback logic alongside Alembic-managed pgvector tables.",
+      results: [
+        "Full-stack RAG & document intelligence codebase with pgvector, Alembic, and tests",
+      ],
+      futureImprovements: [
+        "Public cloud deployment and interactive job-description matching",
+      ],
+    },
+  },
+
+  {
+    id: "iimbx-course-helpdesk",
+    category: "AI Safety & Reliability",
+    categoryTags: ["AI / ML", "Developer Tools", "Security & Testing"],
+    status: "Live Demo",
+    title: "IIMBx Course Helpdesk – AI Safety & Reliability Suite",
+    problem:
+      "Course helpdesk AI systems are vulnerable to prompt-injection attacks, stale or ungrounded answers, duplicate requests, and silent runtime failures.",
+    solution:
+      "Hardened an AI helpdesk backend with 148 pytest checks covering validation, caching, idempotency, prompt-injection defense, and error handling.",
+    impactMetric:
+      "Hardened AI helpdesk backend verified by 148 automated pytest checks across validation, caching, idempotency, and prompt-injection defense.",
+    impactMetrics: [
+      "148 Automated Pytest Checks",
+      "Prompt-Injection Defense & Validation",
+      "Caching, Idempotency & Error Handling",
+    ],
+    impactStatement:
+      "Hardened an AI helpdesk backend with 148 pytest checks covering validation, caching, idempotency, prompt-injection defense, and error handling.",
+    keyFeatures: [
+      "148 pytest checks verifying validation, caching, and idempotency",
+      "Prompt-injection defense and strict input/output boundary validation",
+      "Resilient error handling and REST API deployment on Render",
+    ],
+    technologies: [
+      "Python",
+      "Pytest",
+      "REST APIs",
+      "Render",
+    ],
+    myContribution:
+      "Hardened the Python REST API backend with prompt-injection defenses, request validation, caching, idempotency keys, structured error handling, 148 pytest checks, and Render deployment.",
+    technicalHighlights: [
+      "148 automated pytest checks validating edge cases and security boundaries",
+      "Prompt-injection defense isolating untrusted user/forum content",
+      "Response caching, idempotency guarantees, and deterministic error handling",
+      "Live REST API service deployed on Render",
+    ],
+    image: "/images/projects/iimbx/preview.png",
+    gallery: ["/images/projects/iimbx/preview.png"],
+    github: "https://github.com/1234ashutosh1234/iimbx-course-helpdesk",
+    demo: "https://iimbx-course-helpdesk.onrender.com",
+    liveDemo: "https://iimbx-course-helpdesk.onrender.com",
+    detailUrl: "/projects/iimbx-course-helpdesk",
+    caseStudy: {
+      problem:
+        "Educational AI assistants must strictly enforce course policies while defending against prompt injection, duplicate concurrent requests, and upstream API failures.",
+      architecture: [
+        "Input & Security Gate: Request validation and prompt-injection defense",
+        "Reliability Layer: Response caching and idempotency handling",
+        "API Service: Python REST APIs with structured error handling",
+        "Test Suite: 148 pytest checks covering safety, reliability, and edge cases",
+        "Deployment: Live service hosted on Render",
+      ],
+      architectureNodes: [
+        {
+          layer: "Input Validation & Defense",
+          technology: "Prompt-Injection Defense",
+          description:
+            "Sanitizes queries and enforces strict validation boundaries.",
+          icon: "user",
+        },
+        {
+          layer: "Caching & Idempotency",
+          technology: "Python Reliability Middleware",
+          description:
+            "Deduplicates concurrent requests and serves cached verified answers.",
+          icon: "logic",
+        },
+        {
+          layer: "REST API & Error Handling",
+          technology: "Python REST APIs",
+          description:
+            "Returns predictable, safe responses even under upstream faults.",
+          icon: "analytics",
+        },
+        {
+          layer: "Automated Verification",
+          technology: "148 Pytest Checks",
+          description:
+            "Tests validation, caching, idempotency, injection defense, and errors.",
+          icon: "database",
+        },
+        {
+          layer: "Live Hosting",
+          technology: "Render Deployment",
+          description:
+            "Serves the hardened helpdesk interface and APIs publicly.",
+          icon: "output",
+        },
+      ],
+      architectureSummary:
+        "Every query passes through input validation and prompt-injection defenses, checks idempotency and response caches, executes the grounded helpdesk pipeline with structured error handling, and is continuously verified by 148 pytest checks.",
+      technologyStack: [
+        "Python",
+        "Pytest",
+        "REST APIs",
+        "Render",
+      ],
+      implementation: [
+        "Hardened helpdesk REST APIs with strict validation and error handling",
+        "Added prompt-injection defense, response caching, and idempotency controls",
+        "Built 148 pytest checks covering safety, caching, idempotency, and failure modes",
+        "Deployed live service on Render",
+      ],
+      challenges: [
+        "Preventing prompt-injection payloads from overriding authoritative course policy",
+        "Guaranteeing safe, idempotent behavior under duplicate or malformed requests",
+      ],
+      solution:
+        "Built layered validation, prompt-injection isolation, idempotent request handling, and a 148-test pytest suite verifying every reliability invariant.",
+      results: [
+        "148 passing pytest checks across safety, caching, idempotency, and error handling",
+        "Live hardened helpdesk deployed on Render",
+      ],
+      futureImprovements: [
+        "Automated course syllabus diff ingestion pipeline",
+      ],
+    },
+  },
+
+  {
+    id: "invoice-checker",
+    category: "LLM Extraction & Validation",
+    categoryTags: ["AI / ML", "Developer Tools", "Security & Testing"],
+    status: "Live Demo",
+    title: "Invoice Checker – Structured LLM Extraction & Validation API",
+    problem:
+      "Unverified file uploads, malformed LLM outputs, and arithmetic discrepancies in invoice processing introduce security and payment risks.",
+    solution:
+      "Automated invoice JSON extraction via Gemini API with MIME-type/binary signature checks, Pydantic schemas, and 26 offline pytest tests.",
+    impactMetric:
+      "Automated invoice JSON extraction via Gemini API with MIME-type/binary signature checks, Pydantic schemas, and 26 offline pytest tests.",
+    impactMetrics: [
+      "Gemini JSON Extraction + Pydantic Schemas",
+      "MIME-Type & Binary Signature Checks",
+      "26 Offline Pytest Tests",
+    ],
+    impactStatement:
+      "Automated invoice JSON extraction via Gemini API with MIME-type/binary signature checks, Pydantic schemas, and 26 offline pytest tests.",
+    keyFeatures: [
+      "Automated invoice JSON extraction via Google Gemini API and Pydantic schemas",
+      "Upload security via MIME-type and binary file signature (magic-byte) checks",
+      "26 offline pytest tests verifying extraction schemas and validation rules",
     ],
     technologies: [
       "Python",
       "FastAPI",
-      "Pandas",
-      "SQLite",
-      "Streamlit",
+      "Google Gemini API",
+      "Pydantic",
+      "Pytest",
     ],
     myContribution:
-      "Built the ETL loaders, SQLite schema, Pandas/NumPy financial analytics and scoring engines, FastAPI API routers, multi-page Streamlit dashboard, and automated PDF reporting pipeline.",
+      "Built the FastAPI extraction API, MIME-type and binary signature upload validator, Google Gemini structured JSON extraction, Pydantic schemas, 26 offline pytest tests, and Render deployment.",
     technicalHighlights: [
-      "Modular separation across src/etl/, src/analytics/, src/api/, src/dashboard/, and src/reporting/",
-      "10 FastAPI routers covering companies, financials, valuation, screener, sectors, risk, and peer comparison",
-      "Generated company PDF tear sheets, radar charts, and 11 sector reports",
+      "MIME-type and binary signature checks preventing spoofed file uploads",
+      "Google Gemini API structured JSON extraction validated with Pydantic",
+      "26 offline pytest tests requiring zero external API calls",
+      "Live demo deployed on Render",
     ],
-    image: "/images/projects/n100/dashboard.png",
+    image: "/images/projects/invoice-checker/01_clean_invoice.png",
     gallery: [
-      "/images/projects/n100/dashboard.png",
-      "/images/projects/n100/company-analysis.png",
-      "/images/projects/n100/roe-chart.png",
-      "/images/projects/n100/recommendation.png",
-      "/images/projects/n100/health-score.png",
-      "/images/projects/n100/summary.png",
+      "/images/projects/invoice-checker/01_clean_invoice.png",
+      "/images/projects/invoice-checker/02_duplicate_detection.png",
+      "/images/projects/invoice-checker/03_bad_total.png",
+      "/images/projects/invoice-checker/04_missing_number.png",
+      "/images/projects/invoice-checker/05_credit_note.png",
     ],
-    github:
-      "https://github.com/1234ashutosh1234/N100-Financial-Intelligence-Platform",
-    demo: "",
-    detailUrl: "/projects/n100",
+    github: "https://github.com/1234ashutosh1234/invoice-checker",
+    demo: "https://council-invoice-checker.onrender.com",
+    liveDemo: "https://council-invoice-checker.onrender.com",
+    safetyNote:
+      "Use synthetic sample invoices only — do not upload confidential, personal, or real supplier documents.",
+    detailUrl: "/projects/invoice-checker",
     caseStudy: {
       problem:
-        "Evaluating fundamental financial data across Nifty 100 companies required manual spreadsheet work across multiple sources.",
+        "Processing uploaded invoices with LLMs requires strict file-upload verification and deterministic schema checks rather than trusting raw file extensions or unvalidated JSON.",
       architecture: [
-        "ETL Layer: Excel/dataset ingestion, validation, and loading into SQLite (nifty100.db)",
-        "Analytics Engine: Pandas & NumPy modules for ratios, valuation, clustering, peer comparison, and portfolio stats",
-        "API Layer: FastAPI application exposing 10 analytical endpoints",
-        "Dashboard & Reporting: Multi-page Streamlit UI with Plotly charts and automated PDF tear-sheet generators",
+        "Upload Security: MIME-type and binary signature (magic-byte) checks",
+        "Extraction Layer: Google Gemini API returning structured invoice JSON",
+        "Validation Layer: Strict Pydantic schemas verifying totals and required fields",
+        "Testing: 26 offline pytest tests covering validation and upload security",
+        "Deployment: FastAPI service hosted on Render",
       ],
       architectureNodes: [
         {
-          layer: "ETL & Ingestion",
-          technology: "Python & Pandas ETL",
+          layer: "Upload Verification",
+          technology: "MIME-Type & Binary Signature Checks",
           description:
-            "Cleans and validates Nifty 100 balance sheet, P&L, cashflow, and market-cap datasets.",
+            "Inspects actual file magic bytes and MIME headers before processing.",
           icon: "user",
         },
         {
-          layer: "Database Layer",
-          technology: "SQLite & SQLAlchemy",
+          layer: "LLM Extraction",
+          technology: "Google Gemini API",
           description:
-            "Stores normalized company financials, ratios, and historical metrics in nifty100.db.",
-          icon: "database",
-        },
-        {
-          layer: "Analytics Engine",
-          technology: "Pandas, NumPy & Clustering",
-          description:
-            "Computes ROE/ROCE ratios, valuation flags, peer comparisons, health scores, and portfolio stats.",
+            "Extracts structured invoice JSON fields from validated uploads.",
           icon: "analytics",
         },
         {
-          layer: "Backend REST API",
-          technology: "FastAPI & Uvicorn",
+          layer: "Schema Validation",
+          technology: "FastAPI & Pydantic",
           description:
-            "Exposes structured endpoints for companies, financials, valuation, screener, risk, and peers.",
+            "Enforces strict field types, totals, and validation rules.",
           icon: "logic",
         },
         {
-          layer: "Dashboard & Reports",
-          technology: "Streamlit, Plotly & PDF Reports",
+          layer: "Offline Test Suite",
+          technology: "26 Offline Pytest Tests",
           description:
-            "Renders interactive multi-page dashboards, radar charts, and downloadable company/sector PDFs.",
+            "Validates schema parsing, error cases, and binary checks offline.",
+          icon: "database",
+        },
+        {
+          layer: "Live API & Demo",
+          technology: "Render Deployment",
+          description:
+            "Serves the invoice validation interface and API on Render.",
           icon: "output",
         },
       ],
       architectureSummary:
-        "Raw Nifty 100 Excel datasets are cleaned by the ETL pipeline and persisted in SQLite. Analytics modules compute ratios, valuations, peer benchmarks, and health scores served through both an interactive Streamlit dashboard and FastAPI REST endpoints alongside generated PDF reports.",
+        "Uploaded files first pass MIME-type and binary signature checks in FastAPI before Google Gemini extracts structured invoice JSON, which is validated against strict Pydantic schemas and covered by 26 offline pytest tests.",
       technologyStack: [
-        "Python (Core ETL, Analytics & Reporting)",
-        "FastAPI & Uvicorn (REST APIs)",
-        "Streamlit (Multi-Page Analytics Dashboard)",
-        "SQLite & SQLAlchemy (Database Persistence)",
-        "Pandas & NumPy (Data Processing)",
-        "Plotly, Matplotlib & Seaborn (Visualizations)",
+        "Python",
+        "FastAPI",
+        "Google Gemini API",
+        "Pydantic",
+        "Pytest",
+        "Render",
       ],
       implementation: [
-        "Constructed SQLite relational schema and automated ETL validation scripts",
-        "Implemented ratio, valuation, peer comparison, and portfolio analytics engines",
-        "Built 11-page Streamlit dashboard and 10 FastAPI REST routers with Swagger docs",
-        "Automated company PDF tear sheets and sector summary reports",
+        "Implemented MIME-type and binary signature checks on uploaded invoice files",
+        "Automated structured invoice JSON extraction via Google Gemini API",
+        "Defined strict Pydantic validation schemas for invoice line items and totals",
+        "Built 26 offline pytest tests and deployed on Render",
       ],
       challenges: [
-        "Standardizing financial ratio calculations across heterogeneous sector statements",
-        "Handling edge cases and missing values during automated ETL and ratio scoring",
+        "Blocking spoofed uploads where file extensions do not match binary content",
+        "Testing Gemini extraction pipelines deterministically offline",
       ],
       solution:
-        "Added dedicated ETL audit/repair scripts and explicit ratio edge-case handling before storing clean records in SQLite.",
+        "Combined binary magic-byte inspection with Pydantic schema enforcement and mocked Gemini fixtures in 26 offline pytest tests.",
       results: [
-        "End-to-end financial analytics codebase combining Streamlit UI, FastAPI APIs, and automated PDF reports",
+        "26 passing offline pytest tests and live Render demo",
+        "Hardened upload validation and strict structured JSON extraction",
       ],
       futureImprovements: [
-        "Live market-data API integration",
-        "Containerized cloud deployment for public API and dashboard hosting",
-      ],
-    },
-  },
-
-  {
-    id: "bluestock",
-    category: "Financial Analytics & Risk Modeling",
-    categoryTags: ["Data Analytics"],
-    status: "Internship Capstone",
-    title: "Bluestock MF Capstone",
-    problem:
-      "Evaluating mutual fund performance, tracking historical NAV trends, and calculating CAGR & risk metrics manually via static spreadsheets is inefficient for individual investors.",
-    solution:
-      "Mutual Fund Analytics Dashboard developed during the Bluestock Fintech internship for automated NAV time-series cleaning, CAGR calculation, risk assessment, and side-by-side fund comparison.",
-    impactMetric:
-      "Automates historical NAV time-series cleaning, CAGR, and risk metric calculations across mutual funds.",
-    impactMetrics: [
-      "Multi-Year Historical NAV Datasets Processed",
-      "Automated CAGR Return Computations",
-      "Side-by-Side Fund Scheme Comparisons",
-    ],
-    impactStatement:
-      "Streamlines mutual fund analysis by automating historical NAV time-series cleaning and calculating annualized CAGR and risk metrics.",
-    keyFeatures: [
-      "Historical NAV time-series cleaning and validation in Pandas & SQLite",
-      "Automated annualized CAGR and risk metric calculation pipelines",
-      "Interactive Plotly & Streamlit dashboard for side-by-side fund comparison",
-    ],
-    technologies: [
-      "Python",
-      "Pandas",
-      "SQLite",
-      "Streamlit",
-      "Plotly",
-    ],
-    myContribution:
-      "Processed raw NAV historical datasets, structured SQLite query layers, implemented CAGR mathematical models, and engineered the Streamlit dashboard UI.",
-    technicalHighlights: [
-      "Time-series NAV data cleaning pipeline in Pandas",
-      "Calculated risk metrics & annualized CAGR returns",
-      "Interactive multi-fund comparative analytics interface",
-    ],
-    image: "/images/projects/bluestock/dashboard.png",
-    gallery: ["/images/projects/bluestock/dashboard.png"],
-    github: "https://github.com/1234ashutosh1234/bluestock-mf-capstone",
-    demo: "",
-    detailUrl: "/projects/bluestock-mf-capstone",
-    caseStudy: {
-      problem:
-        "Evaluating mutual fund growth and risk using fragmented historical NAV records made investment analysis cumbersome.",
-      architecture: [
-        "Data Cleaning Engine: Python/Pandas pipeline sanitizing historical NAV records",
-        "Database Engine: SQLite storing fund scheme metadata and NAV history",
-        "Analytics Layer: Mathematical models for CAGR and risk metric calculation",
-        "UI Layer: Streamlit dashboard with Plotly time-series interactive graphs",
-      ],
-      architectureNodes: [
-        {
-          layer: "User Interaction",
-          technology: "User / Analyst",
-          description: "Selects mutual fund schemes, date ranges, or comparison mode.",
-          icon: "user",
-        },
-        {
-          layer: "Frontend Interface",
-          technology: "Streamlit UI Controls",
-          description: "Captures user inputs, dropdown selections, and date filters.",
-          icon: "frontend",
-        },
-        {
-          layer: "Application Logic",
-          technology: "Python App Controller",
-          description: "Orchestrates query execution and routes metrics to calculation functions.",
-          icon: "logic",
-        },
-        {
-          layer: "Processing & Analytics",
-          technology: "Pandas & NumPy Engines",
-          description: "Cleans date-series gaps and computes annualized CAGR and volatility metrics.",
-          icon: "analytics",
-        },
-        {
-          layer: "Database Storage",
-          technology: "SQLite NAV Database",
-          description: "Stores historical NAV price points and scheme metadata indexed by scheme code.",
-          icon: "database",
-        },
-        {
-          layer: "Output & Dashboard",
-          technology: "Plotly & Matplotlib Visuals",
-          description: "Renders interactive time-series growth curves and comparison matrices.",
-          icon: "output",
-        },
-      ],
-      architectureSummary:
-        "When an investor inputs mutual fund schemes, the Python backend queries historical NAV records from SQLite. Pandas cleans date gaps and executes CAGR mathematical models, sending calculated time-series points to Plotly for interactive comparative graph rendering.",
-      technologyStack: [
-        "Python (Data Engineering)",
-        "Pandas & NumPy (Financial Computations)",
-        "SQLite (Historical Data Storage)",
-        "Streamlit (Frontend Dashboard)",
-        "Plotly & Matplotlib (Data Visualization)",
-      ],
-      implementation: [
-        "Cleaned and sanitized multi-year historical NAV date series in Pandas",
-        "Created SQLite tables indexed by scheme code for fast time-range filtering",
-        "Implemented formulas for CAGR return rates and performance comparison curves",
-      ],
-      challenges: [
-        "Handling missing date entries and holiday gaps in daily NAV history datasets",
-        "Ensuring precise CAGR calculation across non-standard holding periods",
-      ],
-      solution:
-        "Developed automated date-forward filling and interpolation logic in Pandas before committing dataset records to SQLite.",
-      results: [
-        "Interactive mutual fund analytics application supporting scheme comparison",
-        "Automated CAGR calculations and clear time-series NAV charts",
-      ],
-      futureImprovements: [
-        "Adding automated portfolio asset allocation suggestions",
-        "Incorporating Sharpe Ratio & max drawdown risk metrics",
+        "Batch multi-invoice reconciliation export",
       ],
     },
   },

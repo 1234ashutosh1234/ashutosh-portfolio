@@ -10,15 +10,23 @@ export interface ExperienceItem {
 
 export const experiences: ExperienceItem[] = [
   {
+    title: "Cyber Security Intern (Offline)",
+    company: "XpertIntern & Cyberous Pvt. Ltd.",
+    year: "Oct 2026 – Nov 2026",
+    location: "Offline",
+    type: "Internship",
+    bullets: [
+      "Completed 4-week offline Cyber Security assignments and project work (Cert: XP/2026/INT/11549; 90% assessment score, 89% attendance).",
+    ],
+  },
+  {
     title: "Data Analyst Intern",
     company: "Bluestock Fintech",
-    year: "May 2026 – July 2026",
+    year: "May 2026 – Jul 2026",
     location: "Remote",
     type: "Internship",
     bullets: [
-      "Automated historical NAV time-series cleaning and validation across mutual funds using Python, Pandas, and SQL.",
-      "Built automated CAGR and risk metric calculation pipelines, replacing manual spreadsheet tracking.",
-      "Developed interactive Plotly & Streamlit dashboards for side-by-side fund performance comparison.",
+      "Automated Python/Pandas cleaning on mutual fund NAV datasets in SQL-backed workflows; built Streamlit/Plotly stakeholder dashboards.",
     ],
   },
   {

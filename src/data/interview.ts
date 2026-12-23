@@ -6,7 +6,7 @@ export const interview = {
       "self introduction",
       "who are you",
     ],
-    answer: `Hi! I'm Ashutosh Raj's AI Portfolio Assistant. I can help you explore his latest software and AI engineering projects, Bluestock Fintech internship, verified skills, certifications, and resume.`,
+    answer: `Hi! I'm Ashutosh Raj's AI Portfolio Assistant. Ashutosh is a final-year B.Tech CSE student (2027, CGPA: 7.32/10), Amazon ML Summer School shortlistee, and Google Student Ambassador 2026 building full-stack, AI, and security-tested apps with Python, FastAPI, React/Next.js, and PostgreSQL — backed by internships in Cyber Security (90% score) and Data Analytics.`,
   },
 
   hire: {
@@ -17,7 +17,7 @@ export const interview = {
       "why hire you",
       "why consider ashutosh",
     ],
-    answer: `Ashutosh brings hands-on experience building full-stack, backend, and AI-assisted systems—including Invoice Checker, CareerPilot AI (In Development), DevFlow, DPI Governance AI, IIMBx Course Helpdesk, and AIVOA AI—backed by a Data Analyst Internship at Bluestock Fintech (May–July 2026) and certifications from Oracle, Microsoft, TCS iON, and NPTEL.`,
+    answer: `Ashutosh brings hands-on experience shipping full-stack, AI/RAG, and security-tested systems—including DevFlow, PharmaGuard / AIVOA (8-node LangGraph, 23 pytest API tests), DPI Governance AI, CareerPilot AI (pgvector RAG), IIMBx Course Helpdesk (148 pytest checks), and Invoice Checker (26 offline pytest tests)—backed by Cyber Security (XpertIntern & Cyberous, 90% score) and Data Analytics (Bluestock Fintech) internships plus Microsoft Power BI (PL-300), Oracle Agentic AI, NPTEL Elite (73%), and TCS iON certifications.`,
   },
 
   recruiterSummary: {
@@ -30,18 +30,20 @@ export const interview = {
     ],
     answer: `📋 Candidate Overview — Ashutosh Raj
 
-• Target Roles: Software Engineer Intern / SDE Intern (primary); Backend, Full-Stack, AI/ML & Data Analytics in India.
-• Education: B.Tech in Computer Science & Engineering (Expected 2027), Katihar Engineering College, Bihar Engineering University, Patna.
-• Internship: Data Analyst Intern at Bluestock Fintech (May 2026 – July 2026).
-• Latest Projects:
-  - Invoice Checker (Live Demo): https://council-invoice-checker.onrender.com
-  - CareerPilot AI (In Development): github.com/1234ashutosh1234/CareerPilot-AI
+• Positioning: Associate Software Engineer | Python | React & Next.js | FastAPI | SQL | AI & Security
+• Education: B.Tech in Computer Science & Engineering (Expected 2027), Katihar Engineering College, Bihar Engineering University | CGPA: 7.32 / 10
+• Internships:
+  - Cyber Security Intern (Offline), XpertIntern & Cyberous Pvt. Ltd. (Oct 2026 – Nov 2026; Cert: XP/2026/INT/11549; 90% assessment score, 89% attendance)
+  - Data Analyst Intern, Bluestock Fintech (May 2026 – Jul 2026)
+• Key Projects:
   - DevFlow (Live Demo): https://devflow-1-s18m.onrender.com
+  - PharmaGuard / AIVOA: github.com/1234ashutosh1234/aivoa-ai-customer-complaint-management
   - DPI Governance AI (Live Demo): https://dpi-governance-ai-1.onrender.com
+  - CareerPilot AI: github.com/1234ashutosh1234/CareerPilot-AI
   - IIMBx Course Helpdesk (Live Demo): https://iimbx-course-helpdesk.onrender.com
-  - AIVOA AI (Prototype): github.com/1234ashutosh1234/aivoa-ai-customer-complaint-management
-• Core Stack: Python, FastAPI, React, Next.js, TypeScript, PostgreSQL, SQLite, pgvector, Redis, LangGraph, Gemini, Scikit-learn, Pandas, Docker.
-• GitHub: github.com/1234ashutosh1234 | Email: ashu953442@gmail.com`,
+  - Invoice Checker (Live Demo): https://council-invoice-checker.onrender.com
+• Achievements: Rank 1 Winner (Nexus AI Quiz Ignite 2026), Google Student Ambassador 2026, Shortlisted (Amazon ML Summer School), T&P & Tech Fest Coordinator (KEC)
+• Contact: ashusaggel1234@gmail.com | +91 9304655439 | Katihar, Bihar, India`,
   },
 
   strongestSkills: {
@@ -52,11 +54,9 @@ export const interview = {
       "core competencies",
     ],
     answer: `Ashutosh's strongest technical skills:
-• Backend & APIs: Python, FastAPI, Pydantic, SQLAlchemy, Alembic, REST APIs, JWT/HMAC security
-• Frontend: React, Next.js, TypeScript, Vite, Tailwind CSS, Redux Toolkit
-• Databases & Vector Search: PostgreSQL, SQLite (WAL), Redis, pgvector
-• AI / ML & Data: Google Gemini API, LangGraph, Groq, Scikit-learn, RAG, Pandas, NumPy, Plotly, Streamlit
-• DevOps & Testing: Docker, Docker Compose, GitHub Actions CI, Pytest, Render, Vercel`,
+• Languages & Web: Python, SQL, JavaScript, TypeScript, Java & C++ (Fundamentals), React, Next.js, Vite, Redux Toolkit, Tailwind CSS, Leaflet
+• Backend & Data: FastAPI, REST APIs, JWT Auth, HMAC-SHA256 Webhooks, Pydantic, SQLAlchemy, Alembic, PostgreSQL, pgvector, SQLite, Pandas
+• AI, Testing & Tools: LangGraph, Groq/Gemini APIs, RAG, Sentence Transformers, scikit-learn, Git, GitHub Actions CI, Docker, Render, Vercel, Pytest, Power BI`,
   },
 
   bestProject: {
@@ -67,9 +67,9 @@ export const interview = {
       "major project",
       "tell me about his best project",
     ],
-    answer: `Ashutosh's latest featured project is "The Invoice That Almost Got Paid" (Invoice Checker) — an AI-assisted invoice triage app combining FastAPI, Google Gemini structured extraction, exact Python Decimal arithmetic validation, 4-tier SQLite duplicate detection, and a human-in-the-loop review gate.
-• Live Demo (synthetic sample invoices only): https://council-invoice-checker.onrender.com
-• GitHub: https://github.com/1234ashutosh1234/invoice-checker`,
+    answer: `Ashutosh's flagship project is DevFlow — an AI-Assisted Code Review & Collaboration Platform built with React, Vite, FastAPI, SQLAlchemy, PostgreSQL, GitHub API, Webhooks, GitHub Actions CI, and Docker. It implements JWT auth, Swagger REST APIs, HMAC-SHA256 webhook verification, and rule-based PR checks (security & performance), containerized and deployed on Render.
+• Live Demo: https://devflow-1-s18m.onrender.com
+• GitHub: https://github.com/1234ashutosh1234/devflow`,
   },
 
   aiProjects: {
@@ -79,13 +79,13 @@ export const interview = {
       "ai projects",
       "machine learning projects",
     ],
-    answer: `Yes — Ashutosh's AI/ML projects include:
-1. Invoice Checker (Live Demo): Gemini structured extraction + deterministic Decimal verification + duplicate detection.
-2. CareerPilot AI (In Development): PDF/DOCX resume intelligence + pgvector RAG retrieval.
-3. IIMBx Course Helpdesk (Live Demo): Policy-grounded Gemini QA with authority hierarchy and prompt-injection protection.
-4. AIVOA AI (Prototype): 8-node LangGraph + Groq multi-agent complaint triage prototype.
-5. DPI Governance AI (Live Demo): Scikit-learn TF-IDF + Naive Bayes NLP classification + Leaflet GIS hotspot mapping.
-6. DevFlow (Live Demo): Automated GitHub PR code review and inline commenting.`,
+    answer: `Yes — Ashutosh's AI, RAG, and Security-tested projects include:
+1. DevFlow (Live Demo): JWT auth, Swagger REST APIs, HMAC-SHA256 webhooks, and rule-based PR checks (security, performance).
+2. PharmaGuard / AIVOA: 8-node LangGraph workflow with Groq structured outputs, human-in-the-loop review, PostgreSQL audit trail, and 23 pytest API tests.
+3. DPI Governance AI (Live Demo): TF-IDF + Naive Bayes grievance classification, priority scoring, district analytics, and Leaflet hotspot maps.
+4. CareerPilot AI: PDF/DOCX parsing, section-aware chunking, pgvector semantic retrieval, grounded fallbacks, Alembic migrations, and tests.
+5. IIMBx Course Helpdesk (Live Demo): Hardened AI helpdesk backend with 148 pytest checks (validation, caching, idempotency, prompt-injection defense).
+6. Invoice Checker (Live Demo): Gemini JSON extraction with MIME-type/binary signature checks, Pydantic schemas, and 26 offline pytest tests.`,
   },
 
   techUsed: {
@@ -96,13 +96,9 @@ export const interview = {
       "tools used",
     ],
     answer: `Ashutosh works with:
-• Languages: Python, JavaScript, TypeScript, SQL, Java
-• Frontend: React, Next.js, Vite, Tailwind CSS, Redux Toolkit
-• Backend: FastAPI, Pydantic, SQLAlchemy, Alembic, REST APIs
-• AI / ML: Scikit-learn, NLP, LangGraph, Google Gemini API, Groq, Whisper, RAG
-• Data: Pandas, NumPy, Matplotlib, Plotly, Streamlit, Power BI
-• Databases: PostgreSQL, SQLite, Redis, pgvector
-• Tools / DevOps: Git, GitHub, Docker, Docker Compose, GitHub Actions, Render, Vercel`,
+• Languages & Web: Python, SQL, JavaScript, TypeScript, Java & C++ (Fundamentals), React, Next.js, Vite, Redux Toolkit, Tailwind CSS, Leaflet
+• Backend & Data: FastAPI, REST APIs, JWT Auth, HMAC-SHA256 Webhooks, Pydantic, SQLAlchemy, Alembic, PostgreSQL, pgvector, SQLite, Pandas
+• AI, Testing & Tools: LangGraph, Groq/Gemini APIs, RAG, Sentence Transformers, scikit-learn, Git, GitHub Actions CI, Docker, Render, Vercel, Pytest, Power BI`,
   },
 
   unverified: {
@@ -112,6 +108,6 @@ export const interview = {
       "years of experience",
       "work experience 10 years",
     ],
-    answer: `Ashutosh is a B.Tech CSE student (expected graduation 2027) with Data Analyst internship experience at Bluestock Fintech (May 2026 – July 2026), targeting Software Engineering / SDE Internships and entry-level roles in India. For specific inquiries, please contact him at ashu953442@gmail.com.`,
+    answer: `Ashutosh is a final-year B.Tech CSE student (2027, CGPA: 7.32/10) with internships in Cyber Security (XpertIntern & Cyberous Pvt. Ltd., Oct–Nov 2026) and Data Analytics (Bluestock Fintech, May–Jul 2026). For specific inquiries, contact him at ashusaggel1234@gmail.com or +91 9304655439.`,
   },
 };

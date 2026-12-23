@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { Mail, MapPin, Send, Download, CheckCircle2 } from "lucide-react";
+import { Mail, MapPin, Phone, Send, Download, CheckCircle2 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Contact() {
@@ -95,10 +95,28 @@ export default function Contact() {
                   Email Directly
                 </h3>
                 <a
-                  href="mailto:ashu953442@gmail.com"
+                  href="mailto:ashusaggel1234@gmail.com"
                   className="text-white font-medium text-sm sm:text-base hover:text-cyan-300 transition break-all"
                 >
-                  ashu953442@gmail.com
+                  ashusaggel1234@gmail.com
+                </a>
+              </div>
+            </div>
+
+            {/* Phone Card */}
+            <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5 backdrop-blur-md flex items-center gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+                <Phone size={22} />
+              </div>
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                  Phone
+                </h3>
+                <a
+                  href="tel:+919304655439"
+                  className="text-white font-medium text-sm sm:text-base hover:text-cyan-300 transition"
+                >
+                  +91 9304655439
                 </a>
               </div>
             </div>
@@ -113,7 +131,7 @@ export default function Contact() {
                   Location
                 </h3>
                 <p className="text-white font-medium text-sm sm:text-base">
-                  Bihar, India
+                  Katihar, Bihar, India
                 </p>
               </div>
             </div>
@@ -126,7 +144,7 @@ export default function Contact() {
 
               <div className="grid grid-cols-2 gap-2.5">
                 <a
-                  href="mailto:ashu953442@gmail.com"
+                  href="mailto:ashusaggel1234@gmail.com"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20 hover:border-cyan-400"
                 >
                   <Mail size={14} />

@@ -16,6 +16,7 @@ interface ProjectCardProps {
 const statusStyles: Record<string, string> = {
   "Live Demo": "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
   "Prototype": "bg-purple-500/20 text-purple-300 border-purple-500/40",
+  "In Development": "bg-amber-500/20 text-amber-300 border-amber-500/40",
   "Internship Capstone": "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
 };
 

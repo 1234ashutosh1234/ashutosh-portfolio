@@ -6,7 +6,7 @@ import AnimatedBackground from "@/components/layout/AnimatedBackground";
 const SITE_URL = "https://ashutoshvats.in";
 const SITE_TITLE = "Ashutosh Raj | AI & Full-Stack Software Engineer";
 const SITE_DESCRIPTION =
-  "Final-year B.Tech CSE student & Bluestock Data Analyst Intern building production AI systems, FastAPI/PostgreSQL backends, and analytics platforms.";
+  "Final-year B.Tech CSE student (CGPA 7.32/10), Cyber Security & Bluestock Data Analyst Intern building full-stack, AI, and security-tested apps with Python, FastAPI, React/Next.js, and PostgreSQL.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

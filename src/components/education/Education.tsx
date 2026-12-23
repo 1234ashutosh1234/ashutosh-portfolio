@@ -47,11 +47,11 @@ export default function Education() {
               </p>
 
               <p className="text-gray-300 mt-3">
-                Bihar Engineering University, Patna
+                Katihar Engineering College, Bihar Engineering University
               </p>
 
               <p className="text-gray-400 mt-2">
-                Expected Graduation : 2027
+                Expected 2027 • CGPA: 7.32 / 10
               </p>
 
               <div className="grid md:grid-cols-3 gap-5 mt-8">
