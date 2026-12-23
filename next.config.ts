@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
     qualities: [75, 95],
   },
 
-  // Long-lived cache headers for static assets (certificates, images, resume PDF)
+  // Cache headers for static assets (images are immutable; resume revalidates immediately)
   async headers() {
     return [
       {
@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=3600",
+            value: "public, max-age=0, must-revalidate",
           },
         ],
       },

@@ -35,7 +35,7 @@ export default function Footer() {
               <a href="#certifications" className="hover:text-[#00E5FF] transition">Certifications</a>
               <a href="#contact" className="hover:text-[#00E5FF] transition">Contact</a>
               <a
-                href="/resume/Ashutosh_Raj_Resume.pdf"
+                href="/resume/Ashutosh_Raj_Resume.pdf?v=2026-12"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#00E5FF] transition"

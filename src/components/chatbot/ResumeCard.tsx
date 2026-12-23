@@ -20,7 +20,7 @@ export default function ResumeCard() {
       </div>
 
       <a
-        href="/resume/Ashutosh_Raj_Resume.pdf"
+        href="/resume/Ashutosh_Raj_Resume.pdf?v=2026-12"
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 font-semibold text-white transition hover:scale-105"

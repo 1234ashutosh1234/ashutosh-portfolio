@@ -79,7 +79,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="/resume/Ashutosh_Raj_Resume.pdf"
+                href="/resume/Ashutosh_Raj_Resume.pdf?v=2026-12"
                 download="Ashutosh_Raj_Resume.pdf"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-500/40 bg-white/5 px-6 py-3 font-semibold text-cyan-300 backdrop-blur-md transition-all duration-300 hover:bg-cyan-500/15 hover:border-cyan-400 text-sm sm:text-base"
               >

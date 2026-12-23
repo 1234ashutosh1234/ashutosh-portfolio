@@ -79,7 +79,7 @@ export default function Navbar() {
         {/* Desktop Resume CTA Button */}
         <div className="hidden lg:flex items-center gap-3">
           <a
-            href="/resume/Ashutosh_Raj_Resume.pdf"
+            href="/resume/Ashutosh_Raj_Resume.pdf?v=2026-12"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-cyan-500/20 transition hover:scale-105"
@@ -120,7 +120,7 @@ export default function Navbar() {
 
             <div className="pt-2 border-t border-white/10">
               <a
-                href="/resume/Ashutosh_Raj_Resume.pdf"
+                href="/resume/Ashutosh_Raj_Resume.pdf?v=2026-12"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
