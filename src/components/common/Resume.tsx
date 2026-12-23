@@ -6,8 +6,8 @@ import { Download, Eye, FileText, CheckCircle2 } from "lucide-react";
 export default function Resume() {
   const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = "/resume/Ashutosh_Raj_Resume.pdf?v=2026-12";
-    link.download = "Ashutosh_Raj_Resume.pdf";
+    link.href = "/resume/Ashutosh_Raj_CV.pdf?v=2026-12";
+    link.download = "Ashutosh_Raj_CV.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -71,7 +71,7 @@ export default function Resume() {
 
             {/* View Resume */}
             <a
-              href="/resume/Ashutosh_Raj_Resume.pdf?v=2026-12"
+              href="/resume/Ashutosh_Raj_CV.pdf?v=2026-12"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/10 hover:border-cyan-400 cursor-pointer"

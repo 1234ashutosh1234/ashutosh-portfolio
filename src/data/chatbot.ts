@@ -17,7 +17,7 @@ export const chatbotData = [
   {
     keywords: ["resume", "cv"],
     answer:
-      "You can download or view Ashutosh Raj's resume (/resume/Ashutosh_Raj_Resume.pdf) from the Hero, Navbar, Contact, or Resume section.",
+      "You can download or view Ashutosh Raj's resume (/resume/Ashutosh_Raj_CV.pdf?v=2026-12) from the Hero, Navbar, Contact, or Resume section.",
   },
   {
     keywords: ["github"],

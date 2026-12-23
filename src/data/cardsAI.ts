@@ -3,8 +3,8 @@ export const cardsAI = {
     title: "📄 Resume",
     description:
       "Download or preview Ashutosh Raj's latest resume PDF (Associate Software Engineer • CGPA 7.32/10 • Cyber Security & Bluestock Internships).",
-    demo: "/resume/Ashutosh_Raj_Resume.pdf?v=2026-12",
-    github: "/resume/Ashutosh_Raj_Resume.pdf?v=2026-12",
+    demo: "/resume/Ashutosh_Raj_CV.pdf?v=2026-12",
+    github: "/resume/Ashutosh_Raj_CV.pdf?v=2026-12",
     image: "/images/profile.png",
   },
 
